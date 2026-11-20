@@ -4,6 +4,11 @@ This repository is the curated public release surface for data, reports, scripts
 and reproducible artifacts created by, for, or from the Interior Observer (IO)
 framework.
 
+The lab’s [research objective](https://dfife.github.io/#research-objective)
+is to establish that we live in a bound universe. Read the
+[latest reviewed evidence assessment](https://dfife.github.io/#latest-reviewed-assessment)
+for what the evidence supports.
+
 It is distinct from:
 
 - the public website repository
