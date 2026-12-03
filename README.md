@@ -135,6 +135,13 @@ The current Paper 35 support bundle is:
 - manifest:
   `metadata/manifests/paper35_v1_2_repro_bundle.json`
 
+The current Paper 36 support bundle is:
+
+- [Paper 36 v1.0](papers/paper36/v1.0/)
+- Validation: Python 3 with the [offline validator](papers/paper36/v1.0/scripts/08_validate_expected_outputs.py)
+- [Manifest](metadata/manifests/paper36_v1_0_repro_bundle.json)
+- [Immutable release](https://github.com/dfife/io-framework-public/releases/tag/paper36-v1.0)
+
 The current Paper 21 support bundle is:
 
 - `papers/paper21/v2.0/`

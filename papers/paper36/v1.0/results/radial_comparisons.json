@@ -1,0 +1,1304 @@
+{
+  "radial": [
+    {
+      "kappa": 0.01,
+      "n": 256,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.962828941898948,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 1.030985421472915,
+        "mu_seed_over_parent": 5.684716277269724e-06,
+        "parent_mass_kg": 3.317693828651382e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 2.842358138634862e-06,
+        "minimum_r_over_rs": 2.6364434738836734e-06,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -594.1446271545971,
+          -592.1446271545971
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.2523449825015182,
+        "max_scaled_constraint_residual": 9.529336909166092e-16
+      },
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "init_a": 91.40352754491175,
+      "init_time_H0": 338.70314376106757,
+      "init_theta": 0.00405376728015306,
+      "init_theta_vel": -0.0006078785964766522,
+      "init_expansion": 1.6874260694050323,
+      "init_remaining_theta_horizon": 2.0711947249607903,
+      "local_ref": [
+        5182.242572081106,
+        351.55202901889135,
+        2.0711947249607903
+      ],
+      "phase_dt_H0": 0.4,
+      "uniform": false,
+      "max_coordinate_a_historical": 351.552204469976,
+      "fraction_a_difference": 4.990757276335245e-07,
+      "fraction_time_difference": 6.497690818729751e-07,
+      "t_H0": 5182.245939342104,
+      "a_center": 3.846155765675875,
+      "center_velocity": -2.891000393981251e-13,
+      "center_acceleration": -0.17570411467634947,
+      "edge": 1.0480401873983474,
+      "min_A_over_center": 0.9893383439275566,
+      "max_abs_Krad": 1.6874260694050323,
+      "steps": 12956,
+      "stop": 1,
+      "defects": [
+        9.635085921036004e-06,
+        1.907602325609319e-06,
+        8.059622308863453e-06
+      ],
+      "center_kretschmann_R0_units": 0.07987918074835249,
+      "center_density": 0.20279825071081972,
+      "maximum_radial_flux_inside": 8.303412783559453e-13,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": false
+    },
+    {
+      "kappa": 0.01,
+      "n": 256,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.962828941898948,
+      "initial_slice": null,
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "init_a": 91.40352754491175,
+      "init_time_H0": 338.70314376106757,
+      "init_theta": 0.00405376728015306,
+      "init_theta_vel": -0.0006078785964766522,
+      "init_expansion": 1.6874260694050323,
+      "init_remaining_theta_horizon": 2.0711947249607903,
+      "local_ref": [
+        5182.242572081106,
+        351.55202901889135,
+        2.0711947249607903
+      ],
+      "phase_dt_H0": 0.4,
+      "uniform": true,
+      "max_coordinate_a_historical": 351.5522044798016,
+      "fraction_a_difference": 4.991036768320356e-07,
+      "fraction_time_difference": 6.498334914617487e-07,
+      "t_H0": 5182.24593967589,
+      "a_center": 3.8461557657833723,
+      "center_velocity": 3.2423421981420697e-13,
+      "center_acceleration": -0.17570375997969265,
+      "edge": 1.0478066317267638,
+      "min_A_over_center": 0.9999999996718352,
+      "max_abs_Krad": 1.6874260694050323,
+      "steps": 12956,
+      "stop": 1,
+      "defects": [
+        9.635054542906463e-06,
+        1.9075740218960536e-06,
+        8.059562856623636e-06
+      ],
+      "center_kretschmann_R0_units": 0.0798790796167989,
+      "center_density": 0.2027982506638613,
+      "maximum_radial_flux_inside": 6.359371933172415e-13,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": false
+    },
+    {
+      "kappa": 0.01,
+      "n": 384,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.962828941898948,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 1.030985421472915,
+        "mu_seed_over_parent": 5.684716277269724e-06,
+        "parent_mass_kg": 3.317693828651382e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 2.842358138634862e-06,
+        "minimum_r_over_rs": 2.6364434738836734e-06,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -594.1446271545971,
+          -592.1446271545971
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.2523449825015182,
+        "max_scaled_constraint_residual": 9.529336909166092e-16
+      },
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "init_a": 91.40352754491175,
+      "init_time_H0": 338.70314376106757,
+      "init_theta": 0.00405376728015306,
+      "init_theta_vel": -0.0006078785964766522,
+      "init_expansion": 1.6874260694050323,
+      "init_remaining_theta_horizon": 2.0711947249607903,
+      "local_ref": [
+        5182.242572081106,
+        351.55202901889135,
+        2.0711947249607903
+      ],
+      "phase_dt_H0": 0.3,
+      "uniform": false,
+      "max_coordinate_a_historical": 351.5522044896597,
+      "fraction_a_difference": 4.991317184011024e-07,
+      "fraction_time_difference": 6.484444492471653e-07,
+      "t_H0": 5182.245932477536,
+      "a_center": 3.8461557658912247,
+      "center_velocity": -2.5214664520704005e-13,
+      "center_acceleration": -0.17570620843100815,
+      "edge": 1.04803836249702,
+      "min_A_over_center": 0.9895614506307233,
+      "max_abs_Krad": 1.6874260694050323,
+      "steps": 17275,
+      "stop": 1,
+      "defects": [
+        3.767527701820518e-06,
+        1.4113535029698754e-07,
+        3.4311162733098545e-06
+      ],
+      "center_kretschmann_R0_units": 0.07988081405416705,
+      "center_density": 0.20279968323788866,
+      "maximum_radial_flux_inside": 9.62712733634647e-13,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": false
+    },
+    {
+      "kappa": 0.01,
+      "n": 384,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.962828941898948,
+      "initial_slice": null,
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "init_a": 91.40352754491175,
+      "init_time_H0": 338.70314376106757,
+      "init_theta": 0.00405376728015306,
+      "init_theta_vel": -0.0006078785964766522,
+      "init_expansion": 1.6874260694050323,
+      "init_remaining_theta_horizon": 2.0711947249607903,
+      "local_ref": [
+        5182.242572081106,
+        351.55202901889135,
+        2.0711947249607903
+      ],
+      "phase_dt_H0": 0.3,
+      "uniform": true,
+      "max_coordinate_a_historical": 351.5522044981998,
+      "fraction_a_difference": 4.991560109690596e-07,
+      "fraction_time_difference": 6.486057606558404e-07,
+      "t_H0": 5182.245933313491,
+      "a_center": 3.846155765984657,
+      "center_velocity": 1.94898726390928e-13,
+      "center_acceleration": -0.17570532058732857,
+      "edge": 1.047804783558953,
+      "min_A_over_center": 0.9999999999299489,
+      "max_abs_Krad": 1.6874260694050323,
+      "steps": 17275,
+      "stop": 1,
+      "defects": [
+        3.7675075415082525e-06,
+        1.4110806519858988e-07,
+        3.431106502721321e-06
+      ],
+      "center_kretschmann_R0_units": 0.07988056092748279,
+      "center_density": 0.2027996831533278,
+      "maximum_radial_flux_inside": 7.683889749806511e-13,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": false
+    },
+    {
+      "kappa": 0.02,
+      "n": 256,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.967633204828967,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 1.0543634912107356,
+        "mu_seed_over_parent": 5.6847162772697246e-06,
+        "parent_mass_kg": 1.1599118797141926e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 2.8423581386348623e-06,
+        "minimum_r_over_rs": 2.636443473883674e-06,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -594.1446271545971,
+          -592.1446271545971
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.2520394271282209,
+        "max_scaled_constraint_residual": 7.627896953600114e-16
+      },
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "init_a": 45.137807091442276,
+      "init_time_H0": 118.05512828142447,
+      "init_theta": 0.0019085451166357252,
+      "init_theta_vel": -0.017346095632149963,
+      "init_expansion": 1.688807588995704,
+      "init_remaining_theta_horizon": 2.071618165933596,
+      "local_ref": [
+        1810.106592790218,
+        173.60695035170104,
+        2.071618165933596
+      ],
+      "phase_dt_H0": 0.4,
+      "uniform": false,
+      "max_coordinate_a_historical": 173.6068465347991,
+      "fraction_a_difference": -5.97999686879902e-07,
+      "fraction_time_difference": -2.9037979010215764e-07,
+      "t_H0": 1810.1060671718456,
+      "a_center": 3.84615154615505,
+      "center_velocity": 3.088012016093783e-12,
+      "center_acceleration": -0.4752443559652566,
+      "edge": 1.0484927914665547,
+      "min_A_over_center": 0.9497759312796479,
+      "max_abs_Krad": 1.688807588995704,
+      "steps": 4526,
+      "stop": 1,
+      "defects": [
+        8.743262278277758e-06,
+        6.861196808321874e-07,
+        7.46984747060125e-06
+      ],
+      "center_kretschmann_R0_units": 0.23805225235320826,
+      "center_density": 0.20279968520818498,
+      "maximum_radial_flux_inside": 5.570199369342449e-13,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": false
+    },
+    {
+      "kappa": 0.02,
+      "n": 256,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.967633204828967,
+      "initial_slice": null,
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "init_a": 45.137807091442276,
+      "init_time_H0": 118.05512828142447,
+      "init_theta": 0.0019085451166357252,
+      "init_theta_vel": -0.017346095632149963,
+      "init_expansion": 1.688807588995704,
+      "init_remaining_theta_horizon": 2.071618165933596,
+      "local_ref": [
+        1810.106592790218,
+        173.60695035170104,
+        2.071618165933596
+      ],
+      "phase_dt_H0": 0.4,
+      "uniform": true,
+      "max_coordinate_a_historical": 173.6068465352833,
+      "fraction_a_difference": -5.979968977776196e-07,
+      "fraction_time_difference": -2.9037979010215764e-07,
+      "t_H0": 1810.1060671718456,
+      "a_center": 3.8461515461657774,
+      "center_velocity": -4.120138853068571e-12,
+      "center_acceleration": -0.4752443559845221,
+      "edge": 1.0473826099547703,
+      "min_A_over_center": 0.9999999999840867,
+      "max_abs_Krad": 1.688807588995704,
+      "steps": 4526,
+      "stop": 1,
+      "defects": [
+        8.743267784790716e-06,
+        6.861270865318256e-07,
+        7.469867934185613e-06
+      ],
+      "center_kretschmann_R0_units": 0.2380522523679458,
+      "center_density": 0.20279968520742883,
+      "maximum_radial_flux_inside": 4.2898263015312747e-13,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": false
+    },
+    {
+      "kappa": 0.02,
+      "n": 384,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.967633204828967,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 1.0543634912107356,
+        "mu_seed_over_parent": 5.6847162772697246e-06,
+        "parent_mass_kg": 1.1599118797141926e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 2.8423581386348623e-06,
+        "minimum_r_over_rs": 2.636443473883674e-06,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -594.1446271545971,
+          -592.1446271545971
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.2520394271282209,
+        "max_scaled_constraint_residual": 7.627896953600114e-16
+      },
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "init_a": 45.137807091442276,
+      "init_time_H0": 118.05512828142447,
+      "init_theta": 0.0019085451166357252,
+      "init_theta_vel": -0.017346095632149963,
+      "init_expansion": 1.688807588995704,
+      "init_remaining_theta_horizon": 2.071618165933596,
+      "local_ref": [
+        1810.106592790218,
+        173.60695035170104,
+        2.071618165933596
+      ],
+      "phase_dt_H0": 0.3,
+      "uniform": false,
+      "max_coordinate_a_historical": 173.60684654820872,
+      "fraction_a_difference": -5.979224455554544e-07,
+      "fraction_time_difference": -2.91072676184001e-07,
+      "t_H0": 1810.1060659176478,
+      "a_center": 3.8461515464521323,
+      "center_velocity": -1.586035043906343e-12,
+      "center_acceleration": -0.4752454339220252,
+      "edge": 1.048492270724747,
+      "min_A_over_center": 0.9499125785137308,
+      "max_abs_Krad": 1.688807588995704,
+      "steps": 6034,
+      "stop": 1,
+      "defects": [
+        3.701221076610967e-06,
+        5.028729056292863e-08,
+        3.3873891754588972e-06
+      ],
+      "center_kretschmann_R0_units": 0.23805361803879851,
+      "center_density": 0.2028002016838025,
+      "maximum_radial_flux_inside": 5.799196371514455e-13,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": false
+    },
+    {
+      "kappa": 0.02,
+      "n": 384,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.967633204828967,
+      "initial_slice": null,
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "init_a": 45.137807091442276,
+      "init_time_H0": 118.05512828142447,
+      "init_theta": 0.0019085451166357252,
+      "init_theta_vel": -0.017346095632149963,
+      "init_expansion": 1.688807588995704,
+      "init_remaining_theta_horizon": 2.071618165933596,
+      "local_ref": [
+        1810.106592790218,
+        173.60695035170104,
+        2.071618165933596
+      ],
+      "phase_dt_H0": 0.3,
+      "uniform": true,
+      "max_coordinate_a_historical": 173.60684654869607,
+      "fraction_a_difference": -5.979196383565366e-07,
+      "fraction_time_difference": -2.9106773691278676e-07,
+      "t_H0": 1810.1060659265884,
+      "a_center": 3.846151546462929,
+      "center_velocity": -1.8894816470444407e-13,
+      "center_acceleration": -0.47524543590358664,
+      "edge": 1.0473819428217805,
+      "min_A_over_center": 0.9999999999838325,
+      "max_abs_Krad": 1.688807588995704,
+      "steps": 6034,
+      "stop": 1,
+      "defects": [
+        3.7012231478981925e-06,
+        5.029068568427885e-08,
+        3.387383340499405e-06
+      ],
+      "center_kretschmann_R0_units": 0.2380536195194949,
+      "center_density": 0.20280020160506718,
+      "maximum_radial_flux_inside": 6.841708466264186e-13,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": false
+    },
+    {
+      "kappa": 0.05,
+      "n": 256,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.9731797076580166,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 1.1261190370782677,
+        "mu_seed_over_parent": 5.684716277269723e-06,
+        "parent_mass_kg": 2.8334175513946337e+55,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 2.8423581386348614e-06,
+        "minimum_r_over_rs": 2.636443473883673e-06,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -594.1446271545972,
+          -592.1446271545972
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.2516875836430384,
+        "max_scaled_constraint_residual": 9.54217476553005e-16
+      },
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "init_a": 17.40962238045403,
+      "init_time_H0": 28.527991474170026,
+      "init_theta": -0.003717299801971303,
+      "init_theta_vel": 0.07167199404178558,
+      "init_expansion": 1.690401143768083,
+      "init_remaining_theta_horizon": 2.072129409652461,
+      "local_ref": [
+        441.69687557334834,
+        66.96008607866935,
+        2.072129409652461
+      ],
+      "phase_dt_H0": 0.4,
+      "uniform": false,
+      "max_coordinate_a_historical": 66.96007379171193,
+      "fraction_a_difference": -1.834967385816455e-07,
+      "fraction_time_difference": -9.263929134917248e-08,
+      "t_H0": 441.6968346548628,
+      "a_center": 3.8461531403971585,
+      "center_velocity": -2.51434347145051e-12,
+      "center_acceleration": -0.4735235534228197,
+      "edge": 1.0491786219050045,
+      "min_A_over_center": 0.8600138611970961,
+      "max_abs_Krad": 1.690401143768083,
+      "steps": 1126,
+      "stop": 1,
+      "defects": [
+        8.678950160259128e-06,
+        5.303591777075446e-07,
+        7.290631116746843e-06
+      ],
+      "center_kretschmann_R0_units": 0.23672779187514506,
+      "center_density": 0.20279969244816565,
+      "maximum_radial_flux_inside": 3.2530720564156247e-10,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": false
+    },
+    {
+      "kappa": 0.05,
+      "n": 256,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.9731797076580166,
+      "initial_slice": null,
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "init_a": 17.40962238045403,
+      "init_time_H0": 28.527991474170026,
+      "init_theta": -0.003717299801971303,
+      "init_theta_vel": 0.07167199404178558,
+      "init_expansion": 1.690401143768083,
+      "init_remaining_theta_horizon": 2.072129409652461,
+      "local_ref": [
+        441.69687557334834,
+        66.96008607866935,
+        2.072129409652461
+      ],
+      "phase_dt_H0": 0.4,
+      "uniform": true,
+      "max_coordinate_a_historical": 66.9600731462752,
+      "fraction_a_difference": -1.9313586496760848e-07,
+      "fraction_time_difference": -9.606158157815514e-08,
+      "t_H0": 441.6968331432479,
+      "a_center": 3.8461531033235965,
+      "center_velocity": 1.716280209043599e-11,
+      "center_acceleration": -0.473523785821621,
+      "edge": 1.046870656327018,
+      "min_A_over_center": 0.9999999999981739,
+      "max_abs_Krad": 1.690401143768083,
+      "steps": 1126,
+      "stop": 1,
+      "defects": [
+        8.283307259406608e-06,
+        8.879628959630922e-08,
+        7.217309591448219e-06
+      ],
+      "center_kretschmann_R0_units": 0.23672828175824287,
+      "center_density": 0.2027999922378188,
+      "maximum_radial_flux_inside": 2.77979982489647e-13,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": false
+    },
+    {
+      "kappa": 0.05,
+      "n": 384,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.9731797076580166,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 1.1261190370782677,
+        "mu_seed_over_parent": 5.684716277269723e-06,
+        "parent_mass_kg": 2.8334175513946337e+55,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 2.8423581386348614e-06,
+        "minimum_r_over_rs": 2.636443473883673e-06,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -594.1446271545972,
+          -592.1446271545972
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.2516875836430384,
+        "max_scaled_constraint_residual": 9.54217476553005e-16
+      },
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "init_a": 17.40962238045403,
+      "init_time_H0": 28.527991474170026,
+      "init_theta": -0.003717299801971303,
+      "init_theta_vel": 0.07167199404178558,
+      "init_expansion": 1.690401143768083,
+      "init_remaining_theta_horizon": 2.072129409652461,
+      "local_ref": [
+        441.69687557334834,
+        66.96008607866935,
+        2.072129409652461
+      ],
+      "phase_dt_H0": 0.3,
+      "uniform": false,
+      "max_coordinate_a_historical": 66.96007327939837,
+      "fraction_a_difference": -1.9114776761419705e-07,
+      "fraction_time_difference": -9.599521222369845e-08,
+      "t_H0": 441.696833172563,
+      "a_center": 3.846153110970124,
+      "center_velocity": -1.2022934484216152e-11,
+      "center_acceleration": -0.47352383688257543,
+      "edge": 1.0491815809923282,
+      "min_A_over_center": 0.8621560863977841,
+      "max_abs_Krad": 1.690401143768083,
+      "steps": 1523,
+      "stop": 1,
+      "defects": [
+        3.823325837016417e-06,
+        2.4039614266159927e-07,
+        6.121071120143049e-06
+      ],
+      "center_kretschmann_R0_units": 0.23672828923810965,
+      "center_density": 0.20279996184572524,
+      "maximum_radial_flux_inside": 2.2745168385255737e-06,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": false
+    },
+    {
+      "kappa": 0.05,
+      "n": 384,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 3.9731797076580166,
+      "initial_slice": null,
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "init_a": 17.40962238045403,
+      "init_time_H0": 28.527991474170026,
+      "init_theta": -0.003717299801971303,
+      "init_theta_vel": 0.07167199404178558,
+      "init_expansion": 1.690401143768083,
+      "init_remaining_theta_horizon": 2.072129409652461,
+      "local_ref": [
+        441.69687557334834,
+        66.96008607866935,
+        2.072129409652461
+      ],
+      "phase_dt_H0": 0.3,
+      "uniform": true,
+      "max_coordinate_a_historical": 66.96007333267205,
+      "fraction_a_difference": -1.9035216414220457e-07,
+      "fraction_time_difference": -9.57114546507043e-08,
+      "t_H0": 441.69683329789785,
+      "a_center": 3.8461531140301375,
+      "center_velocity": 4.8262370924991005e-12,
+      "center_acceleration": -0.47352379619016377,
+      "edge": 1.0468709763950865,
+      "min_A_over_center": 0.9999999999967298,
+      "max_abs_Krad": 1.690401143768083,
+      "steps": 1522,
+      "stop": 1,
+      "defects": [
+        3.870616151565081e-06,
+        2.246888520582888e-07,
+        3.3978415268429777e-06
+      ],
+      "center_kretschmann_R0_units": 0.23672822012306957,
+      "center_density": 0.20279992533564203,
+      "maximum_radial_flux_inside": 5.890946867477664e-13,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": false
+    }
+  ],
+  "present": [
+    {
+      "kappa": 0.01,
+      "n": 512,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 358.58306959926915,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 94.23589062107433,
+        "mu_seed_over_parent": 1.6492162750050113e-06,
+        "parent_mass_kg": 3.2844133036890625e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.246081375025057e-07,
+        "minimum_r_over_rs": 7.648693924524248e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1102.2253288610684,
+          -1100.2253288610684
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.00278875408456272,
+        "max_scaled_constraint_residual": 9.27773047867942e-16
+      },
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 94.2358906211046,
+      "t_H0": 5210.079732730451,
+      "a_center": 350.8606024334615,
+      "center_velocity": 0.04440081349990403,
+      "center_acceleration": -0.005328541022494909,
+      "edge": 0.08523113509072124,
+      "min_A_over_center": 0.13521820550449093,
+      "max_abs_Krad": 10.0,
+      "steps": 16551,
+      "stop": 3,
+      "defects": [
+        1.2633046714719535e-05,
+        1.1262855802117845e-07,
+        3.3727105996109805e-09
+      ],
+      "center_kretschmann_R0_units": 3.562636532058626e-09,
+      "center_density": 2.441705314869756e-05,
+      "maximum_radial_flux_inside": 8.669639764662351e-17,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": true
+    },
+    {
+      "kappa": 0.01,
+      "n": 1024,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 358.58306959926915,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 94.23589062107433,
+        "mu_seed_over_parent": 1.6492162750050113e-06,
+        "parent_mass_kg": 3.2844133036890625e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.246081375025057e-07,
+        "minimum_r_over_rs": 7.648693924524248e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1102.2253288610684,
+          -1100.2253288610684
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.00278875408456272,
+        "max_scaled_constraint_residual": 9.27773047867942e-16
+      },
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 94.2358906211046,
+      "t_H0": 5359.76776931473,
+      "a_center": 351.3654202266961,
+      "center_velocity": 0.023161895646608997,
+      "center_acceleration": -0.003818798338361588,
+      "edge": 0.04256118088880734,
+      "min_A_over_center": 0.14091811762439088,
+      "max_abs_Krad": 10.0,
+      "steps": 17888,
+      "stop": 3,
+      "defects": [
+        2.382979794423999e-06,
+        2.9502760641229732e-08,
+        1.8173396368925597e-10
+      ],
+      "center_kretschmann_R0_units": 2.20565539779292e-09,
+      "center_density": 2.4313072278911432e-05,
+      "maximum_radial_flux_inside": 9.747721685462251e-17,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": true
+    },
+    {
+      "kappa": 0.01,
+      "n": 1536,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 358.58306959926915,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 94.23589062107433,
+        "mu_seed_over_parent": 1.6492162750050113e-06,
+        "parent_mass_kg": 3.2844133036890625e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.246081375025057e-07,
+        "minimum_r_over_rs": 7.648693924524248e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1102.2253288610684,
+          -1100.2253288610684
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.00278875408456272,
+        "max_scaled_constraint_residual": 9.27773047867942e-16
+      },
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 94.2358906211046,
+      "t_H0": 5409.835899702022,
+      "a_center": 351.46303848354216,
+      "center_velocity": 0.0160157033681284,
+      "center_acceleration": -0.0044246460719362035,
+      "edge": 0.028365563621447855,
+      "min_A_over_center": 0.1424380090444646,
+      "max_abs_Krad": 10.0,
+      "steps": 19183,
+      "stop": 3,
+      "defects": [
+        1.1179440128175798e-06,
+        1.0215812045558635e-08,
+        2.3526749760590825e-10
+      ],
+      "center_kretschmann_R0_units": 2.6886911603980405e-09,
+      "center_density": 2.429248440520193e-05,
+      "maximum_radial_flux_inside": 1.2595288855967068e-15,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": true
+    },
+    {
+      "kappa": 0.02,
+      "n": 512,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 177.07908935873508,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 47.59154656327757,
+        "mu_seed_over_parent": 1.6863546516213673e-06,
+        "parent_mass_kg": 1.1468861392155026e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.431773258106836e-07,
+        "minimum_r_over_rs": 7.820933357215604e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1090.0317471524254,
+          -1088.0317471524254
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.0056471941640390605,
+        "max_scaled_constraint_residual": 6.536000887385082e-16
+      },
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 47.591546563292866,
+      "t_H0": 1893.966190531236,
+      "a_center": 173.5735082535444,
+      "center_velocity": 0.013739537174744744,
+      "center_acceleration": 0.0046270557017671,
+      "edge": 0.08509094035042121,
+      "min_A_over_center": 0.5187657272431753,
+      "max_abs_Krad": 7.0710678118654755,
+      "steps": 6313,
+      "stop": 3,
+      "defects": [
+        3.7232860592687122e-06,
+        3.669784559779569e-08,
+        1.5506691570322089e-09
+      ],
+      "center_kretschmann_R0_units": 2.1752935870540105e-08,
+      "center_density": 9.959419370897372e-05,
+      "maximum_radial_flux_inside": 8.781380091209298e-17,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": true
+    },
+    {
+      "kappa": 0.02,
+      "n": 1024,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 177.07908935873508,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 47.59154656327757,
+        "mu_seed_over_parent": 1.6863546516213673e-06,
+        "parent_mass_kg": 1.1468861392155026e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.431773258106836e-07,
+        "minimum_r_over_rs": 7.820933357215604e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1090.0317471524254,
+          -1088.0317471524254
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.0056471941640390605,
+        "max_scaled_constraint_residual": 6.536000887385082e-16
+      },
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 47.591546563292866,
+      "t_H0": 1928.1611140798766,
+      "a_center": 173.60682062086892,
+      "center_velocity": 2.0237070044048506e-12,
+      "center_acceleration": -0.010528340500500877,
+      "edge": 0.057380016870849704,
+      "min_A_over_center": 0.529380100926,
+      "max_abs_Krad": 7.0710678118654755,
+      "steps": 7294,
+      "stop": 1,
+      "defects": [
+        4.5165632745587173e-07,
+        5.954699957093636e-10,
+        4.3628588164055227e-10
+      ],
+      "center_kretschmann_R0_units": 5.734375847005102e-08,
+      "center_density": 9.953772182998339e-05,
+      "maximum_radial_flux_inside": 2.863808016213538e-15,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": true
+    },
+    {
+      "kappa": 0.02,
+      "n": 1536,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 177.07908935873508,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 47.59154656327757,
+        "mu_seed_over_parent": 1.6863546516213673e-06,
+        "parent_mass_kg": 1.1468861392155026e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.431773258106836e-07,
+        "minimum_r_over_rs": 7.820933357215604e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1090.0317471524254,
+          -1088.0317471524254
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.0056471941640390605,
+        "max_scaled_constraint_residual": 6.536000887385082e-16
+      },
+      "reference": [
+        1928.1617210716424,
+        173.60695035170104,
+        3.0025406555051464
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 47.591546563292866,
+      "t_H0": 1928.161113624078,
+      "a_center": 173.6068204389888,
+      "center_velocity": 3.0319377968521016e-12,
+      "center_acceleration": -0.010528358069535749,
+      "edge": 0.05752839283057697,
+      "min_A_over_center": 0.5322082349485386,
+      "max_abs_Krad": 7.0710678118654755,
+      "steps": 8320,
+      "stop": 1,
+      "defects": [
+        6.271762733516518e-07,
+        1.7911569166218473e-08,
+        1.5679987040441186e-11
+      ],
+      "center_kretschmann_R0_units": 5.734403510447757e-08,
+      "center_density": 9.953797635277271e-05,
+      "maximum_radial_flux_inside": 5.752858014026123e-15,
+      "H0": 66.99961419118141,
+      "theta_today": 1.8581783943408599,
+      "m1_meV": 2.0107280552837676,
+      "present_run": true
+    },
+    {
+      "kappa": 0.05,
+      "n": 512,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 68.29928780024274,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 19.541332649361973,
+        "mu_seed_over_parent": 1.8003176466051985e-06,
+        "parent_mass_kg": 2.7976874511597533e+55,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 9.001588233025992e-07,
+        "minimum_r_over_rs": 8.349468080383291e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1054.9995576638664,
+          -1052.9995576638664
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.014641441107332396,
+        "max_scaled_constraint_residual": 7.785584353134533e-16
+      },
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 19.60529997165753,
+      "t_H0": 470.2248249062549,
+      "a_center": 66.96007337375332,
+      "center_velocity": 1.528131628533583e-12,
+      "center_acceleration": -0.027198959489151613,
+      "edge": 0.1874342417044126,
+      "min_A_over_center": 0.7217850804786037,
+      "max_abs_Krad": 4.47213595499958,
+      "steps": 2232,
+      "stop": 1,
+      "defects": [
+        2.4443162897770017e-06,
+        2.3290533445332972e-08,
+        1.7483482036114345e-08
+      ],
+      "center_kretschmann_R0_units": 2.576867820527969e-06,
+      "center_density": 0.0006690966113562258,
+      "maximum_radial_flux_inside": 2.798077743080951e-10,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": true
+    },
+    {
+      "kappa": 0.05,
+      "n": 1024,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 68.29928780024274,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 19.541332649361973,
+        "mu_seed_over_parent": 1.8003176466051985e-06,
+        "parent_mass_kg": 2.7976874511597533e+55,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 9.001588233025992e-07,
+        "minimum_r_over_rs": 8.349468080383291e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1054.9995576638664,
+          -1052.9995576638664
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.014641441107332396,
+        "max_scaled_constraint_residual": 7.785584353134533e-16
+      },
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 19.60529997165753,
+      "t_H0": 470.2230250713097,
+      "a_center": 66.96006516318215,
+      "center_velocity": 3.518330026326894e-12,
+      "center_acceleration": -0.027175183474160043,
+      "edge": 0.18757658351190867,
+      "min_A_over_center": 0.7230013666197179,
+      "max_abs_Krad": 4.47213595499958,
+      "steps": 3973,
+      "stop": 1,
+      "defects": [
+        5.976001481625163e-07,
+        1.6541832128552486e-08,
+        1.3152692250369647e-07
+      ],
+      "center_kretschmann_R0_units": 2.5732776441028906e-06,
+      "center_density": 0.0006690227781806324,
+      "maximum_radial_flux_inside": 1.1617108802387475e-07,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": true
+    },
+    {
+      "kappa": 0.05,
+      "n": 1536,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 68.29928780024274,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 19.541332649361973,
+        "mu_seed_over_parent": 1.8003176466051985e-06,
+        "parent_mass_kg": 2.7976874511597533e+55,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 9.001588233025992e-07,
+        "minimum_r_over_rs": 8.349468080383291e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1054.9995576638664,
+          -1052.9995576638664
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.014641441107332396,
+        "max_scaled_constraint_residual": 7.785584353134533e-16
+      },
+      "reference": [
+        470.2248670475184,
+        66.96008607866935,
+        2.9148890566603036
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 19.60529997165753,
+      "t_H0": 470.22640243543964,
+      "a_center": 66.96010154034923,
+      "center_velocity": -3.873851245738857e-13,
+      "center_acceleration": -0.02725469611987553,
+      "edge": 0.1876145781431583,
+      "min_A_over_center": 0.7235005394216782,
+      "max_abs_Krad": 4.47213595499958,
+      "steps": 5953,
+      "stop": 1,
+      "defects": [
+        2.505173054096394e-07,
+        3.6856093345137796e-09,
+        6.457190028937532e-08
+      ],
+      "center_kretschmann_R0_units": 2.5865173961528824e-06,
+      "center_density": 0.0006699496766067124,
+      "maximum_radial_flux_inside": 9.086085115981487e-08,
+      "H0": 66.0208113722733,
+      "theta_today": 1.8469123767307318,
+      "m1_meV": 2.030630172744017,
+      "present_run": true
+    },
+    {
+      "kappa": 0.01,
+      "n": 3072,
+      "extent": 3.119,
+      "core": 1.6708380404064365,
+      "profile_width": [
+        0.17,
+        0.94
+      ],
+      "parent_mu": 358.58306959926915,
+      "initial_slice": {
+        "chi_core": 1.6708380404064365,
+        "chi_cmb": null,
+        "dust_margin_in_8pi_units": 94.23589062107433,
+        "mu_seed_over_parent": 1.6492162750050113e-06,
+        "parent_mass_kg": 3.2844133036890625e+56,
+        "mu_exterior_over_parent": 1.0,
+        "vacuum_edge_r_over_rs": 8.246081375025057e-07,
+        "minimum_r_over_rs": 7.648693924524248e-07,
+        "vacuum_edge_U_plusminus_Gamma": [
+          -1102.2253288610684,
+          -1100.2253288610684
+        ],
+        "peak_initial_core_and_sourced_collar_r_over_rs": 0.00278875408456272,
+        "max_scaled_constraint_residual": 9.27773047867942e-16
+      },
+      "reference": [
+        5520.945715842174,
+        351.55202901889135,
+        3.0439839385263054
+      ],
+      "method": "fixed",
+      "stretch": 0.0,
+      "minimum_sampled_initial_dust": 94.2358906211046,
+      "t_H0": 5460.287722809285,
+      "a_center": 351.5253188818923,
+      "center_velocity": 0.008674200602709655,
+      "center_acceleration": -0.004425688770006541,
+      "edge": 0.014128062408331914,
+      "min_A_over_center": 0.14375236984583764,
+      "max_abs_Krad": 10.0,
+      "steps": 22840,
+      "stop": 3,
+      "defects": [
+        7.612475677889704e-08,
+        1.0468484387072059e-09,
+        4.8888570139282456e-11
+      ],
+      "center_kretschmann_R0_units": 2.6880786155023338e-09,
+      "center_density": 2.4279542440209614e-05,
+      "maximum_radial_flux_inside": 1.7420329708942648e-14,
+      "H0": 67.3354720523969,
+      "theta_today": 1.8618866299014891,
+      "m1_meV": 2.0041928421730217,
+      "present_run": true
+    }
+  ]
+}

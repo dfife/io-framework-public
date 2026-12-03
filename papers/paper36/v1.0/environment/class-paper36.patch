@@ -1,0 +1,3163 @@
+--- a/external/HyRec2020/history.c
++++ b/external/HyRec2020/history.c
+@@ -72,7 +72,7 @@
+   getcwd (buffer, 4096);
+   chdir(HYRECPATH);
+   rec_data.path_to_hyrec = "";
+-  hyrec_allocate(&rec_data, zmax, zmin);
++  hyrec_allocate(&rec_data, zmax, zmin, MODEL);
+   chdir(buffer);
+   free(buffer);
+ }
+@@ -359,10 +359,10 @@
+         (deriv_prev[0] = previous time, deriv_prev[1] = 2 timesteps ago)
+ Output: change in x per dt
+ *************************************************************************/
+-double hyrec_integrator(double deriv, double deriv_prev[2], double z) {
++double hyrec_integrator(double deriv, double deriv_prev[2], int model) {
+   double result;
+ 
+-  if (MODEL == FULL) result = 1.25 * deriv - 0.25 *deriv_prev[1];
++  if (model == FULL) result = 1.25 * deriv - 0.25 *deriv_prev[1];
+   else result = 23./12.*deriv -16./12. * deriv_prev[0] + 5./12. *deriv_prev[1];
+ 
+   // update derivatives
+@@ -424,7 +424,7 @@
+   }
+ 
+   /* Otherwise integrate ODE */
+-  else *xHeII += DLNA * hyrec_integrator(dxHeIIdlna, dxHeIIdlna_prev,z_in);
++  else *xHeII += DLNA * hyrec_integrator(dxHeIIdlna, dxHeIIdlna_prev, data->runtime_model);
+ 
+   if (*error == 1) {
+     sprintf(sub_message, "  called from rec_get_xe_next1_He at z = %f\n", z_in);
+@@ -535,7 +535,7 @@
+   TR = kBoltz * cosmo->T0 *(1.+z_in);
+   /* Evolve HeII by solving ODE */
+   dxHeIIdlna  = rec_helium_dxHeIIdlna(data, z_in, *xH1, *xHeII, H);
+-  *xHeII     += DLNA * hyrec_integrator(dxHeIIdlna, dxHeIIdlna_prev, z_in);
++  *xHeII     += DLNA * hyrec_integrator(dxHeIIdlna, dxHeIIdlna_prev, model);
+ 
+   /* Compute dxHII/dlna. This also correctly updates the radiation field at z_in,
+      which is required even when using the stiff approximation */
+@@ -544,13 +544,13 @@
+   if(data->quasi_eq == 1){
+     z_out = (1.+z_in)*exp(-DLNA)-1.;
+     rec_xH1_stiff(data, model, z_out, *xHeII, xH1, iz_rad+1, H);
+-    hyrec_integrator(dxHIIdlna, dxHIIdlna_prev, z_in);
++    hyrec_integrator(dxHIIdlna, dxHIIdlna_prev, model);
+   }
+ 
+     /* Otherwise use second-order explicit solver */
+   else {
+     dxHIIdlna = rec_dxHIIdlna(data, model, xe, 1.-(*xH1), nH, H, kBoltz*Tm, TR, iz_rad, z_in);
+-    *xH1 -= DLNA * hyrec_integrator(dxHIIdlna, dxHIIdlna_prev, z_in);
++    *xH1 -= DLNA * hyrec_integrator(dxHIIdlna, dxHIIdlna_prev, model);
+   }
+ 
+     /* Checking for errors */
+@@ -605,7 +605,7 @@
+     /* Otherwise use second-order explicit solver */
+   else {
+     dxedlna = rec_dxHIIdlna(data, model, xe_in, xe_in, nH, H, kBoltz*Tm_in, TR, iz_rad, z_in);
+-    *xe_out = xe_in + DLNA * hyrec_integrator(dxedlna, dxedlna_prev, z_in);
++    *xe_out = xe_in + DLNA * hyrec_integrator(dxedlna, dxedlna_prev, model);
+   }
+ 
+   /* Quasi-steady state solution for Tm */
+@@ -666,12 +666,12 @@
+   if (data->Tm_evolve_implicit == 1){
+     dTmdlna_prev[0] = dTmdlna;
+     dTmdlna_prev[1] = dTmdlna_prev[0];
+-    data->xe_output[iz] = xe_in + DLNA *hyrec_integrator(dxedlna, dxedlna_prev, z_in);
++    data->xe_output[iz] = xe_in + DLNA *hyrec_integrator(dxedlna, dxedlna_prev, model);
+     data->Tm_output[iz] = Tm_implicit(z_out, data->xe_output[iz], Tm_in, cosmo, dEdtdV, H_next, DLNA);
+   }
+   else {
+-    data->xe_output[iz] = xe_in + DLNA *hyrec_integrator(dxedlna, dxedlna_prev, z_in);
+-    data->Tm_output[iz] = Tm_in + DLNA *hyrec_integrator(dTmdlna, dTmdlna_prev, z_in);
++    data->xe_output[iz] = xe_in + DLNA *hyrec_integrator(dxedlna, dxedlna_prev, model);
++    data->Tm_output[iz] = Tm_in + DLNA *hyrec_integrator(dTmdlna, dTmdlna_prev, model);
+   }
+ 
+   if (*error == 1) {
+@@ -697,6 +697,7 @@
+   REC_COSMOPARAMS *cosmo = data->cosmo;
+   int *error = &data->error;
+ 
++  double *xH_output = data->xH_output, *xHe_output = data->xHe_output;
+   double *xe_output = data->xe_output, *Tm_output = data->Tm_output;
+   int Nz = data->Nz;
+   double zstart = data->zmax, zend = data->zmin;
+@@ -721,6 +722,8 @@
+   Delta_xe = cosmo->fHe;   /* Delta_xe = xHeIII here */
+   for(iz = 0; z >= 0. && Delta_xe > 1e-8; iz++) {
+     z = (1.+zstart)*exp(-cosmo->dlna*iz) - 1.;
++    xH_output[iz] = 1.;
++    xHe_output[iz] = 1.;
+     xe_output[iz] = rec_xesaha_HeII_III(cosmo, z, &Delta_xe);
+     Tm_output[iz] = cosmo->T0 * (1.+z);
+   }
+@@ -761,6 +764,8 @@
+         else H = rec_interp1d(.0, dz, hubble_array, Nz, z, error, data->error_message);
+         Tm_i = rec_Tmss(z, xe_i, cosmo, 0., H);
+       }
++      xH_output[iz] = 1. - xH1;
++      xHe_output[iz] = xHeII / cosmo->fHe;
+       xe_output[iz] = xe_i; Tm_output[iz] = Tm_i;
+ 
+       xHeII_prev[3] = xHeII_prev[2];
+@@ -776,6 +781,8 @@
+       rec_get_xe_next1_He(data, z, &xHeII, dxHeIIdlna_prev, hubble_array, flag);
+       z             = (1.+zstart)*exp(-DLNA*iz) - 1.;
+       xH1           = rec_saha_xH1s(cosmo, z, xHeII);
++      xH_output[iz] = 1. - xH1;
++      xHe_output[iz] = xHeII / cosmo->fHe;
+       xe_output[iz] = 1.-xH1 + xHeII;
+ 
+       if (hubble_array[0]==-1.) H  = rec_HubbleRate(cosmo, z);
+@@ -813,6 +820,8 @@
+   for(; z >= 0. && xHeII > XHEII_MIN; iz++) {
+ 
+     get_rec_next2_HHe(data, model, z, iz, &xH1, &xHeII, dxHIIdlna_prev, dxHeIIdlna_prev, H);
++    xH_output[iz] = 1. - xH1;
++    xHe_output[iz] = xHeII / cosmo->fHe;
+     xe_output[iz] = 1.-xH1 + xHeII;
+ 
+     z  = (1.+zstart)*exp(-DLNA*iz) - 1.;
+@@ -851,6 +860,8 @@
+         *ion = dEdtdV_dep/3. /nH *(1.-xe_i) /EI;
+         *exclya = *ion /0.75;
+       }
++      xH_output[iz] = xe_i;
++      xHe_output[iz] = 0.;
+       xe_output[iz] = xe_i; Tm_output[iz] = Tm_i;
+       dxHIIdlna_prev[1] = (xe_output[iz-1] - xe_output[iz-3])/2./DLNA;
+       dxHIIdlna_prev[0] = (xe_output[iz] - xe_output[iz-2])/2./DLNA;
+@@ -875,6 +886,8 @@
+       update_dEdtdV_dep(z, DLNA, xe_output[iz], Tm_output[iz], nH, H, cosmo->inj_params, &dEdtdV_dep);
+       *ion = dEdtdV_dep/3. /nH *(1.-xe_output[iz]) /EI;
+       *exclya = *ion /0.75;
++      xH_output[iz] = xe_output[iz];
++      xHe_output[iz] = 0.;
+     }
+     if (*error == 1) return data->error_message;
+   }
+@@ -898,6 +911,8 @@
+ 
+   for(; z > zend; iz++) {
+     rec_get_xe_next2_HTm(data, model, z, iz, dxHIIdlna_prev, dTmdlna_prev, H, z_out, H_next);
++    xH_output[iz] = data->xe_output[iz];
++    xHe_output[iz] = 0.;
+     z  = (1.+zstart)*exp(-DLNA*iz) - 1.;
+     z_out  = (1.+zstart)*exp(-DLNA*(iz+1)) - 1.;
+     if (z < zend) z=0.;
+@@ -928,12 +943,13 @@
+ before calling hyrec_allocate().
+ ***********************************************************/
+ 
+-void hyrec_allocate(HYREC_DATA *data, double zmax, double zmin) {
++void hyrec_allocate(HYREC_DATA *data, double zmax, double zmin, int runtime_model) {
+   double DLNA;
+-  if (MODEL == SWIFT) DLNA = DLNA_SWIFT;
++  if (runtime_model == SWIFT) DLNA = DLNA_SWIFT;
+   else DLNA = DLNA_HYREC;
+ 
+   data->error = 0;
++  data->runtime_model = runtime_model;
+   data->error_message=malloc(SIZE_ErrorM);
+   sprintf(data->error_message, "\n**** ERROR HAS OCCURRED in HYREC-2 ****\n");
+ 
+@@ -955,10 +971,12 @@
+   // For now assume that radiation field never needed over more than 1 decade in redshift
+   // (typically from z ~ 1700 to 800 for recombination history)
+   // Will have to adapt for outputting radiation fields at lower z
+-  if (MODEL == FULL)  allocate_radiation(data->rad, (long int) (log(10.)/DLNA), &data->error, data->error_message);
++  if (runtime_model == FULL)  allocate_radiation(data->rad, (long int) (log(10.)/DLNA), &data->error, data->error_message);
+ 
+   data->xe_output = create_1D_array(data->Nz, &data->error, data->error_message);
+   data->Tm_output = create_1D_array(data->Nz, &data->error, data->error_message);
++  data->xH_output = create_1D_array(data->Nz, &data->error, data->error_message);
++  data->xHe_output = create_1D_array(data->Nz, &data->error, data->error_message);
+ }
+ 
+ 
+@@ -969,8 +987,10 @@
+   free(data->atomic);
+   free(data->xe_output);
+   free(data->Tm_output);
++  free(data->xH_output);
++  free(data->xHe_output);
+   free(data->error_message);
+-  if (MODEL == FULL) free_radiation(data->rad);
++  if (data->runtime_model == FULL) free_radiation(data->rad);
+   free(data->rad);
+   free_fit(data->fit);
+   free(data->fit);
+@@ -1005,6 +1025,28 @@
+   return rec_interp1d(-log(1.+data->zmax), DLNA, data->xe_output, data->Nz, -log(1.+z), &data->error, data->error_message);
+ }
+ 
++double hyrec_xHII(double z, HYREC_DATA *data) {
++  if (z > data->zmax) return data->xH_output[0];
++  if (z < data->zmin) {
++    fprintf(stderr, "\033[1m\033[31m error\033[22;30m in hyrec_xHII: requesting x_HII at z = %f ", z);
++    fprintf(stderr, "lower than zmin\n");
++    exit(1);
++  }
++  double DLNA = data->cosmo->dlna;
++  return rec_interp1d(-log(1.+data->zmax), DLNA, data->xH_output, data->Nz, -log(1.+z), &data->error, data->error_message);
++}
++
++double hyrec_xHeII(double z, HYREC_DATA *data) {
++  if (z > data->zmax) return data->xHe_output[0];
++  if (z < data->zmin) {
++    fprintf(stderr, "\033[1m\033[31m error\033[22;30m in hyrec_xHeII: requesting x_HeII at z = %f ", z);
++    fprintf(stderr, "lower than zmin\n");
++    exit(1);
++  }
++  double DLNA = data->cosmo->dlna;
++  return rec_interp1d(-log(1.+data->zmax), DLNA, data->xHe_output, data->Nz, -log(1.+z), &data->error, data->error_message);
++}
++
+ double hyrec_Tm(double z, HYREC_DATA *data) {
+   if(z > data->zmax) return data->cosmo->T0*(1.+z);
+   if (z < data->zmin) {
+--- a/external/HyRec2020/history.h
++++ b/external/HyRec2020/history.h
+@@ -61,9 +61,11 @@
+ 
+ char* rec_build_history(HYREC_DATA *data, int model, double *hubble_array);
+ 
+-void hyrec_allocate(HYREC_DATA *data, double zmax, double zmin);
++void hyrec_allocate(HYREC_DATA *data, double zmax, double zmin, int runtime_model);
+ void hyrec_free(HYREC_DATA *data);
+ void hyrec_compute(HYREC_DATA *data, int model);
++double hyrec_xHII(double z, HYREC_DATA *data);
++double hyrec_xHeII(double z, HYREC_DATA *data);
+ double hyrec_xe(double z, HYREC_DATA *data);
+ double hyrec_Tm(double z, HYREC_DATA *data);
+ 
+--- a/external/HyRec2020/hydrogen.c
++++ b/external/HyRec2020/hydrogen.c
+@@ -94,10 +94,12 @@
+   rescale_T(&TR, fsR, meR);
+ 
+   RLya       = LYA_FACT(fsR, meR) * H / nH / (1.-xHII);
++  RLya      *= cosmo->io_line_escape_factor;
+   alphaB_TM  = Fudge * alphaB_PPB(TM, fsR, meR);
+   alphaB_TR  = Fudge * alphaB_PPB(TR, fsR, meR);
+ 
+   four_betaB = SAHA_FACT(fsR, meR) *TR*sqrt(TR) *exp(-0.25*EI/TR) * alphaB_TR;
++  four_betaB *= cosmo->io_inverse_upward_rates_factor;
+   C          = (3.*RLya + L2s_rescaled(fsR, meR))/(3.*RLya + L2s_rescaled(fsR, meR) + four_betaB);    /* Peebles' C-factor */
+ 
+   s          = SAHA_FACT(fsR, meR) *TR*sqrt(TR) *exp(-EI/TR)/nH;
+@@ -454,8 +456,11 @@
+   diff[2] = cosmo->Neff-3.046;
+ 
+   interpolate_rates(Alpha, DAlpha, Beta, &R2p2s, TR, TM/TR, atomic, fsR, meR, error, data->error_message);
++  Beta[0] *= cosmo->io_inverse_upward_rates_factor;
++  Beta[1] *= cosmo->io_inverse_upward_rates_factor;
+ 
+   RLya = LYA_FACT(fsR, meR) *H/nH/(1.-xHII);   // 8 PI H/(3 nH x1s lambda_Lya^3)
++  RLya *= cosmo->io_line_escape_factor;
+   
+   if (TR/kBoltz > fit->swift_func[0][DKK_SIZE-1]) DK_K = 0.;
+   else {
+@@ -518,6 +523,8 @@
+   rescale_T(&TR, fsR, meR);
+   TM = ratio * TR;   /* This way ensure that TM<=TR is preserved */
+   interpolate_rates(Alpha, DAlpha, Beta, &R2p2s, TR, TM/TR, atomic, fsR, meR, error, data->error_message);
++  Beta[0] *= cosmo->io_inverse_upward_rates_factor;
++  Beta[1] *= cosmo->io_inverse_upward_rates_factor;
+   if (*error == 1) {
+     sprintf(sub_message, "  called from rec_HMLA_dxHIIdlna\n");
+     strcat(data->error_message, sub_message);
+@@ -525,6 +532,7 @@
+   }
+ 
+   RLya = LYA_FACT(fsR, meR) *H/nH/(1.-xHII);   /* 8 PI H/(3 nH x1s lambda_Lya^3) */
++  RLya *= cosmo->io_line_escape_factor;
+ 
+   /* Effective inverse lifetimes of 2s and 2p states */
+   Gamma_2s = Beta[0] + 3.*R2p2s + L2s_rescaled(fsR, meR);
+@@ -549,7 +557,7 @@
+ ********************************************************************************************************/
+ 
+ void populate_Diffusion(double *Aup, double *Adn, double *A2p_up, double *A2p_dn,
+-                        double TM, double Eb_tab[NVIRT], double A1s_tab[NVIRT]) {
++                        double TM, double Eb_tab[NVIRT], double A1s_tab[NVIRT], double io_lya_diffusion_factor) {
+ 
+   unsigned b;
+   double DE2;
+@@ -590,6 +598,13 @@
+   Adn[b] = (DE2 * A1s_tab[b] - square(Eb_tab[b+1] - Eb_tab[b]) * Aup[b])
+                /square(Eb_tab[b] - E21);
+   *A2p_up = exp((E21 - Eb_tab[b])/TM)/3. * Adn[b];   /* 2p -> NSUBLYA rate obtained by detailed balance */
++
++  *A2p_up *= io_lya_diffusion_factor;
++  *A2p_dn *= io_lya_diffusion_factor;
++  for (b = 0; b < NVIRT; b++) {
++    Aup[b] *= io_lya_diffusion_factor;
++    Adn[b] *= io_lya_diffusion_factor;
++  }
+ 
+ }
+ 
+@@ -613,6 +628,7 @@
+                         double xe, double xHII, double TM, double TR, double nH, double H, HYREC_ATOMIC *atomic,
+                         double Dfplus[NVIRT], double Dfplus_Ly[],
+                         double Alpha[2], double DAlpha[2], double Beta[2], double fsR, double meR, double exclya,
++                        double io_inverse_upward_rates_factor, double io_line_escape_factor, double io_lya_diffusion_factor,
+                         int *error, char error_message[SIZE_ErrorM]) {
+ 
+   unsigned b;
+@@ -635,8 +651,11 @@
+   Dxe2 = xe*xHII - s*x1s;
+ 
+   RLya = LYA_FACT(fsR, meR) *H /nH/x1s;   /*8 PI H/(3 nH x1s lambda_Lya^3) */
++  RLya *= io_line_escape_factor;
+ 
+   interpolate_rates(Alpha, DAlpha, Beta, &R2p2s, TR, TM / TR, atomic, fsR, meR, error, error_message);
++  Beta[0] *= io_inverse_upward_rates_factor;
++  Beta[1] *= io_inverse_upward_rates_factor;
+   if (*error == 1) {
+     sprintf(sub_message, "  called from populateTS_2photon\n");
+     strcat(error_message, sub_message);
+@@ -681,7 +700,7 @@
+ 
+   /****** Tvv and sv. Accounting for DIFFUSION ******/
+ 
+-  populate_Diffusion(Aup, Adn, &A2p_up, &A2p_dn, TM, atomic->Eb_tab, atomic->A1s_tab);
++  populate_Diffusion(Aup, Adn, &A2p_up, &A2p_dn, TM, atomic->Eb_tab, atomic->A1s_tab, io_lya_diffusion_factor);
+ 
+   /*** Added May 2012: rescale for dependence on alpha and me ***/
+   A2p_up *= rescalediff;
+@@ -971,7 +990,9 @@
+ 
+   /* Compute real-real, real-virtual and virtual-virtual transition rates */
+   populateTS_2photon(Trr, Trv, Tvr, Tvv, sr, sv, Dtau, xe, xHII, TM, TR, nH, H, atomic,
+-                     Dfplus, Dfplus_Ly, Alpha, DAlpha, Beta, fsR, meR, cosmo->inj_params->exclya, error, data->error_message);
++                     Dfplus, Dfplus_Ly, Alpha, DAlpha, Beta, fsR, meR, cosmo->inj_params->exclya,
++                     cosmo->io_inverse_upward_rates_factor, cosmo->io_line_escape_factor, cosmo->io_lya_diffusion_factor,
++                     error, data->error_message);
+   if (*error == 1) {
+     sprintf(sub_message, "  called from rec_HMLA_2photon_dxHIIdlna\n");
+     strcat(data->error_message, sub_message);
+@@ -1065,7 +1086,9 @@
+     Pion = 1.;
+     if (z < 900.) {
+       RLya       = LYA_FACT(1.,1.) *H/nH/(1.-xHII);
++      RLya      *= cosmo->io_line_escape_factor;
+       four_betaB = SAHA_FACT(1.,1.) *TR*sqrt(TR) *exp(-0.25*EI/TR) *alphaB_PPB(TR, 1.,1.);
++      four_betaB *= cosmo->io_inverse_upward_rates_factor;
+       Pion       = four_betaB/(3.*RLya + L2s1s + four_betaB);
+     }
+     if (Pion < PION_MAX) result = rec_HMLA_dxHIIdlna(data, xe, xHII, nH, H, TM, TR);
+@@ -1092,4 +1115,3 @@
+   }
+   return result;
+ }
+-
+--- a/external/HyRec2020/hydrogen.h
++++ b/external/HyRec2020/hydrogen.h
+@@ -154,6 +154,9 @@
+   double fsR, meR;                                  /* fine-structure constant alpha/alpha(today)
+                                                        and me/me(today) (Added April 2012)*/
+   double dlna, nz;
++  double io_inverse_upward_rates_factor;
++  double io_line_escape_factor;
++  double io_lya_diffusion_factor;
+ 
+   INJ_PARAMS *inj_params;                           /* Structure containing all Energy-injection parameters */
+ 
+@@ -164,9 +167,12 @@
+ typedef struct{
+   HYREC_ATOMIC *atomic;
+   REC_COSMOPARAMS *cosmo;
++  int runtime_model;
+   double zmax;
+   double zmin;
+   long int Nz;
++  double *xH_output;
++  double *xHe_output;
+   double *xe_output;
+   double *Tm_output;
+   int error;
+@@ -203,13 +209,15 @@
+ double rec_swift_hyrec_dxHIIdlna(HYREC_DATA *data, double xe, double xHII, double nH, double Hubble, double TM, double TR, double z);
+ double rec_HMLA_dxHIIdlna(HYREC_DATA *data, double xe, double xHII, double nH, double H, double TM, double TR);
+ void populate_Diffusion(double *Aup, double *Adn, double *A2p_up, double *A2p_dn,
+-                        double TM, double Eb_tab[NVIRT], double A1s_tab[NVIRT]);
++                        double TM, double Eb_tab[NVIRT], double A1s_tab[NVIRT], double io_lya_diffusion_factor);
+ void populateTS_2photon(double Trr[2][2], double *Trv[2], double *Tvr[2], double *Tvv[3],
+                         double sr[2], double sv[NVIRT], double Dtau[NVIRT],
+                         double xe, double xHII, double TM, double TR, double nH, double H, HYREC_ATOMIC *atomic,
+                         double Dfplus[NVIRT], double Dfplus_Ly[],
+                         double Alpha[2], double DAlpha[2], double Beta[2],
+-                        double fsR, double meR, double exclya, int *error, char error_message[SIZE_ErrorM]);
++                        double fsR, double meR, double exclya,
++                        double io_inverse_upward_rates_factor, double io_line_escape_factor, double io_lya_diffusion_factor,
++                        int *error, char error_message[SIZE_ErrorM]);
+ void solveTXeqB(double *diag, double *updiag, double *dndiag, double *X, double *B, unsigned N, int *error, char error_message[SIZE_ErrorM]);
+ void solve_real_virt(double xr[2], double xv[NVIRT], double Trr[2][2], double *Trv[2], double *Tvr[2],
+                      double *Tvv[3], double sr[2], double sv[NVIRT], int *error, char error_message[SIZE_ErrorM]);
+--- a/external/HyRec2020/wrap_hyrec.c
++++ b/external/HyRec2020/wrap_hyrec.c
+@@ -6,6 +6,183 @@
+ #include "common.h"
+ #include "thermodynamics.h"
+ #include "wrap_hyrec.h"
++
++static int thermodynamics_hyrec_gamma_active(const struct thermodynamics * pth) {
++  return pth->io_recombination_gamma != 0.0;
++}
++
++static double thermodynamics_hyrec_tio_factor(const struct thermodynamics * pth) {
++  if (thermodynamics_hyrec_gamma_active(pth) == _FALSE_) {
++    return 1.0;
++  }
++  return 1.0 / pow(pth->io_recombination_x, log(1.0 + pth->io_recombination_gamma * pth->io_recombination_gamma));
++}
++
++static double thermodynamics_hyrec_local_hubble(const struct thermodynamics * pth, double z) {
++  double y = pth->io_recombination_x * (1.0 + z);
++  return _c_ * pth->io_recombination_x * (1.0 + z) * sqrt(y - 1.0) / pth->io_recombination_rs_m;
++}
++
++static double thermodynamics_hyrec_interp_table(double z, double * table, HYREC_DATA * data) {
++  double dlna;
++  if (z > data->zmax) return table[0];
++  if (z < data->zmin) return table[data->Nz-1];
++  dlna = data->cosmo->dlna;
++  return rec_interp1d(-log(1.+data->zmax), dlna, table, data->Nz, -log(1.+z), &data->error, data->error_message);
++}
++
++static double thermodynamics_hyrec_interp_table_dz(double z, double * table, HYREC_DATA * data) {
++  double u = -log(1. + z);
++  double h = data->cosmo->dlna;
++  double u_min = -log(1. + data->zmax);
++  double u_max = -log(1. + data->zmin);
++  double u_lo = u - h;
++  double u_hi = u + h;
++  double z_lo, z_hi;
++  double f_lo, f_hi;
++
++  if (u_lo < u_min) {
++    u_lo = u;
++    u_hi = MIN(u + h, u_max);
++  }
++  else if (u_hi > u_max) {
++    u_lo = MAX(u - h, u_min);
++    u_hi = u;
++  }
++
++  z_lo = exp(-u_lo) - 1.;
++  z_hi = exp(-u_hi) - 1.;
++  f_lo = thermodynamics_hyrec_interp_table(z_lo, table, data);
++  f_hi = thermodynamics_hyrec_interp_table(z_hi, table, data);
++
++  if (fabs(z_hi - z_lo) < 1e-30) {
++    return 0.;
++  }
++
++  return (f_hi - f_lo) / (z_hi - z_lo);
++}
++
++static int thermodynamics_hyrec_check_parameter_bounds(struct background * pba,
++                                                       struct thermohyrec * phy) {
++  class_test((isfinite(pba->H0) == 0) || (pba->H0 <= 0.) || (pba->H0 > 200.),
++             phy->error_message,
++             "HyRec wrapper sanity bound failed: H0=%g is outside the accepted range (0,200].",
++             pba->H0);
++
++  class_test((isfinite(pba->Omega0_k) == 0) || (fabs(pba->Omega0_k) > 1.0),
++             phy->error_message,
++             "HyRec wrapper sanity bound failed: Omega_k=%g is outside the accepted range [-1,1].",
++             pba->Omega0_k);
++
++  class_test((isfinite(phy->data->cosmo->T0) == 0) || (phy->data->cosmo->T0 <= 0.),
++             phy->error_message,
++             "HyRec wrapper sanity bound failed: T0=%g K must be positive and finite.",
++             phy->data->cosmo->T0);
++
++  class_test((isfinite(phy->data->cosmo->obh2) == 0) ||
++             (phy->data->cosmo->obh2 <= 0.) ||
++             (phy->data->cosmo->obh2 >= 1.0),
++             phy->error_message,
++             "HyRec wrapper sanity bound failed: obh2=%g must lie in (0,1).",
++             phy->data->cosmo->obh2);
++
++  class_test((isfinite(phy->data->cosmo->ocbh2) == 0) ||
++             (phy->data->cosmo->ocbh2 <= 0.) ||
++             (phy->data->cosmo->ocbh2 >= 2.0),
++             phy->error_message,
++             "HyRec wrapper sanity bound failed: ocbh2=%g must lie in (0,2).",
++             phy->data->cosmo->ocbh2);
++
++  return _SUCCESS_;
++}
++
++static int thermodynamics_hyrec_check_clean_injection_state(struct thermodynamics * pth,
++                                                            struct thermohyrec * phy,
++                                                            const char * stage) {
++  const double tol = 1e-14;
++  double expected_odmh2;
++  INJ_PARAMS * inj = phy->data->cosmo->inj_params;
++
++  if (pth->has_exotic_injection == _TRUE_) {
++    return _SUCCESS_;
++  }
++
++  expected_odmh2 = phy->data->cosmo->ocbh2 - phy->data->cosmo->obh2;
++
++  class_test(fabs(inj->pann) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: pann=%g should be zero without exotic injection.",
++             stage,
++             inj->pann);
++  class_test(fabs(inj->pann_halo) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: pann_halo=%g should be zero without exotic injection.",
++             stage,
++             inj->pann_halo);
++  class_test(fabs(inj->decay) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: decay=%g should be zero without exotic injection.",
++             stage,
++             inj->decay);
++  class_test(fabs(inj->fpbh) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: fpbh=%g should be zero without exotic injection.",
++             stage,
++             inj->fpbh);
++  class_test(fabs(inj->ion) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: ion=%g should be zero without exotic injection.",
++             stage,
++             inj->ion);
++  class_test(fabs(inj->exclya) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: exclya=%g should be zero without exotic injection.",
++             stage,
++             inj->exclya);
++  class_test(fabs(inj->ann_z - 1.0) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: ann_z=%g should equal 1.",
++             stage,
++             inj->ann_z);
++  class_test(fabs(inj->ann_zmax - 1.0) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: ann_zmax=%g should equal 1.",
++             stage,
++             inj->ann_zmax);
++  class_test(fabs(inj->ann_zmin - 1.0) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: ann_zmin=%g should equal 1.",
++             stage,
++             inj->ann_zmin);
++  class_test(fabs(inj->ann_var - 1.0) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: ann_var=%g should equal 1.",
++             stage,
++             inj->ann_var);
++  class_test(fabs(inj->ann_z_halo - 1.0) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: ann_z_halo=%g should equal 1.",
++             stage,
++             inj->ann_z_halo);
++  class_test(fabs(inj->Mpbh - 1.0) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: Mpbh=%g should equal 1.",
++             stage,
++             inj->Mpbh);
++  class_test(inj->on_the_spot != 1,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: on_the_spot=%d should equal 1.",
++             stage,
++             inj->on_the_spot);
++  class_test(fabs(inj->odmh2 - expected_odmh2) > tol,
++             phy->error_message,
++             "HyRec clean-state check failed at %s: odmh2=%g disagrees with ocbh2-obh2=%g.",
++             stage,
++             inj->odmh2,
++             expected_odmh2);
++
++  return _SUCCESS_;
++}
+ 
+ 
+ /**
+@@ -20,6 +197,7 @@
+ int thermodynamics_hyrec_init(struct precision* ppr, struct background * pba, struct thermodynamics * pth, double Nnow, double T_cmb, double fHe, double zstart_hyrec, struct thermohyrec* phy){
+ 
+   /** Summary: */
++  int runtime_model = (pth->io_recombination_use_full_hyrec == _TRUE_) ? FULL : MODEL;
+ 
+   if(phy->thermohyrec_verbose > 0){
+     printf(" -> Using the hyrec wrapper programmed by Nils Sch. (Oct2020)\n");
+@@ -33,6 +211,7 @@
+ 
+   phy->zend = 0.;
+   phy->zstart = zstart_hyrec;
++  phy->full_history_ready = _FALSE_;
+ 
+   if(phy->thermohyrec_verbose > 1){
+     printf("    Starting HyRec at z = %.10e until z = %.10e\n",phy->zstart, phy->zend);
+@@ -42,7 +221,7 @@
+   class_sprintf(phy->path_to_hyrec,"%s%s",ppr->base_path,ppr->hyrec_path);
+   phy->data->path_to_hyrec = phy->path_to_hyrec; // Just a pointer assignment
+   /** - allocate hyrec internally */
+-  hyrec_allocate(phy->data, phy->zstart, phy->zend);
++  hyrec_allocate(phy->data, phy->zstart, phy->zend, runtime_model);
+   /* Error during allocation */
+   if(phy->data->error != 0){
+     class_call_message(phy->error_message,"hyrec_allocate",phy->data->error_message);
+@@ -60,6 +239,37 @@
+   phy->data->cosmo->fsR = 1.;
+   phy->data->cosmo->meR = 1.;
+   phy->data->cosmo->nH0 = Nnow*1e-6;
++  phy->data->cosmo->dlna = (runtime_model == FULL) ? DLNA_HYREC : DLNA_SWIFT;
++  phy->data->cosmo->inj_params->pann = 0.;
++  phy->data->cosmo->inj_params->pann_halo = 0.;
++  phy->data->cosmo->inj_params->ann_z = 1.;
++  phy->data->cosmo->inj_params->ann_zmax = 1.;
++  phy->data->cosmo->inj_params->ann_zmin = 1.;
++  phy->data->cosmo->inj_params->ann_var = 1.;
++  phy->data->cosmo->inj_params->ann_z_halo = 1.;
++  phy->data->cosmo->inj_params->decay = 0.;
++  phy->data->cosmo->inj_params->Mpbh = 1.;
++  phy->data->cosmo->inj_params->fpbh = 0.;
++  phy->data->cosmo->inj_params->on_the_spot = 1;
++  phy->data->cosmo->inj_params->ion = 0.;
++  phy->data->cosmo->inj_params->exclya = 0.;
++  phy->data->cosmo->inj_params->odmh2 = (phy->data->cosmo->ocbh2 - phy->data->cosmo->obh2);
++
++  class_call(thermodynamics_hyrec_check_parameter_bounds(pba, phy),
++             phy->error_message,
++             phy->error_message);
++  class_call(thermodynamics_hyrec_check_clean_injection_state(pth, phy, "hyrec_init"),
++             phy->error_message,
++             phy->error_message);
++
++  if (runtime_model == FULL) {
++    /* Mirror the native HYREC initialization of the radiative-transfer history
++       grid so the wrapper can address the stored distortion arrays coherently. */
++    phy->data->rad->iz_rad_0 =
++      (long) floor(1. + log(kBoltz*phy->data->cosmo->T0/square(phy->data->cosmo->fsR)/phy->data->cosmo->meR*(1.+phy->zstart)/TR_MAX)/phy->data->cosmo->dlna);
++    phy->data->rad->z0 =
++      (1.+phy->zstart)*exp(-phy->data->rad->iz_rad_0 * phy->data->cosmo->dlna) - 1.;
++  }
+ 
+   /** - set other parameters for hyrec */
+   /* XEII_MIN = 1e-6 defined in history.h
+@@ -81,6 +291,141 @@
+   /* We just need to free hyrec (without error management) */
+   hyrec_free(phy->data);
+   free(phy->data);
++
++  return _SUCCESS_;
++}
++
++int thermodynamics_hyrec_prepare_full_history(struct precision* ppr,
++                                              struct background * pba,
++                                              struct thermodynamics * pth,
++                                              struct thermohyrec* phy) {
++
++  long i;
++  int last_index_back = 0;
++  double *pvecback;
++  double *hubble_array;
++  double z, dz, H_phys, original_T0;
++
++  if (phy->data->runtime_model != FULL) {
++    return _SUCCESS_;
++  }
++
++  class_alloc(pvecback,
++              pba->bg_size * sizeof(double),
++              phy->error_message);
++
++  class_alloc(hubble_array,
++              phy->data->Nz * sizeof(double),
++              phy->error_message);
++
++  dz = phy->zstart / phy->data->Nz;
++
++  for (i=0; i<phy->data->Nz; i++) {
++    z = i * dz;
++    class_call(background_at_z(pba,
++                               z,
++                               long_info,
++                               inter_normal,
++                               &last_index_back,
++                               pvecback),
++               pba->error_message,
++               phy->error_message);
++
++    H_phys = pvecback[pba->index_bg_H] * _c_ / _Mpc_over_m_;
++    if ((z > ppr->reionization_z_start_max) &&
++        (pth->io_recombination_local_hubble == _TRUE_) &&
++        (thermodynamics_hyrec_gamma_active(pth) == _TRUE_)) {
++      H_phys = thermodynamics_hyrec_local_hubble(pth, z);
++    }
++    hubble_array[i] = H_phys;
++  }
++
++  phy->data->error = 0;
++  class_sprintf(phy->data->error_message, "\n**** ERROR HAS OCCURRED in HYREC-2 ****\n");
++
++  class_call(thermodynamics_hyrec_check_clean_injection_state(pth, phy, "pre_full_history_build"),
++             phy->error_message,
++             phy->error_message);
++
++  original_T0 = phy->data->cosmo->T0;
++  if ((pth->io_recombination_use_tio_temperature == _TRUE_) &&
++      (thermodynamics_hyrec_gamma_active(pth) == _TRUE_)) {
++    phy->data->cosmo->T0 = original_T0 * thermodynamics_hyrec_tio_factor(pth);
++  }
++
++  class_call_message(phy->error_message,
++                     "rec_build_history",
++                     rec_build_history(phy->data, FULL, hubble_array));
++
++  phy->data->cosmo->T0 = original_T0;
++
++  if (phy->data->error != 0) {
++    free(hubble_array);
++    free(pvecback);
++    class_call_message(phy->error_message, "rec_build_history", phy->data->error_message);
++    return _FAILURE_;
++  }
++
++  phy->full_history_ready = _TRUE_;
++
++  class_call(thermodynamics_hyrec_check_clean_injection_state(pth, phy, "post_full_history_build"),
++             phy->error_message,
++             phy->error_message);
++
++  free(hubble_array);
++  free(pvecback);
++
++  return _SUCCESS_;
++}
++
++int thermodynamics_hyrec_get_full_state(struct thermohyrec * phy,
++                                        double z,
++                                        double * x_H,
++                                        double * x_He,
++                                        double * x_e,
++                                        double * T_m) {
++  class_test(phy->full_history_ready == _FALSE_,
++             phy->error_message,
++             "requested FULL HyRec state interpolation before precomputing the FULL history");
++
++  if (x_H != NULL) {
++    *x_H = hyrec_xHII(z, phy->data);
++  }
++  if (x_He != NULL) {
++    *x_He = hyrec_xHeII(z, phy->data);
++  }
++  if (x_e != NULL) {
++    *x_e = hyrec_xe(z, phy->data);
++  }
++  if (T_m != NULL) {
++    *T_m = hyrec_Tm(z, phy->data);
++  }
++
++  return _SUCCESS_;
++}
++
++int thermodynamics_hyrec_get_full_derivs(struct thermohyrec * phy,
++                                         double z,
++                                         double * dx_H_dz,
++                                         double * dx_He_dz,
++                                         double * dx_e_dz,
++                                         double * dT_m_dz) {
++  class_test(phy->full_history_ready == _FALSE_,
++             phy->error_message,
++             "requested FULL HyRec derivative interpolation before precomputing the FULL history");
++
++  if (dx_H_dz != NULL) {
++    *dx_H_dz = thermodynamics_hyrec_interp_table_dz(z, phy->data->xH_output, phy->data);
++  }
++  if (dx_He_dz != NULL) {
++    *dx_He_dz = thermodynamics_hyrec_interp_table_dz(z, phy->data->xHe_output, phy->data);
++  }
++  if (dx_e_dz != NULL) {
++    *dx_e_dz = thermodynamics_hyrec_interp_table_dz(z, phy->data->xe_output, phy->data);
++  }
++  if (dT_m_dz != NULL) {
++    *dT_m_dz = thermodynamics_hyrec_interp_table_dz(z, phy->data->Tm_output, phy->data);
++  }
+ 
+   return _SUCCESS_;
+ }
+@@ -112,8 +457,17 @@
+   int model;
+   double Trad_phys;
+ 
+-  /** - do tests */
+-  class_test(MODEL == FULL, phy->error_message, "FULL mode is currently not allowed for HyRec-2");
++  if (phy->full_history_ready == _TRUE_) {
++    class_call(thermodynamics_hyrec_get_full_derivs(phy,
++                                                    z,
++                                                    dx_H_dz,
++                                                    NULL,
++                                                    NULL,
++                                                    NULL),
++               phy->error_message,
++               phy->error_message);
++    return _SUCCESS_;
++  }
+ 
+   /** - assign variables */
+   if (pth->has_exotic_injection == _TRUE_) {
+@@ -135,7 +489,27 @@
+   }
+ 
+   if (Trad_phys <= TR_MIN || Tmat/Trad <= T_RATIO_MIN) { model = PEEBLES; }
+-  else { model = MODEL; }
++  else { model = phy->data->runtime_model; }
++
++  if (model == FULL) {
++    /* FULL mode carries a one-decade distortion-history buffer indexed relative
++       to the redshift z0 where radiative transfer starts. The wrapper used to
++       hard-code iz=0, which collapsed the history interpolation to its thermal
++       fallback branch. Use the causal history index instead. */
++    double raw_iz;
++    long iz_max;
++
++    if (z <= phy->data->rad->z0) {
++      raw_iz = log((1.+phy->data->rad->z0)/(1.+z))/phy->data->cosmo->dlna;
++      /* The thermodynamics ODE solver evaluates between the native HYREC
++         history slices. FULL radiative transfer needs enough stored history to
++         cover the current redshift, so round upward rather than downward. */
++      iz = (long) ceil(raw_iz - 1.e-12);
++      if (iz < 0) iz = 0;
++      iz_max = (long) (log(10.)/phy->data->cosmo->dlna) - 1;
++      if (iz > iz_max) iz = iz_max;
++    }
++  }
+ 
+   /** - convert to correct units, and retrieve derivative */
+   *dx_H_dz = -1./(1.+z)* rec_dxHIIdlna(phy->data, model, xe, x_H, nH*1e-6, Hz, Tmat*kBoltz, Trad*kBoltz, iz, z);
+@@ -175,8 +549,17 @@
+   struct injection* pin = &(pth->in);
+   double xHeII = x_He*phy->data->cosmo->fHe;    // Different definitions between CLASS and HYREC-2
+ 
+-  /** - do tests */
+-  class_test(MODEL == FULL, phy->error_message, "FULL mode is currently not allowed for HyRec-2");
++  if (phy->full_history_ready == _TRUE_) {
++    class_call(thermodynamics_hyrec_get_full_derivs(phy,
++                                                    z,
++                                                    NULL,
++                                                    dx_He_dz,
++                                                    NULL,
++                                                    NULL),
++               phy->error_message,
++               phy->error_message);
++    return _SUCCESS_;
++  }
+ 
+   /** - assign variables */
+   if (pth->has_exotic_injection == _TRUE_) {
+--- a/external/HyRec2020/wrap_hyrec.h
++++ b/external/HyRec2020/wrap_hyrec.h
+@@ -19,6 +19,7 @@
+   double zend;
+ 
+   double xHeII_limit;
++  int full_history_ready;
+ 
+   FileName path_to_hyrec;
+ 
+@@ -41,6 +42,22 @@
+                                         double* x_e, double* dxe_dlna);
+ 
+   int thermodynamics_hyrec_get_xe(struct thermohyrec * phy, double z, double* x_e, double* dxdlna);
++  int thermodynamics_hyrec_prepare_full_history(struct precision* ppr,
++                                                struct background * pba,
++                                                struct thermodynamics * pth,
++                                                struct thermohyrec * phy);
++  int thermodynamics_hyrec_get_full_state(struct thermohyrec * phy,
++                                          double z,
++                                          double * x_H,
++                                          double * x_He,
++                                          double * x_e,
++                                          double * T_m);
++  int thermodynamics_hyrec_get_full_derivs(struct thermohyrec * phy,
++                                           double z,
++                                           double * dx_H_dz,
++                                           double * dx_He_dz,
++                                           double * dx_e_dz,
++                                           double * dT_m_dz);
+ 
+   int thermodynamics_hyrec_free(struct thermohyrec* phy);
+ 
+--- a/external/RecfastCLASS/wrap_recfast.c
++++ b/external/RecfastCLASS/wrap_recfast.c
+@@ -138,7 +138,9 @@
+       Rup = 1.e-19*_a_PPB_*pow((Trad/1.e4),_b_PPB_)/(1.+_c_PPB_*pow((Trad/1.e4),_d_PPB_)) * pow((pre->CR*Trad),1.5)*exp(-pre->CDB/Trad);
+     break;
+   }
++  Rup *= pre->io_inverse_upward_rates_factor;
+   K = pre->CK/Hz;
++  K /= pre->io_line_escape_factor;
+ 
+   /* following is from recfast 1.5 */
+   /** - Adjust the K constant with double gaussian fit */
+@@ -236,8 +238,9 @@
+     case recfast_photoion_Trad:
+     default:
+       Rup_He = 4.*_a_VF_/(sqrt(Trad/_T_0_) * pow((1.+sqrt(Trad/_T_0_)),(1.-_b_VF_)) * pow((1. + sqrt(Trad/_T_1_)),(1. + _b_VF_))) * pow((pre->CR*Trad),1.5)*exp(-pre->CDB_He/Trad);
+-      break;
+-  }
++    break;
++  }
++  Rup_He *= pre->io_inverse_upward_rates_factor;
+ 
+   /** - The K_He is calculated up to the required accuracy  */
+   if ((x_He < pre->x_He_trigger_small) || (x_He > pre->x_He0_trigger2)){
+@@ -252,7 +255,8 @@
+ 
+   /* Simplest case : as defined in the equation */
+   if (Heflag == 0){
+-    K_He = pre->CK_He/Hz;
++  K_He = pre->CK_He/Hz;
++  K_He /= pre->io_line_escape_factor;
+   }
+   /* More difficult cases : Take into account additional contributions */
+   else {
+@@ -284,8 +288,9 @@
+         case recfast_photoion_Trad:
+         default:
+           Rup_trip = _a_trip_/(sqrt(Trad/_T_0_)*pow((1.+sqrt(Trad/_T_0_)),(1.-_b_trip_)) * pow((1.+sqrt(Trad/_T_1_)),(1.+_b_trip_))) *exp(-_h_P_*_c_*_L_He2St_ion_/(_k_B_*Trad))*pow(pre->CR*Trad,1.5)*4./3.;
+-          break;
++        break;
+       }
++      Rup_trip *= pre->io_inverse_upward_rates_factor;
+       /* Varying fundamental constants */
+       if (pth->has_varconst == _TRUE_) {
+         /** - Rescale by various powers of fsR = relative alpha and meR = relative m_e (see e.g. 1705.03925) */
+--- a/external/RecfastCLASS/wrap_recfast.h
++++ b/external/RecfastCLASS/wrap_recfast.h
+@@ -57,6 +57,8 @@
+   double fsR, meR;
+ 
+   enum recfast_photoion_modes photoion_mode;
++  double io_inverse_upward_rates_factor;
++  double io_line_escape_factor;
+ 
+   ErrorMsg error_message;
+ 
+--- a/include/background.h
++++ b/include/background.h
+@@ -61,7 +61,24 @@
+   double Omega0_g; /**< \f$ \Omega_{0 \gamma} \f$: photons */
+   double T_cmb;    /**< \f$ T_{cmb} \f$: current CMB temperature in Kelvins */
+ 
+-  double Omega0_b; /**< \f$ \Omega_{0 b} \f$: baryons */
++  double Omega0_b; /**< \f$ \Omega_{0 b} \f$: legacy baryon density, kept equal to the geometric/inventory baryon density */
++  double Omega0_b_geom; /**< \f$ \Omega_{0 b,\mathrm{geom}} \f$: geometric/inventory baryon density; trace: Paper 12 §3.2 (BDP, \f$ f_b = 2\gamma/x \f$) plus Paper 31 §15.2 chemistry/inventory routing */
++  double Omega0_b_eff; /**< \f$ \Omega_{0 b,\mathrm{eff}} \f$: reduced acoustic/readout candidate baryon density; trace: Paper 12 §4.2 master formula \f$ \omega_{b,\mathrm{eff}} = (\ln\Delta/4)\,\omega_{m,\mathrm{geom}} \f$, carried into Paper 26 §3.4 / Paper 31 §15.2. Paper 34 later narrows the isolated primitive local R-leg to the inventory branch instead. */
++  double Omega0_b_clustering; /**< \f$ \Omega_{0 b,\mathrm{clustering}} \f$: clustering baryon density; trace: Paper 19 Theorem 19.JC4 / \f$ \alpha=3/2 \f$ Jacobian rung, summarized in Paper 31 §15.2 */
++  short io_use_eff_baryons_for_opacity; /**< UNTRACED diagnostic switch: Paper 26 §3.3-3.4 and Paper 31 §15.2 keep primitive Thomson opacity on \f$ \omega_{b,\mathrm{geom}} \f$, not \f$ \omega_{b,\mathrm{eff}} \f$ */
++  short io_apply_baryon_boundary_projection; /**< conditional reduced-readout move; trace: Paper 26 §3.4 Theorem 26.AV' closes visibility/readout only under premise AV1 */
++  double io_visibility_opacity_factor; /**< UNTRACED diagnostic kernel deformation \f$ c \f$ in \f$ d\kappa_c = c\,d\kappa \f$, \f$ e^{-\kappa_c} = e^{-\kappa}{}^c \f$; Paper 31 §15.3 does not derive this coefficient */
++  double io_source_sw_factor; /**< UNTRACED diagnostic source-packet multiplier on the local Sachs-Wolfe / monopole source packet */
++  double io_source_dop_factor; /**< UNTRACED diagnostic source-packet multiplier on the local Doppler / velocity source packet */
++  double io_source_pol_factor; /**< UNTRACED diagnostic source-packet multiplier on the local polarization source packet */
++  double io_reion_pol_factor; /**< UNTRACED diagnostic source-packet multiplier on the reionization-window scalar polarization source */
++  double io_source_metric_factor; /**< UNTRACED diagnostic source-packet multiplier on scalar metric/Weyl contributions inside the primary CMB source packet */
++  double io_acoustic_r_factor; /**< UNTRACED diagnostic multiplier on the photon-baryon inertia ratio \f$ R \f$ inside the acoustic evolution system; not a theorem-grade replacement for the primitive baryon-slot selection */
++  double io_acoustic_metric_factor; /**< UNTRACED diagnostic multiplier on metric_euler inside the photon-baryon acoustic evolution system */
++  double io_acoustic_scattering_factor; /**< UNTRACED diagnostic multiplier on the Thomson scattering rate inside the photon-baryon acoustic evolution system */
++  double io_acoustic_scattering_ionization_amp; /**< UNTRACED diagnostic ionization-window amplitude \f$ a \f$ in \f$ d\kappa_{\mathrm{eff}} = d\kappa \times \mathrm{factor}\times(1+a\,u_{x_e}) \f$ */
++  double io_acoustic_drag_factor; /**< UNTRACED diagnostic multiplier on local dipole/drag Thomson terms inside the photon-baryon evolution */
++  double io_acoustic_hierarchy_factor; /**< UNTRACED diagnostic multiplier on photon shear/higher-multipole/polarization Thomson damping terms; Paper 31 §15.3 leaves the exact Thomson/diffusion hierarchy open */
+ 
+   double Omega0_ur; /**< \f$ \Omega_{0 \nu r} \f$: ultra-relativistic neutrinos */
+ 
+@@ -162,7 +179,9 @@
+   /* end of vector in short format, now quantities in normal format */
+ 
+   int index_bg_rho_g;         /**< photon density */
+-  int index_bg_rho_b;         /**< baryon density */
++  int index_bg_rho_b;         /**< geometric/inventory baryon density */
++  int index_bg_rho_b_eff;     /**< effective/acoustic baryon density */
++  int index_bg_rho_b_clustering; /**< clustering baryon density */
+   int index_bg_rho_cdm;       /**< cdm density */
+   int index_bg_rho_idm;       /**< idm density */
+   int index_bg_rho_lambda;    /**< cosmological constant density */
+@@ -465,7 +484,13 @@
+                            struct background *pba
+                            );
+ 
+-  int background_ncdm_momenta(
++  int ny_active(struct background *pba);
++double ny_mass(struct background *pba, int species, double phi);
++double ny_half_mass2_prime(struct background *pba, int species, double phi);
++void ny_moments(struct background *pba, double a, double phi,
++                double *source, double *curvature, double *pressure_prime);
++
++int background_ncdm_momenta(
+                               double * qvec,
+                               double * wvec,
+                               int qsize,
+--- a/include/thermodynamics.h
++++ b/include/thermodynamics.h
+@@ -81,6 +81,16 @@
+   short compute_cb2_derivatives; /**< do we want to include in computation derivatives of baryon sound speed? */
+ 
+   short compute_damping_scale; /**< do we want to compute the simplest analytic approximation to the photon damping (or diffusion) scale? */
++
++  short io_recombination_local_hubble; /**< whether primordial recombination should use the locally transported OS-proper-time Hubble rate rather than the projected observer-side H(z) */
++  short io_recombination_use_tio_temperature; /**< whether primordial recombination should use the local bulk T_IO photon-temperature branch rather than the observer-side GTTP temperature branch */
++  short io_recombination_inverse_upward_rates; /**< whether primordial recombination should apply the inverse one-slot bridge factor f_Gamma^-1 to local upward radiative coefficients */
++  short io_recombination_line_escape_complement; /**< whether primordial recombination should apply the direct one-slot complement f_Gamma to local line-escape rates */
++  short io_recombination_lya_diffusion_complement; /**< whether primordial recombination should apply the direct one-slot complement f_Gamma to the HyRec Ly-alpha diffusion / virtual-bin transfer rates */
++  short io_recombination_use_full_hyrec; /**< whether HyRec should run in FULL radiative-transfer mode rather than the default SWIFT compression */
++  double io_recombination_x; /**< IO recombination transport ratio x = r_s / R_U sourced from the top-level parameter file */
++  double io_recombination_gamma; /**< IO recombination transport gamma sourced from the top-level parameter file; gamma = 0 must reduce the IO transport hooks to LCDM no-ops */
++  double io_recombination_rs_m; /**< IO recombination Schwarzschild radius in meters sourced from the top-level parameter file */
+ 
+   /** parameters for interacting dark matter */
+ 
+@@ -290,7 +300,8 @@
+   //@{
+ 
+   double fHe;  /**< \f$ f_{He} \f$: primordial helium-to-hydrogen nucleon ratio 4*n_He/n_H */
+-  double n_e;  /**< total number density of electrons today (free or not) */
++  double n_e;  /**< total number density of electrons today (free or not), for geometric chemistry/inventory */
++  double n_e_opacity;  /**< effective total number density of electrons today used in Thomson opacity */
+ 
+   //@}
+ 
+@@ -461,7 +472,8 @@
+   double YHe;          /**< defined as in RECFAST : primordial helium mass fraction */
+   double fHe;          /**< defined as in RECFAST : primordial helium-to-hydrogen nucleon ratio */
+   double SIunit_H0;    /**< defined as in RECFAST : Hubble parameter today in SI units */
+-  double SIunit_nH0;   /**< defined as in RECFAST : Hydrogen number density today in SI units*/
++  double SIunit_nH0;   /**< defined as in RECFAST : Hydrogen number density today in SI units for chemistry */
++  double SIunit_nH0_opacity;   /**< Hydrogen number density today in SI units used in Thomson opacity */
+   double Tcmb;         /**< CMB temperature today in Kelvin */
+ 
+   /* Most important and useful constants */
+--- a/include/transfer.h
++++ b/include/transfer.h
+@@ -87,6 +87,11 @@
+                           lensing potential */
+   double lcmb_pivot;   /**< if lcmb_tilt non-zero, corresponding pivot
+                           scale */
++  double lcmb_curved_shift; /**< optional closed/open-curvature shift in the
++                               lensing-source kernel, entering as
++                               (k^2 + lcmb_curved_shift*K)^lcmb_curved_order */
++  double lcmb_curved_order; /**< optional extra power for the exact curved-space
++                               lensing-source kernel */
+ 
+   double selection_bias[_SELECTION_NUM_MAX_];               /**< light-to-mass bias in the transfer function of density number count */
+   double selection_magnification_bias[_SELECTION_NUM_MAX_]; /**< magnification bias in the transfer function of density number count */
+--- a/source/background.c
++++ b/source/background.c
+@@ -428,11 +428,16 @@
+   dp_dloga += -(4./3.) * pvecback[pba->index_bg_rho_g];
+   rho_r += pvecback[pba->index_bg_rho_g];
+ 
+-  /* baryons */
+-  pvecback[pba->index_bg_rho_b] = pba->Omega0_b * pow(pba->H0,2) / pow(a,3);
+-  rho_tot += pvecback[pba->index_bg_rho_b];
++  /* Trace boundary: inventory/recombination and isolated primitive local
++     momentum loading use rho_b_geom; background matter growth uses
++     rho_b_clustering. The separate reduced acoustic/readout slot rho_b_eff
++     remains available for later observer-side packaging only. */
++  pvecback[pba->index_bg_rho_b] = pba->Omega0_b_geom * pow(pba->H0,2) / pow(a,3);
++  pvecback[pba->index_bg_rho_b_eff] = pba->Omega0_b_eff * pow(pba->H0,2) / pow(a,3);
++  pvecback[pba->index_bg_rho_b_clustering] = pba->Omega0_b_clustering * pow(pba->H0,2) / pow(a,3);
++  rho_tot += pvecback[pba->index_bg_rho_b_clustering];
+   p_tot += 0;
+-  rho_m += pvecback[pba->index_bg_rho_b];
++  rho_m += pvecback[pba->index_bg_rho_b_clustering];
+ 
+   /* cdm */
+   if (pba->has_cdm == _TRUE_) {
+@@ -501,7 +506,7 @@
+                                          pba->q_ncdm_bg[n_ncdm],
+                                          pba->w_ncdm_bg[n_ncdm],
+                                          pba->q_size_ncdm_bg[n_ncdm],
+-                                         pba->M_ncdm[n_ncdm],
++                                         ny_active(pba) ? ny_mass(pba,n_ncdm,pvecback_B[pba->index_bi_phi_scf]) : pba->M_ncdm[n_ncdm],
+                                          pba->factor_ncdm[n_ncdm],
+                                          1./a-1.,
+                                          NULL,
+@@ -593,6 +598,12 @@
+     /** The contribution of scf was not added to dp_dloga, add p_scf_prime here: */
+     pvecback[pba->index_bg_p_prime_scf] = pvecback[pba->index_bg_phi_prime_scf]*
+       (-pvecback[pba->index_bg_phi_prime_scf]*pvecback[pba->index_bg_H]/a-2./3.*pvecback[pba->index_bg_dV_scf]);
++    if (ny_active(pba)) {
++      double source, curvature, pressure_prime;
++      ny_moments(pba,a,phi,&source,&curvature,&pressure_prime);
++      pvecback[pba->index_bg_p_prime_scf] -= source*phi_prime;
++      pvecback[pba->index_bg_p_tot_prime] += pressure_prime*phi_prime;
++    }
+     pvecback[pba->index_bg_p_tot_prime] += pvecback[pba->index_bg_p_prime_scf];
+   }
+ 
+@@ -692,7 +703,7 @@
+ 
+     // find a_equality (needed because EDE tracks first radiation, then matter)
+     Omega_r = pba->Omega0_g * (1. + 3.044 * 7./8.*pow(4./11.,4./3.)); // assumes LambdaCDM + eventually massive neutrinos so light that they are relativistic at equality; needs to be generalised later on.
+-    Omega_m = pba->Omega0_b;
++    Omega_m = pba->Omega0_b_clustering;
+     if (pba->has_cdm == _TRUE_) Omega_m += pba->Omega0_cdm;
+     if (pba->has_idm == _TRUE_) Omega_m += pba->Omega0_idm;
+     if (pba->has_dcdm == _TRUE_)
+@@ -1043,6 +1054,8 @@
+ 
+   /* - index for rho_b (baryon density) */
+   class_define_index(pba->index_bg_rho_b,_TRUE_,index_bg,1);
++  class_define_index(pba->index_bg_rho_b_eff,_TRUE_,index_bg,1);
++  class_define_index(pba->index_bg_rho_b_clustering,_TRUE_,index_bg,1);
+ 
+   /* - index for rho_cdm */
+   class_define_index(pba->index_bg_rho_cdm,pba->has_cdm,index_bg,1);
+@@ -1597,6 +1610,125 @@
+  *
+  */
+ 
++/* Signed analytic mass derivative, regular at a massless point.
++ * rho units in CLASS are 8 pi G rho_physical / 3. */
++
++static int cyclic_active(struct background *pba) {
++  return pba->scf_parameters_size == 9 && pba->scf_parameters[0] == 4.;
++}
++
++/* Lambda is in units of the squared 0.05 eV reference mass. */
++static void cyclic_spectrum(struct background *pba, double phi,
++                            double lam[3], double first[3], double second[3]) {
++  double *p = pba->scf_parameters;
++  double f=p[2], s1=p[3], s2=p[4], d0=p[5], b=p[6];
++  static __thread int initialized=0;
++  static __thread double xphi, params[5], cache[3][3];
++  if (initialized && phi==xphi && params[0]==f && params[1]==s1 &&
++      params[2]==s2 && params[3]==d0 && params[4]==b) {
++    for (int i=0;i<3;i++) {
++      lam[i]=cache[0][i]; first[i]=cache[1][i]; second[i]=cache[2][i];
++    }
++    return;
++  }
++  initialized=1; xphi=phi;
++  params[0]=f; params[1]=s1; params[2]=s2; params[3]=d0; params[4]=b;
++  double angle=phi/f, q=(s1*s1-3.*s2)/9., ctr=s1/3.;
++  double d=d0+2.*b*pow(cos(angle/2.),2);
++  double arg=(d-ctr*(s2-2.*ctr*ctr))/(2.*q*sqrt(q));
++  lam[2]=ctr+2.*sqrt(q)*cos(acos(arg)/3.);
++  double lo_sum=s1-lam[2], lo_product=d/lam[2];
++  lam[1]=.5*(lo_sum+sqrt(lo_sum*lo_sum-4.*lo_product));
++  lam[0]=lo_product/lam[1];
++  for (int i=0;i<3;++i) {
++    double k=(lam[i]-lam[(i+1)%3])*(lam[i]-lam[(i+2)%3]);
++    first[i]=-b*sin(angle)/(f*k);
++    second[i]=(-b*cos(angle)/(f*f)-(6.*lam[i]-2.*s1)*first[i]*first[i])/k;
++    cache[0][i]=lam[i]; cache[1][i]=first[i]; cache[2][i]=second[i];
++  }
++}
++
++static void cyclic_V(struct background *pba,double phi, int order, double *v) {
++  double lam[3], first[3], second[3], baseline[3];
++  cyclic_spectrum(pba,phi,lam,first,second);
++  double sum=0.;
++  if (order==0) {
++    double unused[3], unused2[3];
++    cyclic_spectrum(pba,0.,baseline,unused,unused2);
++    for (int i=0;i<3;++i)
++      sum+=baseline[i]*baseline[i]*log(baseline[i])-lam[i]*lam[i]*log(lam[i]);
++  } else if (order==1) {
++    for (int i=0;i<3;++i)
++      sum-=(2.*lam[i]*log(lam[i])+lam[i])*first[i];
++  } else {
++    for (int i=0;i<3;++i)
++      sum-=(2.*log(lam[i])+3.)*first[i]*first[i]+(2.*lam[i]*log(lam[i])+lam[i])*second[i];
++  }
++  *v=3.*pba->H0*pba->H0*pba->scf_parameters[1]*sum;
++}
++int ny_active(struct background *pba) {
++  return cyclic_active(pba) || (pba->scf_parameters_size == 6 && pba->scf_parameters[0] == 3.);
++}
++
++double ny_mass(struct background *pba, int i, double phi) {
++  if (cyclic_active(pba)) {
++    double lam[3], first[3], second[3];
++    cyclic_spectrum(pba,phi,lam,first,second);
++    double conversion=.05 * _eV_ / (_k_B_ * pba->T_cmb * pba->T_ncdm[i]);
++    return sqrt(lam[i])*conversion;
++  }
++  return pba->M_ncdm[i] * cos(phi/(2.*pba->scf_parameters[2])) / pba->scf_parameters[3];
++}
++
++double ny_half_mass2_prime(struct background *pba, int i, double phi) {
++  if (cyclic_active(pba)) {
++    double lam[3], first[3], second[3];
++    cyclic_spectrum(pba,phi,lam,first,second);
++    double conversion=.05 * _eV_ / (_k_B_ * pba->T_cmb * pba->T_ncdm[i]);
++    return .5*first[i]*conversion*conversion;
++  }
++  double bare = pba->M_ncdm[i]/pba->scf_parameters[3];
++  double f = pba->scf_parameters[2];
++  return -.25*bare*bare*sin(phi/f)/f;
++}
++
++void ny_moments(struct background *pba, double a, double phi,
++                double *source, double *curvature, double *pressure_prime) {
++  *source = *curvature = *pressure_prime = 0.;
++  double a2 = a*a, f = pba->scf_parameters[2];
++  if (cyclic_active(pba)) {
++    double lam[3], first[3], second[3];
++    cyclic_spectrum(pba,phi,lam,first,second);
++    for (int i=0; i<3; ++i) {
++      double cv=.05 * _eV_ / (_k_B_ * pba->T_cmb * pba->T_ncdm[i]);
++      double scale=a2*cv*cv, b=.5*scale*first[i], db=.5*scale*second[i];
++      for (int j=0; j<pba->q_size_ncdm_bg[i]; ++j) {
++        double q=pba->q_ncdm_bg[i][j], q2=q*q, e=sqrt(q2+scale*lam[i]);
++        double w=pba->factor_ncdm[i]*pba->w_ncdm_bg[i][j]*q2/(a2*a2);
++        *source+=w*b/e;
++        *curvature+=w*(db/e-b*b/(e*e*e));
++        *pressure_prime-=w*q2*b/(3.*e*e*e);
++      }
++    }
++    return;
++  }
++
++  for (int i=0; i<pba->N_ncdm; ++i) {
++    double m = ny_mass(pba,i,phi);
++    double bare = pba->M_ncdm[i]/pba->scf_parameters[3];
++    double b = a2*ny_half_mass2_prime(pba,i,phi);
++    double db = -.25*a2*bare*bare*cos(phi/f)/(f*f);
++    for (int j=0; j<pba->q_size_ncdm_bg[i]; ++j) {
++      double q = pba->q_ncdm_bg[i][j], q2 = q*q;
++      double e = sqrt(q2+a2*m*m);
++      double w = pba->factor_ncdm[i]*pba->w_ncdm_bg[i][j]*q2/(a2*a2);
++      *source += w*b/e;
++      *curvature += w*(db/e-b*b/(e*e*e));
++      *pressure_prime -= w*q2*b/(3.*e*e*e);
++    }
++  }
++}
++
+ int background_ncdm_momenta(
+                             /* Only calculate for non-NULL pointers: */
+                             double * qvec,
+@@ -2095,7 +2227,7 @@
+   pba->Omega0_de = 1. - (pba->Omega0_m + pba->Omega0_r + pba->Omega0_k);
+ 
+   /* Compute the density fraction of non-free-streaming matter (in the minimal LambdaCDM model, this would be just Omega_b + Omega_cdm). This definition takes into account interating, decaying and warm dark matter, but it would need to be refined if some part of the matter component was modelled by the fluid (fld) or the scalar field (scf). */
+-  pba->Omega0_nfsm =  pba->Omega0_b;
++  pba->Omega0_nfsm =  pba->Omega0_b_clustering;
+   if (pba->has_cdm == _TRUE_)
+     pba->Omega0_nfsm += pba->Omega0_cdm;
+   if (pba->has_idm == _TRUE_)
+@@ -2629,12 +2761,18 @@
+              error_message,
+              "rho_g = %e instead of strictly positive",pvecback[pba->index_bg_rho_g]);
+ 
+-  /** - calculate detivative of sound horizon \f$ drs/dloga = drs/dtau * dtau/dloga = c_s/aH \f$*/
++  /** - calculate detivative of sound horizon \f$ drs/dloga = drs/dtau * dtau/dloga = c_s/aH \f$.
++      Paper 34 sharpens the primitive local claim: for the isolated
++      momentum-loading leg \f$ R = 3\rho_b/(4\rho_\gamma) \f$, the
++      theorem-grade selection is the inventory branch
++      \f$ \rho_{b,\mathrm{geom}} \f$. */
+   dy[pba->index_bi_rs] = 1./a/H/sqrt(3.*(1.+3.*pvecback[pba->index_bg_rho_b]/4./pvecback[pba->index_bg_rho_g]))*sqrt(1.-pba->K*y[pba->index_bi_rs]*y[pba->index_bi_rs]); // TBC: curvature correction
+ 
+   /** - solve second order growth equation \f$ [D''(\tau)=-aHD'(\tau)+3/2 a^2 \rho_M D(\tau) \f$
+-      written as \f$ dD/dloga = D' / (aH) \f$ and \f$ dD'/dloga = -D' + (3/2) (a/H) \rho_M D \f$ */
+-  rho_M = pvecback[pba->index_bg_rho_b];
++      written as \f$ dD/dloga = D' / (aH) \f$ and \f$ dD'/dloga = -D' + (3/2) (a/H) \rho_M D \f$.
++      The growth source uses the Paper 19 clustering rung
++      \f$ \rho_{b,\mathrm{clustering}} \f$. */
++  rho_M = pvecback[pba->index_bg_rho_b_clustering];
+   if (pba->has_cdm == _TRUE_) {
+     rho_M += pvecback[pba->index_bg_rho_cdm];
+   }
+@@ -2665,6 +2803,12 @@
+         written as \f$ d\phi/dlna = phi' / (aH) \f$ and \f$ d\phi'/dlna = -2*phi' - (a/H) dV \f$ */
+     dy[pba->index_bi_phi_scf] = y[pba->index_bi_phi_prime_scf]/a/H;
+     dy[pba->index_bi_phi_prime_scf] = - 2*y[pba->index_bi_phi_prime_scf] - a*dV_scf(pba,y[pba->index_bi_phi_scf])/H ;
++    if (ny_active(pba)) {
++      double source, curvature, pressure_prime;
++      ny_moments(pba,a,y[pba->index_bi_phi_scf],&source,&curvature,&pressure_prime);
++      dy[pba->index_bi_phi_prime_scf] -= 3.*a*source/H;
++    }
++
+   }
+ 
+   return _SUCCESS_;
+@@ -2803,7 +2947,7 @@
+ 
+     printf(" ---> Nonrelativistic Species \n");
+     class_print_species("Bayrons",b);
+-    budget_matter+=pba->Omega0_b;
++    budget_matter+=pba->Omega0_b_clustering;
+     if (pba->has_cdm == _TRUE_) {
+       class_print_species("Cold Dark Matter",cdm);
+       budget_matter+=pba->Omega0_cdm;
+@@ -2991,17 +3135,56 @@
+ double V_scf(
+              struct background *pba,
+              double phi) {
++  if (cyclic_active(pba)) {
++    double v;
++    cyclic_V(pba,phi,0,&v);
++    return v;
++  }
++  /* IO test potentials in M_Pl units, normalized by 3 H0^2. */
++  if (pba->scf_parameters_size == 5 || ny_active(pba)) {
++    double f = pba->scf_parameters[2];
++    double q = phi/f;
++    double t = tanh(q);
++    double height = 3.*pba->H0*pba->H0*pba->scf_parameters[1];
++    return height * ((pba->scf_parameters[0] == 1. || ny_active(pba)) ? pow(sin(q/2.),2) : t*t);
++  }
+   return  V_e_scf(pba,phi)*V_p_scf(pba,phi);
+ }
+ 
+ double dV_scf(
+               struct background *pba,
+               double phi) {
++  if (cyclic_active(pba)) {
++    double v;
++    cyclic_V(pba,phi,1,&v);
++    return v;
++  }
++  /* IO test potentials in M_Pl units, normalized by 3 H0^2. */
++  if (pba->scf_parameters_size == 5 || ny_active(pba)) {
++    double f = pba->scf_parameters[2];
++    double q = phi/f;
++    double t = tanh(q);
++    double height = 3.*pba->H0*pba->H0*pba->scf_parameters[1];
++    return height * ((pba->scf_parameters[0] == 1. || ny_active(pba)) ? sin(q)/(2.*f) : 2.*t*(1.-t*t)/f);
++  }
+   return dV_e_scf(pba,phi)*V_p_scf(pba,phi) + V_e_scf(pba,phi)*dV_p_scf(pba,phi);
+ }
+ 
+ double ddV_scf(
+                struct background *pba,
+                double phi) {
++  if (cyclic_active(pba)) {
++    double v;
++    cyclic_V(pba,phi,2,&v);
++    return v;
++  }
++  /* IO test potentials in M_Pl units, normalized by 3 H0^2. */
++  if (pba->scf_parameters_size == 5 || ny_active(pba)) {
++    double f = pba->scf_parameters[2];
++    double q = phi/f;
++    double t = tanh(q);
++    double height = 3.*pba->H0*pba->H0*pba->scf_parameters[1];
++    return height * ((pba->scf_parameters[0] == 1. || ny_active(pba)) ? cos(q)/(2.*f*f) : 2.*(1.-t*t)*(1.-3.*t*t)/(f*f));
++  }
+   return ddV_e_scf(pba,phi)*V_p_scf(pba,phi) + 2*dV_e_scf(pba,phi)*dV_p_scf(pba,phi) + V_e_scf(pba,phi)*ddV_p_scf(pba,phi);
+ }
+--- a/source/input.c
++++ b/source/input.c
+@@ -1203,7 +1203,7 @@
+       dxdy[index_guess] = 1.;
+       break;
+     case Omega_dcdmdr:
+-      Omega_M = ba.Omega0_cdm+ba.Omega0_idm+ba.Omega0_dcdmdr+ba.Omega0_b;
++      Omega_M = ba.Omega0_cdm+ba.Omega0_idm+ba.Omega0_dcdmdr+ba.Omega0_b_clustering;
+       /* *
+        * This formula is exact in a Matter + Lambda Universe, but only for Omega_dcdm,
+        * not the combined.
+@@ -1222,7 +1222,7 @@
+       dxdy[index_guess] = 1./a_decay;
+       break;
+     case omega_dcdmdr:
+-      Omega_M = ba.Omega0_cdm+ba.Omega0_idm+ba.Omega0_dcdmdr+ba.Omega0_b;
++      Omega_M = ba.Omega0_cdm+ba.Omega0_idm+ba.Omega0_dcdmdr+ba.Omega0_b_clustering;
+       gamma = ba.Gamma_dcdm/ba.H0;
+       if (gamma < 1)
+         a_decay = 1.0;
+@@ -1255,7 +1255,7 @@
+       /* This works since correspondence is Omega_ini_dcdm -> Omega_dcdmdr and
+          omega_ini_dcdm -> omega_dcdmdr */
+       Omega0_dcdmdr *=pfzw->target_value[index_guess];
+-      Omega_M = ba.Omega0_cdm+ba.Omega0_idm+Omega0_dcdmdr+ba.Omega0_b;
++      Omega_M = ba.Omega0_cdm+ba.Omega0_idm+Omega0_dcdmdr+ba.Omega0_b_clustering;
+       gamma = ba.Gamma_dcdm/ba.H0;
+       if (gamma < 1)
+         a_decay = 1.0;
+@@ -2433,6 +2433,158 @@
+   }
+   class_test(pba->Omega0_b<0,errmsg,"You cannot set the baryon density to negative values.");
+ 
++  /* By default, all typed baryon densities fall back to the legacy value. */
++  pba->Omega0_b_geom = pba->Omega0_b;
++  pba->Omega0_b_eff = pba->Omega0_b;
++  pba->Omega0_b_clustering = pba->Omega0_b;
++
++  /* Optional typed baryon dictionary inputs. */
++  class_call(parser_read_double(pfc,"Omega_b_geom",&param1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  class_call(parser_read_double(pfc,"omega_b_geom",&param2,&flag2,errmsg),
++             errmsg,
++             errmsg);
++  class_test(((flag1 == _TRUE_) && (flag2 == _TRUE_)),
++             errmsg,
++             "You can only enter one of 'Omega_b_geom' or 'omega_b_geom'.");
++  if (flag1 == _TRUE_) {
++    pba->Omega0_b_geom = param1;
++  }
++  if (flag2 == _TRUE_) {
++    pba->Omega0_b_geom = param2/pba->h/pba->h;
++  }
++  class_test(pba->Omega0_b_geom<0,
++             errmsg,
++             "You cannot set the geometric baryon density to negative values.");
++
++  class_call(parser_read_double(pfc,"Omega_b_eff",&param1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  class_call(parser_read_double(pfc,"omega_b_eff",&param2,&flag2,errmsg),
++             errmsg,
++             errmsg);
++  class_test(((flag1 == _TRUE_) && (flag2 == _TRUE_)),
++             errmsg,
++             "You can only enter one of 'Omega_b_eff' or 'omega_b_eff'.");
++  if (flag1 == _TRUE_) {
++    pba->Omega0_b_eff = param1;
++  }
++  if (flag2 == _TRUE_) {
++    pba->Omega0_b_eff = param2/pba->h/pba->h;
++  }
++  class_test(pba->Omega0_b_eff<0,
++             errmsg,
++             "You cannot set the effective baryon density to negative values.");
++
++  class_call(parser_read_double(pfc,"Omega_b_clustering",&param1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  class_call(parser_read_double(pfc,"omega_b_clustering",&param2,&flag2,errmsg),
++             errmsg,
++             errmsg);
++  class_test(((flag1 == _TRUE_) && (flag2 == _TRUE_)),
++             errmsg,
++             "You can only enter one of 'Omega_b_clustering' or 'omega_b_clustering'.");
++  if (flag1 == _TRUE_) {
++    pba->Omega0_b_clustering = param1;
++  }
++  if (flag2 == _TRUE_) {
++    pba->Omega0_b_clustering = param2/pba->h/pba->h;
++  }
++  class_test(pba->Omega0_b_clustering<0,
++             errmsg,
++             "You cannot set the clustering baryon density to negative values.");
++
++  pba->io_use_eff_baryons_for_opacity = _FALSE_;
++  class_call(parser_read_string(pfc,"io_baryon_opacity_source",&string1,&flag1,errmsg),
++             errmsg,
++             errmsg);
++  if (flag1 == _TRUE_) {
++    if ((strstr(string1,"geom") != NULL) || (strstr(string1,"inventory") != NULL)) {
++      pba->io_use_eff_baryons_for_opacity = _FALSE_;
++    }
++    else if ((strstr(string1,"eff") != NULL) || (strstr(string1,"effective") != NULL) || (strstr(string1,"acoustic") != NULL)) {
++      pba->io_use_eff_baryons_for_opacity = _TRUE_;
++    }
++    else {
++      class_stop(errmsg,
++                 "For 'io_baryon_opacity_source', choose one of {'geom','inventory','eff','effective','acoustic'}.");
++    }
++  }
++
++  pba->io_apply_baryon_boundary_projection = _FALSE_;
++  class_read_flag("io_apply_baryon_boundary_projection",pba->io_apply_baryon_boundary_projection);
++  pba->io_visibility_opacity_factor = 1.0;
++  class_read_double("io_visibility_opacity_factor",pba->io_visibility_opacity_factor);
++  pba->io_source_sw_factor = 1.0;
++  pba->io_source_dop_factor = 1.0;
++  pba->io_source_pol_factor = 1.0;
++  pba->io_reion_pol_factor = 1.0;
++  pba->io_source_metric_factor = 1.0;
++  pba->io_acoustic_r_factor = 1.0;
++  pba->io_acoustic_metric_factor = 1.0;
++  pba->io_acoustic_scattering_factor = 1.0;
++  pba->io_acoustic_scattering_ionization_amp = 0.0;
++  pba->io_acoustic_drag_factor = 1.0;
++  pba->io_acoustic_hierarchy_factor = 1.0;
++  pth->io_recombination_local_hubble = _FALSE_;
++  pth->io_recombination_use_tio_temperature = _FALSE_;
++  pth->io_recombination_inverse_upward_rates = _FALSE_;
++  pth->io_recombination_line_escape_complement = _FALSE_;
++  pth->io_recombination_lya_diffusion_complement = _FALSE_;
++  pth->io_recombination_use_full_hyrec = _FALSE_;
++  pth->io_recombination_x = 1.0;
++  pth->io_recombination_gamma = 0.0;
++  pth->io_recombination_rs_m = 1.0;
++  class_read_double("io_source_sw_factor",pba->io_source_sw_factor);
++  class_read_double("io_source_dop_factor",pba->io_source_dop_factor);
++  class_read_double("io_source_pol_factor",pba->io_source_pol_factor);
++  class_read_double("io_reion_pol_factor",pba->io_reion_pol_factor);
++  class_read_double("io_source_metric_factor",pba->io_source_metric_factor);
++  class_read_double("io_acoustic_r_factor",pba->io_acoustic_r_factor);
++  class_read_double("io_acoustic_metric_factor",pba->io_acoustic_metric_factor);
++  class_read_double("io_acoustic_scattering_factor",pba->io_acoustic_scattering_factor);
++  class_read_double("io_acoustic_scattering_ionization_amp",pba->io_acoustic_scattering_ionization_amp);
++  class_read_double("io_acoustic_drag_factor",pba->io_acoustic_drag_factor);
++  class_read_double("io_acoustic_hierarchy_factor",pba->io_acoustic_hierarchy_factor);
++  class_read_flag("io_recombination_local_hubble",pth->io_recombination_local_hubble);
++  class_read_flag("io_recombination_use_tio_temperature",pth->io_recombination_use_tio_temperature);
++  class_read_flag("io_recombination_inverse_upward_rates",pth->io_recombination_inverse_upward_rates);
++  class_read_flag("io_recombination_line_escape_complement",pth->io_recombination_line_escape_complement);
++  class_read_flag("io_recombination_lya_diffusion_complement",pth->io_recombination_lya_diffusion_complement);
++  class_read_flag("io_recombination_use_full_hyrec",pth->io_recombination_use_full_hyrec);
++  class_read_double("io_recombination_x",pth->io_recombination_x);
++  class_read_double("io_recombination_gamma",pth->io_recombination_gamma);
++  class_read_double("io_recombination_rs_m",pth->io_recombination_rs_m);
++  class_test(pba->io_acoustic_r_factor <= 0.,
++             errmsg,
++             "io_acoustic_r_factor must be strictly positive.");
++  class_test(pba->io_reion_pol_factor <= 0.,
++             errmsg,
++             "io_reion_pol_factor must be strictly positive.");
++  class_test(pba->io_acoustic_metric_factor <= 0.,
++             errmsg,
++             "io_acoustic_metric_factor must be strictly positive.");
++  class_test(pba->io_acoustic_scattering_factor <= 0.,
++             errmsg,
++             "io_acoustic_scattering_factor must be strictly positive.");
++  class_test(pba->io_acoustic_drag_factor <= 0.,
++             errmsg,
++             "io_acoustic_drag_factor must be strictly positive.");
++  class_test(pba->io_acoustic_hierarchy_factor <= 0.,
++             errmsg,
++             "io_acoustic_hierarchy_factor must be strictly positive.");
++  class_test((pth->io_recombination_gamma != 0.0) && (pth->io_recombination_x <= 0.0),
++             errmsg,
++             "io_recombination_x must be strictly positive whenever io_recombination_gamma is non-zero.");
++  class_test((pth->io_recombination_gamma != 0.0) && (pth->io_recombination_rs_m <= 0.0),
++             errmsg,
++             "io_recombination_rs_m must be strictly positive whenever io_recombination_gamma is non-zero.");
++
++  /* Keep the legacy slot equal to the geometric/inventory baryon density. */
++  pba->Omega0_b = pba->Omega0_b_geom;
++
+ 
+   /** 3) Omega_0_ur (ultra-relativistic species / massless neutrino) */
+   /* Read */
+@@ -2532,8 +2684,8 @@
+   class_test(Omega_m_remaining<0,errmsg, "You cannot set the total matter density to negative values.");
+   class_test(has_cdm_userdefined == _TRUE_ && has_m_budget == _TRUE_, errmsg, "If you want to use 'Omega_m' you cannot fix 'Omega_cdm' simultaneously. Please remove either 'Omega_cdm' or 'Omega_m' from the input file.");
+   if (has_m_budget == _TRUE_) {
+-    class_test(Omega_m_remaining < pba->Omega0_b, errmsg, "Too much energy density from matter species. At this point only %e is left for Omega_m, but requested 'Omega_b = %e'",Omega_m_remaining, pba->Omega0_b);
+-    Omega_m_remaining-= pba->Omega0_b;
++    class_test(Omega_m_remaining < pba->Omega0_b_clustering, errmsg, "Too much energy density from matter species. At this point only %e is left for Omega_m, but requested 'Omega_b_clustering = %e'",Omega_m_remaining, pba->Omega0_b_clustering);
++    Omega_m_remaining-= pba->Omega0_b_clustering;
+   }
+ 
+   /** 5) Non-cold relics (ncdm) */
+@@ -3219,7 +3371,7 @@
+   /* ** BUDGET EQUATION ** -> Add your species here */
+   /* Compute Omega_tot */
+   Omega_tot = pba->Omega0_g;
+-  Omega_tot += pba->Omega0_b;
++  Omega_tot += pba->Omega0_b_clustering;
+   Omega_tot += pba->Omega0_ur;
+   Omega_tot += pba->Omega0_cdm;
+   Omega_tot += pba->Omega0_idm;
+@@ -5097,6 +5249,8 @@
+     }
+     class_read_double("lcmb_tilt",ptr->lcmb_tilt);
+     class_read_double("lcmb_pivot",ptr->lcmb_pivot);
++    class_read_double("lcmb_curved_shift",ptr->lcmb_curved_shift);
++    class_read_double("lcmb_curved_order",ptr->lcmb_curved_order);
+   }
+ 
+   /** 3) In general, do we want to use the full Limber scheme introduced in v3.2.2? With this full Limber scheme, the calculation of the CMB lensing potential spectrum C_l^phiphi for l > ppr->l_switch_limber is based on a new integration scheme. Compared to the previous scheme, which can be recovered by switching this parameter to _FALSE_, the new scheme uses a larger k_max and a coarser k-grid (or q-grid) than the CMB transfer function. The new scheme is used by default, because the old one is inaccurate at large l due to the too small k_max. */
+@@ -5800,6 +5954,15 @@
+ 
+   /** 9) Damping scale */
+   pth->compute_damping_scale = _FALSE_;
++  pth->io_recombination_local_hubble = _FALSE_;
++  pth->io_recombination_use_tio_temperature = _FALSE_;
++  pth->io_recombination_inverse_upward_rates = _FALSE_;
++  pth->io_recombination_line_escape_complement = _FALSE_;
++  pth->io_recombination_lya_diffusion_complement = _FALSE_;
++  pth->io_recombination_use_full_hyrec = _FALSE_;
++  pth->io_recombination_x = 1.0;
++  pth->io_recombination_gamma = 0.0;
++  pth->io_recombination_rs_m = 1.0;
+ 
+   /** 10) Varying fundamental constants */
+   pba->varconst_dep = varconst_none;
+@@ -5818,6 +5981,9 @@
+ 
+   /** 2) Baryon density */
+   pba->Omega0_b = 0.02238280/pow(pba->h,2);
++  pba->Omega0_b_geom = pba->Omega0_b;
++  pba->Omega0_b_eff = pba->Omega0_b;
++  pba->Omega0_b_clustering = pba->Omega0_b;
+ 
+   /** 3) Ultra-relativistic species / massless neutrino density,
+       assuming as default value N_eff=3.044 (see 2008.01074 and
+@@ -5905,7 +6071,7 @@
+   /** 9) Dark energy contributions */
+   pba->Omega0_fld = 0.;
+   pba->Omega0_scf = 0.;
+-  pba->Omega0_lambda = 1.-pba->Omega0_k-pba->Omega0_g-pba->Omega0_ur-pba->Omega0_b-pba->Omega0_cdm-pba->Omega0_ncdm_tot-pba->Omega0_dcdmdr - pba->Omega0_idr -pba->Omega0_idm;
++  pba->Omega0_lambda = 1.-pba->Omega0_k-pba->Omega0_g-pba->Omega0_ur-pba->Omega0_b_clustering-pba->Omega0_cdm-pba->Omega0_ncdm_tot-pba->Omega0_dcdmdr - pba->Omega0_idr -pba->Omega0_idm;
+   /** 8.a) Omega fluid */
+   /** 8.a.1) PPF approximation */
+   pba->use_ppf = _TRUE_;
+@@ -6155,6 +6321,8 @@
+   ptr->lcmb_rescale=1.;
+   ptr->lcmb_tilt=0.;
+   ptr->lcmb_pivot=0.1;
++  ptr->lcmb_curved_shift=0.;
++  ptr->lcmb_curved_order=0.;
+   ppt->want_lcmb_full_limber = _TRUE_;
+ 
+   /**
+--- a/source/perturbations.c
++++ b/source/perturbations.c
+@@ -26,6 +26,67 @@
+ 
+ #include "perturbations.h"
+ #include "parallel.h"
++
++/**
++ * Uniform ODE-level Thomson envelope for the IO acoustic branch.
++ *
++ * The base constant factor multiplies the scattering rate on the whole
++ * photon-baryon acoustic system. An optional ionization-window amplitude then
++ * modulates this factor with the normalized free-electron fraction, so the
++ * correction tracks the active plasma and vanishes after recombination.
++ *
++ * UNTRACED: Paper 31 §15.3 leaves the exact Thomson/diffusion hierarchy open.
++ * This envelope is therefore a diagnostic coefficient family, not a
++ * theorem-backed paper-stack equation.
++ */
++static double perturbations_io_acoustic_scattering_uniform_factor_at_time(
++                                                                          struct background * pba,
++                                                                          struct thermodynamics * pth,
++                                                                          double * pvecthermo
++                                                                          ) {
++
++  double xe_full, u_xe, factor;
++
++  xe_full = 1. + pth->YHe/(2.*(1.-pth->YHe));
++  u_xe = pvecthermo[pth->index_th_xe]/xe_full;
++
++  if (u_xe < 0.) u_xe = 0.;
++  if (u_xe > 1.) u_xe = 1.;
++
++  factor = pba->io_acoustic_scattering_factor * (1. + pba->io_acoustic_scattering_ionization_amp * u_xe);
++
++  return factor;
++}
++
++/**
++ * Effective Thomson factor for local dipole/drag contact terms.
++ *
++ * UNTRACED diagnostic multiplier on top of the standard CLASS drag kernel.
++ */
++static double perturbations_io_acoustic_drag_factor_at_time(
++                                                            struct background * pba,
++                                                            struct thermodynamics * pth,
++                                                            double * pvecthermo
++                                                            ) {
++
++  return pba->io_acoustic_drag_factor
++    * perturbations_io_acoustic_scattering_uniform_factor_at_time(pba,pth,pvecthermo);
++}
++
++/**
++ * Effective Thomson factor for photon shear / hierarchy damping terms.
++ *
++ * UNTRACED diagnostic multiplier on top of the standard CLASS hierarchy kernel.
++ */
++static double perturbations_io_acoustic_hierarchy_factor_at_time(
++                                                                 struct background * pba,
++                                                                 struct thermodynamics * pth,
++                                                                 double * pvecthermo
++                                                                 ) {
++
++  return pba->io_acoustic_hierarchy_factor
++    * perturbations_io_acoustic_scattering_uniform_factor_at_time(pba,pth,pvecthermo);
++}
+ 
+ 
+ /**
+@@ -4453,11 +4514,16 @@
+            approximation is switched off) */
+         ppv->y[ppv->index_pt_shear_g] = ppw->tca_shear_g;
+ 
+-        ppv->y[ppv->index_pt_l3_g] = 6./7.*k/ppw->pvecthermo[pth->index_th_dkappa]*ppw->s_l[3]*ppv->y[ppv->index_pt_shear_g];        /* second-order tight-coupling approximation for l=3 */
++        {
++          double io_tca_transition_dkappa =
++            perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo)
++            * ppw->pvecthermo[pth->index_th_dkappa];
++          ppv->y[ppv->index_pt_l3_g] = 6./7.*k/io_tca_transition_dkappa*ppw->s_l[3]*ppv->y[ppv->index_pt_shear_g];        /* second-order tight-coupling approximation for l=3 */
+         ppv->y[ppv->index_pt_pol0_g] = 2.5*ppv->y[ppv->index_pt_shear_g];                                                            /* first-order tight-coupling approximation for polarization, l=0 */
+-        ppv->y[ppv->index_pt_pol1_g] = k/ppw->pvecthermo[pth->index_th_dkappa]*(5.-2.*ppw->s_l[2])/6.*ppv->y[ppv->index_pt_shear_g]; /* second-order tight-coupling approximation for polarization, l=1 */
++        ppv->y[ppv->index_pt_pol1_g] = k/io_tca_transition_dkappa*(5.-2.*ppw->s_l[2])/6.*ppv->y[ppv->index_pt_shear_g]; /* second-order tight-coupling approximation for polarization, l=1 */
+         ppv->y[ppv->index_pt_pol2_g] = 0.5*ppv->y[ppv->index_pt_shear_g];                                                            /* first-order tight-coupling approximation for polarization, l=2 */
+-        ppv->y[ppv->index_pt_pol3_g] = k/ppw->pvecthermo[pth->index_th_dkappa]*3.*ppw->s_l[3]/14.*ppv->y[ppv->index_pt_shear_g];     /* second-order tight-coupling approximation for polarization, l=3 */
++        ppv->y[ppv->index_pt_pol3_g] = k/io_tca_transition_dkappa*3.*ppw->s_l[3]/14.*ppv->y[ppv->index_pt_shear_g];     /* second-order tight-coupling approximation for polarization, l=3 */
++        }
+ 
+         if (pba->has_ur == _TRUE_) {
+ 
+@@ -5035,7 +5101,7 @@
+               // Integrate over distributions:
+               q = pba->q_ncdm[n_ncdm][index_q];
+               q2 = q*q;
+-              epsilon = sqrt(q2+a*a*pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]);
++              epsilon = sqrt(q2+a*a*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm]));
+               ppv->y[ppv->index_pt_psi0_ncdm1+ncdm_l_size*n_ncdm] +=
+                 pba->w_ncdm[n_ncdm][index_q]*q2*epsilon*
+                 ppw->pv->y[index_pt];
+@@ -5314,7 +5380,7 @@
+   rho_r = ppw->pvecback[pba->index_bg_rho_g];
+ 
+   /* 8piG/3 rho_m(t_i) */
+-  rho_m = ppw->pvecback[pba->index_bg_rho_b];
++  rho_m = ppw->pvecback[pba->index_bg_rho_b_clustering];
+ 
+   /* 8piG/3 rho_nu(t_i) (all neutrinos and collisionless relics being relativistic at that time) */
+   rho_nu = 0.;
+@@ -5372,7 +5438,7 @@
+     fracg = ppw->pvecback[pba->index_bg_rho_g]/rho_r;
+ 
+     /* f_b = Omega_b(t_i) / Omega_m(t_i) */
+-    fracb = ppw->pvecback[pba->index_bg_rho_b]/rho_m;
++    fracb = ppw->pvecback[pba->index_bg_rho_b_clustering]/rho_m;
+ 
+     /* f_cdm = Omega_cdm(t_i) / Omega_m(t_i) */
+     if (pba->has_cdm == _TRUE_)
+@@ -5810,7 +5876,7 @@
+ 
+           q = pba->q_ncdm[n_ncdm][index_q];
+ 
+-          epsilon = sqrt(q*q+a*a*pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]);
++          epsilon = sqrt(q*q+a*a*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm]));
+ 
+           ppw->pv->y[idx] = -0.25 * delta_ur * pba->dlnf0_dlnq_ncdm[n_ncdm][index_q];
+ 
+@@ -6163,7 +6229,15 @@
+     else {
+ 
+       /** - ----> (b.2.a) compute recombination time scale for photons, \f$ \tau_{\gamma} = 1/ \kappa' \f$ */
+-      tau_c = 1./ppw->pvecthermo[pth->index_th_dkappa];
++      {
++        double io_drag_dkappa =
++          perturbations_io_acoustic_drag_factor_at_time(pba,pth,ppw->pvecthermo)
++          * ppw->pvecthermo[pth->index_th_dkappa];
++        double io_hierarchy_dkappa =
++          perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo)
++          * ppw->pvecthermo[pth->index_th_dkappa];
++        tau_c = 1./fmin(io_drag_dkappa, io_hierarchy_dkappa);
++      }
+ 
+       class_test(tau_c < 0.,
+                  ppt->error_message,
+@@ -6311,7 +6385,15 @@
+     else {
+ 
+       /** - ----> (b.2.a) compute recombination time scale for photons, \f$ \tau_{\gamma} = 1/ \kappa' \f$ */
+-      tau_c = 1./ppw->pvecthermo[pth->index_th_dkappa];
++      {
++        double io_drag_dkappa =
++          perturbations_io_acoustic_drag_factor_at_time(pba,pth,ppw->pvecthermo)
++          * ppw->pvecthermo[pth->index_th_dkappa];
++        double io_hierarchy_dkappa =
++          perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo)
++          * ppw->pvecthermo[pth->index_th_dkappa];
++        tau_c = 1./fmin(io_drag_dkappa, io_hierarchy_dkappa);
++      }
+ 
+       /** - ----> (b.2.b) check whether tight-coupling approximation should be on */
+       if ((tau_c/tau_h < ppr->tight_coupling_trigger_tau_c_over_tau_h) &&
+@@ -6648,10 +6730,10 @@
+       if (ppw->approx[ppw->index_ap_tca] == (int)tca_on) {
+ 
+         if (pth->has_idm_g == _TRUE_) {
+-          shear_g = 16./45./(ppw->pvecthermo[pth->index_th_dkappa] + ppw->pvecthermo[pth->index_th_dmu_idm_g])*(y[ppw->pv->index_pt_theta_g]+k2*ppw->pvecmetric[ppw->index_mt_alpha]);
++          shear_g = 16./45./(perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo) * ppw->pvecthermo[pth->index_th_dkappa] + ppw->pvecthermo[pth->index_th_dmu_idm_g])*(y[ppw->pv->index_pt_theta_g]+k2*ppw->pvecmetric[ppw->index_mt_alpha]);
+         }
+         else {
+-          shear_g = 16./45./ppw->pvecthermo[pth->index_th_dkappa]*(y[ppw->pv->index_pt_theta_g]+k2*ppw->pvecmetric[ppw->index_mt_alpha]);
++          shear_g = 16./45./(perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo) * ppw->pvecthermo[pth->index_th_dkappa])*(y[ppw->pv->index_pt_theta_g]+k2*ppw->pvecmetric[ppw->index_mt_alpha]);
+         }
+ 
+         ppw->rho_plus_p_shear += 4./3.*ppw->pvecback[pba->index_bg_rho_g]*shear_g;
+@@ -6846,10 +6928,10 @@
+       /* first-order tight-coupling approximation for photon shear */
+       if (ppt->gauge == newtonian) {
+         if (pth->has_idm_g == _TRUE_) {
+-          shear_g = 16./45./(ppw->pvecthermo[pth->index_th_dkappa] + ppw->pvecthermo[pth->index_th_dmu_idm_g])*y[ppw->pv->index_pt_theta_g];
++          shear_g = 16./45./(perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo) * ppw->pvecthermo[pth->index_th_dkappa] + ppw->pvecthermo[pth->index_th_dmu_idm_g])*y[ppw->pv->index_pt_theta_g];
+         }
+         else {
+-          shear_g = 16./45./ppw->pvecthermo[pth->index_th_dkappa]*y[ppw->pv->index_pt_theta_g];
++          shear_g = 16./45./(perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,ppw->pvecthermo) * ppw->pvecthermo[pth->index_th_dkappa])*y[ppw->pv->index_pt_theta_g];
+         }
+ 
+       }
+@@ -6927,21 +7009,21 @@
+ 
+     /* photon and baryon contribution */
+     ppw->delta_rho = ppw->pvecback[pba->index_bg_rho_g]*delta_g
+-      + ppw->pvecback[pba->index_bg_rho_b]*y[ppw->pv->index_pt_delta_b]; // contribution to total perturbed stress-energy
++      + ppw->pvecback[pba->index_bg_rho_b_clustering]*y[ppw->pv->index_pt_delta_b]; // contribution to total perturbed stress-energy
+     ppw->rho_plus_p_theta = 4./3.*ppw->pvecback[pba->index_bg_rho_g]*theta_g
+-      + ppw->pvecback[pba->index_bg_rho_b]*y[ppw->pv->index_pt_theta_b]; // contribution to total perturbed stress-energy
++      + ppw->pvecback[pba->index_bg_rho_b_clustering]*y[ppw->pv->index_pt_theta_b]; // contribution to total perturbed stress-energy
+     ppw->rho_plus_p_shear = 4./3.*ppw->pvecback[pba->index_bg_rho_g]*shear_g; // contribution to total perturbed stress-energy
+     ppw->delta_p = 1./3.*ppw->pvecback[pba->index_bg_rho_g]*delta_g
+-      + ppw->pvecback[pba->index_bg_rho_b]*delta_p_b_over_rho_b; // contribution to total perturbed stress-energy
+-    ppw->rho_plus_p_tot = 4./3. * ppw->pvecback[pba->index_bg_rho_g] + ppw->pvecback[pba->index_bg_rho_b];
++      + ppw->pvecback[pba->index_bg_rho_b_clustering]*delta_p_b_over_rho_b; // contribution to total perturbed stress-energy
++    ppw->rho_plus_p_tot = 4./3. * ppw->pvecback[pba->index_bg_rho_g] + ppw->pvecback[pba->index_bg_rho_b_clustering];
+ 
+     if (ppt->has_source_delta_m == _TRUE_) {
+-      delta_rho_m = ppw->pvecback[pba->index_bg_rho_b]*y[ppw->pv->index_pt_delta_b]; // contribution to delta rho_matter
+-      rho_m = ppw->pvecback[pba->index_bg_rho_b];
++      delta_rho_m = ppw->pvecback[pba->index_bg_rho_b_clustering]*y[ppw->pv->index_pt_delta_b]; // contribution to delta rho_matter
++      rho_m = ppw->pvecback[pba->index_bg_rho_b_clustering];
+     }
+     if ((ppt->has_source_delta_m == _TRUE_) || (ppt->has_source_theta_m == _TRUE_)) {
+-      rho_plus_p_theta_m = ppw->pvecback[pba->index_bg_rho_b]*y[ppw->pv->index_pt_theta_b]; // contribution to [(rho+p)theta]_matter
+-      rho_plus_p_m = ppw->pvecback[pba->index_bg_rho_b];
++      rho_plus_p_theta_m = ppw->pvecback[pba->index_bg_rho_b_clustering]*y[ppw->pv->index_pt_theta_b]; // contribution to [(rho+p)theta]_matter
++      rho_plus_p_m = ppw->pvecback[pba->index_bg_rho_b_clustering];
+     }
+ 
+     /* cdm contribution */
+@@ -7085,7 +7167,7 @@
+ 
+             q = pba->q_ncdm[n_ncdm][index_q];
+             q2 = q*q;
+-            epsilon = sqrt(q2+pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]*a2);
++            epsilon = sqrt(q2+(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*a2);
+ 
+             rho_delta_ncdm += q2*epsilon*pba->w_ncdm[n_ncdm][index_q]*y[idx];
+             rho_plus_p_theta_ncdm += q2*q*pba->w_ncdm[n_ncdm][index_q]*y[idx+1];
+@@ -7100,6 +7182,20 @@
+           rho_plus_p_theta_ncdm *= k*factor;
+           rho_plus_p_shear_ncdm *= 2.0/3.0*factor;
+           delta_p_ncdm *= factor/3.;
++          if (ny_active(pba)) {
++            double phi = ppw->pvecback[pba->index_bg_phi_scf];
++            double mass = ny_mass(pba,n_ncdm,phi);
++            double b = a2*ny_half_mass2_prime(pba,n_ncdm,phi);
++            double fluctuation = y[ppw->pv->index_pt_phi_scf];
++            for (int j=0; j<pba->q_size_ncdm_bg[n_ncdm]; ++j) {
++              double q0 = pba->q_ncdm_bg[n_ncdm][j], q02=q0*q0;
++              double e = sqrt(q02+a2*mass*mass);
++              double w = factor*pba->w_ncdm_bg[n_ncdm][j]*q02;
++              rho_delta_ncdm += w*b/e*fluctuation;
++              delta_p_ncdm -= w*q02*b/(3.*e*e*e)*fluctuation;
++            }
++          }
++
+ 
+           if ((ppt->has_source_delta_ncdm == _TRUE_) || (ppt->has_source_theta_ncdm == _TRUE_) || (ppt->has_source_delta_m == _TRUE_)) {
+             ppw->delta_ncdm[n_ncdm] = rho_delta_ncdm/ppw->pvecback[pba->index_bg_rho_ncdm1+n_ncdm];
+@@ -7375,7 +7471,7 @@
+ 
+           q = pba->q_ncdm[n_ncdm][index_q];
+           q2 = q*q;
+-          epsilon = sqrt(q2+pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]*a2);
++          epsilon = sqrt(q2+(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*a2);
+ 
+           gwncdm += q2*q2/epsilon*pba->w_ncdm[n_ncdm][index_q]*(1./15.*y[idx]+2./21.*y[idx+2]+1./35.*y[idx+4]);
+ 
+@@ -7568,6 +7664,62 @@
+ 
+     /** - --> for each type, compute source terms */
+ 
++    /* Source-side audit note: Paper 31 §15.3 killed five source-level routes
++       and left only a surviving Thomson/diffusion hierarchy debt. Therefore
++       the extra coefficients below are either conditional visibility moves
++       (Theorem 26.AV' under AV1) or explicitly UNTRACED diagnostic knobs. */
++    double io_baryon_local_factor = 1.;
++    double io_visibility_opacity_factor = pba->io_visibility_opacity_factor;
++    double io_source_sw_factor = pba->io_source_sw_factor;
++    double io_source_dop_factor = pba->io_source_dop_factor;
++    double io_source_pol_factor = pba->io_source_pol_factor;
++    double io_reion_pol_factor = pba->io_reion_pol_factor;
++    double io_source_pol_factor_total = 1.;
++    double io_source_metric_factor = pba->io_source_metric_factor;
++    double io_exp_m_kappa = exp_m_kappa;
++    double io_g = g;
++    double io_g_prime = g_prime;
++    double source_sw = 0.;
++    double source_sw_photon = 0.;
++    double source_sw_metric = 0.;
++    double source_dop = 0.;
++    double source_isw0 = 0.;
++    double source_isw0_local = 0.;
++    double source_isw0_int = 0.;
++    double source_isw1 = 0.;
++    double source_pol_t = 0.;
++
++    if (pba->io_apply_baryon_boundary_projection == _TRUE_) {
++      /* Conditional readout move: Paper 26 §3.4 Theorem 26.AV' assigns reduced
++         Thomson-gated visibility/readout to the acoustic baryon class only
++         under premise AV1. */
++      class_test(pba->Omega0_b_geom <= 0.,
++                 error_message,
++                 "io baryon boundary projection requires Omega0_b_geom > 0");
++      io_baryon_local_factor = pba->Omega0_b_eff / pba->Omega0_b_geom;
++    }
++    io_source_sw_factor *= io_baryon_local_factor;
++    io_source_dop_factor *= io_baryon_local_factor;
++    io_source_pol_factor *= io_baryon_local_factor;
++    io_source_pol_factor_total = io_source_pol_factor;
++    if (z <= ppr->reionization_z_start_max) {
++      io_source_pol_factor_total *= io_reion_pol_factor;
++    }
++
++    if (io_visibility_opacity_factor != 1.0) {
++      /* UNTRACED kernel deformation: exponentiating the visibility kernel by a
++         free coefficient c is not a paper-stack theorem. */
++      class_test(io_visibility_opacity_factor <= 0.,
++                 error_message,
++                 "io_visibility_opacity_factor must be strictly positive");
++      io_exp_m_kappa = pow(exp_m_kappa, io_visibility_opacity_factor);
++      io_g = io_visibility_opacity_factor * dkappa * io_exp_m_kappa;
++      io_g_prime =
++        io_visibility_opacity_factor
++        * (ddkappa + io_visibility_opacity_factor * dkappa * dkappa)
++        * io_exp_m_kappa;
++    }
++
+     /* scalar temperature */
+     if (ppt->has_source_t == _TRUE_) {
+ 
+@@ -7592,27 +7744,62 @@
+ 
+       if (ppt->gauge == newtonian) {
+         if (pth->has_idm_g == _TRUE_ ){
++          source_sw_photon =
++            ppt->switch_sw * io_g * (delta_g / 4.);
++          source_sw_metric =
++            ppt->switch_sw * io_g * pvecmetric[ppw->index_mt_psi];
++          source_sw = source_sw_photon + io_source_metric_factor * source_sw_metric;
++          source_isw0_local =
++            io_source_metric_factor
++            * switch_isw * io_g * (y[ppw->pv->index_pt_phi]-pvecmetric[ppw->index_mt_psi]);
++          source_isw0_int =
++            io_source_metric_factor
++            * switch_isw * (exp_m_kappa * exp_mu_idm_g * 2. * pvecmetric[ppw->index_mt_phi_prime]);
++          source_dop =
++            ppt->switch_dop /k/k * ( io_g *(dkappa * theta_b + dmu_idm_g*theta_idm)
++                                     + exp_mu_idm_g * exp_m_kappa * (ddkappa*theta_b + ddmu_idm_g* theta_idm + dkappa * theta_b_prime + dmu_idm_g * theta_idm_prime) );
++          source_isw0 = source_isw0_local + source_isw0_int;
++
+           _set_source_(ppt->index_tp_t0) =
+-            ppt->switch_sw * g * (delta_g / 4. + pvecmetric[ppw->index_mt_psi])
+-            + switch_isw * ( g * (y[ppw->pv->index_pt_phi]-pvecmetric[ppw->index_mt_psi])
+-                             + exp_m_kappa * exp_mu_idm_g * 2. * pvecmetric[ppw->index_mt_phi_prime])
+-            + ppt->switch_dop /k/k * ( g *(dkappa * theta_b + dmu_idm_g*theta_idm)
+-                                       + exp_mu_idm_g * exp_m_kappa * (ddkappa*theta_b + ddmu_idm_g* theta_idm + dkappa * theta_b_prime + dmu_idm_g * theta_idm_prime) );
+-
+-          _set_source_(ppt->index_tp_t1) = switch_isw * exp_m_kappa * exp_mu_idm_g * k* (pvecmetric[ppw->index_mt_psi]-y[ppw->pv->index_pt_phi]);
++            io_source_sw_factor * source_sw
++            + io_source_dop_factor * source_dop
++            + source_isw0;
++
++          source_isw1 =
++            io_source_metric_factor
++            * switch_isw * exp_m_kappa * exp_mu_idm_g * k* (pvecmetric[ppw->index_mt_psi]-y[ppw->pv->index_pt_phi]);
++          _set_source_(ppt->index_tp_t1) = source_isw1;
+ 
+         }
+         else {
++          source_sw_photon =
++            ppt->switch_sw * io_g * (delta_g / 4.);
++          source_sw_metric =
++            ppt->switch_sw * io_g * pvecmetric[ppw->index_mt_psi];
++          source_sw = source_sw_photon + io_source_metric_factor * source_sw_metric;
++          source_isw0_local =
++            io_source_metric_factor
++            * switch_isw * io_g * (y[ppw->pv->index_pt_phi]-pvecmetric[ppw->index_mt_psi]);
++          source_isw0_int =
++            io_source_metric_factor
++            * switch_isw * (exp_m_kappa * 2. * pvecmetric[ppw->index_mt_phi_prime]);
++          source_dop =
++            ppt->switch_dop /k/k * ( io_g * theta_b_prime  + io_g_prime * theta_b);
++          source_isw0 = source_isw0_local + source_isw0_int;
++
+           _set_source_(ppt->index_tp_t0) =
+-            ppt->switch_sw * g * (delta_g / 4. + pvecmetric[ppw->index_mt_psi])
+-            + switch_isw * ( g * (y[ppw->pv->index_pt_phi]-pvecmetric[ppw->index_mt_psi])
+-                             + exp_m_kappa * 2. * pvecmetric[ppw->index_mt_phi_prime])
+-            + ppt->switch_dop /k/k * ( g * theta_b_prime  + g_prime * theta_b);
+-
+-          _set_source_(ppt->index_tp_t1) = switch_isw * exp_m_kappa * k* (pvecmetric[ppw->index_mt_psi]-y[ppw->pv->index_pt_phi]);
++            io_source_sw_factor * source_sw
++            + io_source_dop_factor * source_dop
++            + source_isw0;
++
++          source_isw1 =
++            io_source_metric_factor
++            * switch_isw * exp_m_kappa * k* (pvecmetric[ppw->index_mt_psi]-y[ppw->pv->index_pt_phi]);
++          _set_source_(ppt->index_tp_t1) = source_isw1;
+         }
+ 
+-        _set_source_(ppt->index_tp_t2) = ppt->switch_pol * g * P;
++        source_pol_t = ppt->switch_pol * io_g * P;
++        _set_source_(ppt->index_tp_t2) = io_source_pol_factor_total * source_pol_t;
+       }
+ 
+ 
+@@ -7636,45 +7823,78 @@
+           theta_idm += pvecmetric[ppw->index_mt_alpha] *k*k;
+           theta_idm_prime += pvecmetric[ppw->index_mt_alpha_prime] *k*k;
+ 
++          source_sw_photon =
++            ppt->switch_sw * io_g * (delta_g/4.);
++          source_sw_metric =
++            ppt->switch_sw * io_g * pvecmetric[ppw->index_mt_alpha_prime];
++          source_sw = source_sw_photon + io_source_metric_factor * source_sw_metric;
++          source_isw0_local =
++            io_source_metric_factor
++            * switch_isw * ( io_g * (y[ppw->pv->index_pt_eta]
++                                     - pvecmetric[ppw->index_mt_alpha_prime]
++                                     - 2 * a_prime_over_a * pvecmetric[ppw->index_mt_alpha]));
++          source_isw0_int =
++            io_source_metric_factor
++            * switch_isw * (exp_m_kappa * exp_mu_idm_g * 2. * (pvecmetric[ppw->index_mt_eta_prime]
++                                                               - a_prime_over_a_prime * pvecmetric[ppw->index_mt_alpha]
++                                                               - a_prime_over_a * pvecmetric[ppw->index_mt_alpha_prime]));
++          source_dop =
++            ppt->switch_dop  /k/k * ( io_g * ( dkappa * theta_b + dmu_idm_g * theta_idm)
++                                      + exp_mu_idm_g * exp_m_kappa
++                                      * ( ddkappa * theta_b + ddmu_idm_g * theta_idm
++                                          + dkappa * theta_b_prime + dmu_idm_g * theta_idm_prime) );
++          source_isw0 = source_isw0_local + source_isw0_int;
++
+           _set_source_(ppt->index_tp_t0) =
+-            ppt->switch_sw * g * (delta_g/4. + pvecmetric[ppw->index_mt_alpha_prime])
+-            + switch_isw * ( g * (y[ppw->pv->index_pt_eta]
+-                                  - pvecmetric[ppw->index_mt_alpha_prime]
+-                                  - 2 * a_prime_over_a * pvecmetric[ppw->index_mt_alpha])
+-                             +  exp_m_kappa * exp_mu_idm_g * 2. * (pvecmetric[ppw->index_mt_eta_prime]
+-                                                                   - a_prime_over_a_prime * pvecmetric[ppw->index_mt_alpha]
+-                                                                   - a_prime_over_a * pvecmetric[ppw->index_mt_alpha_prime]))
+-            + ppt->switch_dop  /k/k * ( g * ( dkappa * theta_b + dmu_idm_g * theta_idm)
+-                                        + exp_mu_idm_g * exp_m_kappa
+-                                        * ( ddkappa * theta_b + ddmu_idm_g * theta_idm
+-                                            + dkappa * theta_b_prime + dmu_idm_g * theta_idm_prime) );
+-
+-
+-          _set_source_(ppt->index_tp_t1) =
+-            switch_isw * exp_m_kappa * exp_mu_idm_g * k * (pvecmetric[ppw->index_mt_alpha_prime]
+-                                                           + 2. * a_prime_over_a * pvecmetric[ppw->index_mt_alpha]
+-                                                           - y[ppw->pv->index_pt_eta]);
++            io_source_sw_factor * source_sw
++            + io_source_dop_factor * source_dop
++            + source_isw0;
++
++
++          source_isw1 =
++            io_source_metric_factor
++            * switch_isw * exp_m_kappa * exp_mu_idm_g * k * (pvecmetric[ppw->index_mt_alpha_prime]
++                                                             + 2. * a_prime_over_a * pvecmetric[ppw->index_mt_alpha]
++                                                             - y[ppw->pv->index_pt_eta]);
++          _set_source_(ppt->index_tp_t1) = source_isw1;
+ 
+         }
+         else {
++          source_sw_photon =
++            ppt->switch_sw * io_g * (delta_g/4.);
++          source_sw_metric =
++            ppt->switch_sw * io_g * pvecmetric[ppw->index_mt_alpha_prime];
++          source_sw = source_sw_photon + io_source_metric_factor * source_sw_metric;
++          source_isw0_local =
++            io_source_metric_factor
++            * switch_isw * ( io_g * (y[ppw->pv->index_pt_eta]
++                                     - pvecmetric[ppw->index_mt_alpha_prime]
++                                     - 2 * a_prime_over_a * pvecmetric[ppw->index_mt_alpha]));
++          source_isw0_int =
++            io_source_metric_factor
++            * switch_isw * (exp_m_kappa * 2. * (pvecmetric[ppw->index_mt_eta_prime]
++                                                - a_prime_over_a_prime * pvecmetric[ppw->index_mt_alpha]
++                                                - a_prime_over_a * pvecmetric[ppw->index_mt_alpha_prime]));
++          source_dop =
++            ppt->switch_dop /k/k * ( io_g * theta_b_prime + io_g_prime * theta_b );
++          source_isw0 = source_isw0_local + source_isw0_int;
++
++
+           _set_source_(ppt->index_tp_t0) =
+-            ppt->switch_sw * g * (delta_g/4. + pvecmetric[ppw->index_mt_alpha_prime])
+-            + switch_isw * ( g * (y[ppw->pv->index_pt_eta]
+-                                  - pvecmetric[ppw->index_mt_alpha_prime]
+-                                  - 2 * a_prime_over_a * pvecmetric[ppw->index_mt_alpha])
+-                             + exp_m_kappa * 2. * (pvecmetric[ppw->index_mt_eta_prime]
+-                                                   - a_prime_over_a_prime * pvecmetric[ppw->index_mt_alpha]
+-                                                   - a_prime_over_a * pvecmetric[ppw->index_mt_alpha_prime]))
+-            + ppt->switch_dop /k/k * ( g * theta_b_prime + g_prime * theta_b );
+-
+-
+-          _set_source_(ppt->index_tp_t1) =
+-            switch_isw * exp_m_kappa * k * (pvecmetric[ppw->index_mt_alpha_prime]
+-                                            + 2. * a_prime_over_a * pvecmetric[ppw->index_mt_alpha]
+-                                            - y[ppw->pv->index_pt_eta]);
++            io_source_sw_factor * source_sw
++            + io_source_dop_factor * source_dop
++            + source_isw0;
++
++          source_isw1 =
++            io_source_metric_factor
++            * switch_isw * exp_m_kappa * k * (pvecmetric[ppw->index_mt_alpha_prime]
++                                              + 2. * a_prime_over_a * pvecmetric[ppw->index_mt_alpha]
++                                              - y[ppw->pv->index_pt_eta]);
++          _set_source_(ppt->index_tp_t1) = source_isw1;
+         }
++        source_pol_t = ppt->switch_pol * io_g * P;
+         _set_source_(ppt->index_tp_t2) =
+-          ppt->switch_pol * g * P;
++          io_source_pol_factor_total * source_pol_t;
+       }
+ 
+     }
+@@ -7687,7 +7907,7 @@
+          plus sign to comply with the 'historical convention'
+          established in CMBFAST and CAMB. */
+ 
+-      _set_source_(ppt->index_tp_p) = sqrt(6.) * g * P;
++      _set_source_(ppt->index_tp_p) = io_source_pol_factor_total * sqrt(6.) * io_g * P;
+ 
+     }
+ 
+@@ -8355,7 +8575,7 @@
+ 
+             q = pba->q_ncdm[n_ncdm][index_q];
+             q2 = q*q;
+-            epsilon = sqrt(q2+pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]*a2);
++            epsilon = sqrt(q2+(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*a2);
+ 
+             rho_delta_ncdm += q2*epsilon*pba->w_ncdm[n_ncdm][index_q]*y[idx];
+             rho_plus_p_theta_ncdm += q2*q*pba->w_ncdm[n_ncdm][index_q]*y[idx+1];
+@@ -8654,7 +8874,7 @@
+ 
+           q = pba->q_ncdm[n_ncdm][index_q];
+           q2 = q*q;
+-          epsilon = sqrt(q2+pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]*a2);
++          epsilon = sqrt(q2+(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*a2);
+ 
+           rho_delta_ncdm += q2*epsilon*pba->w_ncdm[n_ncdm][index_q]*y[idx];
+           rho_plus_p_theta_ncdm += q2*q*pba->w_ncdm[n_ncdm][index_q]*y[idx+1];
+@@ -8756,7 +8976,7 @@
+   double delta_idm = 0., theta_idm = 0.;
+   double delta_idr=0., theta_idr=0.;
+   double cb2,cs2,ca2,delta_p_b_over_rho_b;
+-  double metric_continuity=0.,metric_euler=0.,metric_shear=0.,metric_ufa_class=0.;
++  double metric_continuity=0.,metric_euler=0.,metric_euler_acoustic=0.,metric_shear=0.,metric_ufa_class=0.;
+ 
+   /* perturbed recombination (just to simplify the notation) */
+ 
+@@ -8775,7 +8995,9 @@
+ 
+   /*  for use with interacting dark matter  */
+   double c2_idm=0., S_idm_g=0.;
+-  double dmu_idm_g = 0., photon_scattering_rate;
++  double dmu_idm_g = 0.;
++  double photon_drag_rate=0., photon_hierarchy_rate=0.;
++  double thomson_drag_rate=0., thomson_hierarchy_rate=0.;
+   double S_idm_dr=0., dmu_idm_dr=0., dmu_idr=0., tca_slip_idm_dr=0.;
+   double R_idm_b = 0., dR_idm_b = 0., S_idm_b = 0.; /* these are just going to be used as a short hand notation */
+ 
+@@ -8849,9 +9071,21 @@
+   a = pvecback[pba->index_bg_a];
+   a2 = a*a;
+   a_prime_over_a = pvecback[pba->index_bg_H] * a;
+-  R = 4./3. * pvecback[pba->index_bg_rho_g]/pvecback[pba->index_bg_rho_b];
+-
+-  photon_scattering_rate = pvecthermo[pth->index_th_dkappa];
++  /* Standard CLASS convention R = 4 rho_gamma / (3 rho_b). Paper 34 sharpens
++     the primitive local claim: once the Thomson/contact and inertia legs are
++     factorized, the isolated momentum-loading leg belongs to the inventory
++     class rho_b_geom. The extra factor io_acoustic_r_factor remains an
++     UNTRACED diagnostic multiplier. */
++  R = pba->io_acoustic_r_factor * (4./3. * pvecback[pba->index_bg_rho_g]/pvecback[pba->index_bg_rho_b]);
++
++  thomson_drag_rate =
++    perturbations_io_acoustic_drag_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_dkappa];
++  thomson_hierarchy_rate =
++    perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_dkappa];
++  photon_drag_rate = thomson_drag_rate;
++  photon_hierarchy_rate = thomson_hierarchy_rate;
+ 
+   if (pba->has_idm == _TRUE_) {
+ 
+@@ -8864,7 +9098,8 @@
+ 
+     if (pth->has_idm_g == _TRUE_) {
+       dmu_idm_g = pvecthermo[pth->index_th_dmu_idm_g];
+-      photon_scattering_rate += pvecthermo[pth->index_th_dmu_idm_g];
++      photon_drag_rate += pvecthermo[pth->index_th_dmu_idm_g];
++      photon_hierarchy_rate += pvecthermo[pth->index_th_dmu_idm_g];
+       S_idm_g = 4./3. * pvecback[pba->index_bg_rho_g] / pvecback[pba->index_bg_rho_idm];
+     }
+     if (pth->has_idm_dr == _TRUE_){
+@@ -8875,7 +9110,7 @@
+     if (pth->has_idm_b == _TRUE_) {
+       R_idm_b = pvecthermo[pth->index_th_R_idm_b];
+       dR_idm_b = pvecthermo[pth->index_th_dR_idm_b];
+-      S_idm_b = pvecback[pba->index_bg_rho_idm]/pvecback[pba->index_bg_rho_b];
++      S_idm_b = pvecback[pba->index_bg_rho_idm]/pvecback[pba->index_bg_rho_b_eff];
+     }
+   }
+ 
+@@ -8936,7 +9171,7 @@
+       H0 = pba->H0 * _c_ / _Mpc_over_m_;
+ 
+       //Computation of Nnow in SI units
+-      Nnow = 3.*H0*H0*pba->Omega0_b*(1.-pth->YHe)/(8.*_PI_*_G_*_m_H_);
++      Nnow = 3.*H0*H0*pba->Omega0_b_geom*(1.-pth->YHe)/(8.*_PI_*_G_*_m_H_);
+ 
+       // total amount of hydrogen today
+       n_H = Nnow/pow(a,3);
+@@ -8994,6 +9229,8 @@
+       //metric_shear_prime = 0.;
+       metric_ufa_class = -6.*pvecmetric[ppw->index_mt_phi_prime];
+     }
++
++    metric_euler_acoustic = pba->io_acoustic_metric_factor * metric_euler;
+ 
+     /** - --> (d) if some approximation schemes are turned on, enforce a few y[] values computed in perturbations_einstein */
+ 
+@@ -9038,13 +9275,13 @@
+ 
+           if (pth->has_idm_g == _TRUE_) {
+             tca_slip_idm_dr += 1./(1.+S_idm_dr)/dmu_idm_dr * ( (2+pth->n_index_idm_g) * a_prime_over_a * S_idm_g*dmu_idm_g*(theta_idm - theta_g)
+-                                                               - S_idm_g*dmu_idm_g*(dy[pv->index_pt_theta_idm] - k2*delta_g/4. - metric_euler
+-                                                                                    - pvecthermo[pth->index_th_dkappa]*(theta_b-theta_g) - dmu_idm_g * (theta_idm - theta_g)) );
++                                                               - S_idm_g*dmu_idm_g*(dy[pv->index_pt_theta_idm] - k2*delta_g/4. - metric_euler_acoustic
++                                                                                    - thomson_drag_rate*(theta_b-theta_g) - dmu_idm_g * (theta_idm - theta_g)) );
+           }
+           if (pth->has_idm_b == _TRUE_) {
+             tca_slip_idm_dr += 1./(1.+S_idm_dr)/dmu_idm_dr * ( - (a_prime_over_a *R_idm_b + dR_idm_b)*(theta_idm - theta_b)
+-                                                               - R_idm_b*( dy[pv->index_pt_theta_idm] + a_prime_over_a*theta_b - metric_euler - k2*delta_p_b_over_rho_b
+-                                                                           - R*pvecthermo[pth->index_th_dkappa]*(theta_g-theta_b) - S_idm_b*R_idm_b*(theta_idm-theta_b)));
++                                                               - R_idm_b*( dy[pv->index_pt_theta_idm] + a_prime_over_a*theta_b - metric_euler_acoustic - k2*delta_p_b_over_rho_b
++                                                                           - R*thomson_drag_rate*(theta_g-theta_b) - S_idm_b*R_idm_b*(theta_idm-theta_b)));
+           }
+ 
+           ppw->tca_shear_idm_dr = 0.5*8./15./dmu_idm_dr/ppt->alpha_idm_dr[0]*(y[pv->index_pt_theta_idm]+metric_shear);
+@@ -9080,9 +9317,9 @@
+       /** - ----> perturbed recombination has an impact **/
+       dy[pv->index_pt_theta_b] =
+         - a_prime_over_a*theta_b
+-        + metric_euler
++        + metric_euler_acoustic
+         + k2*delta_p_b_over_rho_b
+-        + R*pvecthermo[pth->index_th_dkappa]*(theta_g-theta_b);
++        + R*thomson_drag_rate*(theta_g-theta_b);
+ 
+       if (pth->has_idm_b == _TRUE_) {
+         dy[pv->index_pt_theta_b] += S_idm_b*R_idm_b*(theta_idm-theta_b);
+@@ -9101,7 +9338,7 @@
+         (-a_prime_over_a*theta_b
+          +k2*(delta_p_b_over_rho_b+R*(delta_g/4.-s2_squared*ppw->tca_shear_g))
+          +R*ppw->tca_slip)/(1.+R)
+-        +metric_euler;
++        +metric_euler_acoustic;
+ 
+       if (pth->has_idm_g == _TRUE_) {
+         dy[pv->index_pt_theta_b] +=
+@@ -9126,8 +9363,8 @@
+ 
+         dy[pv->index_pt_theta_g] =
+           k2*(delta_g/4.-s2_squared*y[pv->index_pt_shear_g])
+-          + metric_euler
+-          + pvecthermo[pth->index_th_dkappa]*(theta_b-theta_g);
++          + metric_euler_acoustic
++          + photon_drag_rate*(theta_b-theta_g);
+ 
+         if (pth->has_idm_g == _TRUE_) {
+           dy[pv->index_pt_theta_g] += dmu_idm_g * (theta_idm - theta_g);
+@@ -9137,60 +9374,60 @@
+         dy[pv->index_pt_shear_g] =
+           0.5*(8./15.*(theta_g+metric_shear)
+                -3./5.*k*s_l[3]/s_l[2]*y[pv->index_pt_l3_g]
+-               -photon_scattering_rate*(2.*y[pv->index_pt_shear_g]-4./5./s_l[2]*P0));
++               -photon_hierarchy_rate*(2.*y[pv->index_pt_shear_g]-4./5./s_l[2]*P0));
+ 
+         /** - -----> photon temperature l=3 */
+ 
+         l = 3;
+         dy[pv->index_pt_l3_g] = k/(2.0*l+1.0)*
+           (l*s_l[l]*2.*s_l[2]*y[pv->index_pt_shear_g]-(l+1.)*s_l[l+1]*y[pv->index_pt_l3_g+1])
+-          - photon_scattering_rate*y[pv->index_pt_l3_g];
++          - photon_hierarchy_rate*y[pv->index_pt_l3_g];
+ 
+         /** - -----> photon temperature l>3 */
+         for (l = 4; l < pv->l_max_g; l++) {
+ 
+           dy[pv->index_pt_delta_g+l] = k/(2.0*l+1.0)*
+             (l*s_l[l]*y[pv->index_pt_delta_g+l-1]-(l+1)*s_l[l+1]*y[pv->index_pt_delta_g+l+1])
+-            - photon_scattering_rate*y[pv->index_pt_delta_g+l];
++            - photon_hierarchy_rate*y[pv->index_pt_delta_g+l];
+         }
+ 
+         /** - -----> photon temperature lmax */
+         l = pv->l_max_g; /* l=lmax */
+         dy[pv->index_pt_delta_g+l] =
+           k*(s_l[l]*y[pv->index_pt_delta_g+l-1]-(1.+l)*cotKgen*y[pv->index_pt_delta_g+l])
+-          - photon_scattering_rate*y[pv->index_pt_delta_g+l];
++          - photon_hierarchy_rate*y[pv->index_pt_delta_g+l];
+ 
+         /** - -----> photon polarization l=0 */
+ 
+         dy[pv->index_pt_pol0_g] =
+           -k*y[pv->index_pt_pol0_g+1]
+-          -photon_scattering_rate*(y[pv->index_pt_pol0_g]-4.*P0);
++          -photon_hierarchy_rate*(y[pv->index_pt_pol0_g]-4.*P0);
+ 
+         /** - -----> photon polarization l=1 */
+ 
+         dy[pv->index_pt_pol1_g] =
+           k/3.*(y[pv->index_pt_pol1_g-1]-2.*s_l[2]*y[pv->index_pt_pol1_g+1])
+-          -photon_scattering_rate*y[pv->index_pt_pol1_g];
++          -photon_hierarchy_rate*y[pv->index_pt_pol1_g];
+ 
+         /** - -----> photon polarization l=2 */
+ 
+         dy[pv->index_pt_pol2_g] =
+           k/5.*(2.*s_l[2]*y[pv->index_pt_pol2_g-1]-3.*s_l[3]*y[pv->index_pt_pol2_g+1])
+-          -photon_scattering_rate*(y[pv->index_pt_pol2_g]-4./5.*P0);
++          -photon_hierarchy_rate*(y[pv->index_pt_pol2_g]-4./5.*P0);
+ 
+         /** - -----> photon polarization l>2 */
+ 
+         for (l=3; l < pv->l_max_pol_g; l++)
+           dy[pv->index_pt_pol0_g+l] = k/(2.*l+1)*
+             (l*s_l[l]*y[pv->index_pt_pol0_g+l-1]-(l+1.)*s_l[l+1]*y[pv->index_pt_pol0_g+l+1])
+-            -photon_scattering_rate*y[pv->index_pt_pol0_g+l];
++            -photon_hierarchy_rate*y[pv->index_pt_pol0_g+l];
+ 
+         /** - -----> photon polarization lmax_pol */
+ 
+         l = pv->l_max_pol_g;
+         dy[pv->index_pt_pol0_g+l] =
+           k*(s_l[l]*y[pv->index_pt_pol0_g+l-1]-(l+1)*cotKgen*y[pv->index_pt_pol0_g+l])
+-          -photon_scattering_rate*y[pv->index_pt_pol0_g+l];
++          -photon_hierarchy_rate*y[pv->index_pt_pol0_g+l];
+ 
+ 
+       }
+@@ -9203,7 +9440,7 @@
+         /* perturbed recombination has an impact **/
+         dy[pv->index_pt_theta_g] =
+           -(dy[pv->index_pt_theta_b]+a_prime_over_a*theta_b-k2*delta_p_b_over_rho_b)/R
+-          +k2*(0.25*delta_g-s2_squared*ppw->tca_shear_g)+(1.+R)/R*metric_euler;
++          +k2*(0.25*delta_g-s2_squared*ppw->tca_shear_g)+(1.+R)/R*metric_euler_acoustic;
+ 
+         if (pth->has_idm_g == _TRUE_) {
+           dy[pv->index_pt_theta_g] +=
+@@ -9403,6 +9640,25 @@
+       dy[pv->index_pt_phi_prime_scf] =  - 2.*a_prime_over_a*y[pv->index_pt_phi_prime_scf]
+         - metric_continuity*pvecback[pba->index_bg_phi_prime_scf] //  metric_continuity = h'/2
+         - (k2 + a2*pvecback[pba->index_bg_ddV_scf])*y[pv->index_pt_phi_scf]; //checked
++      if (ny_active(pba)) {
++        double phi = pvecback[pba->index_bg_phi_scf], source, curvature, pressure_prime;
++        ny_moments(pba,a,phi,&source,&curvature,&pressure_prime);
++        int monopole = pv->index_pt_psi0_ncdm1;
++        double collisionless = 0.;
++        for (int i=0; i<pba->N_ncdm; ++i) {
++          double m0 = ny_mass(pba,i,phi);
++          double b = a2*ny_half_mass2_prime(pba,i,phi);
++          for (int j=0; j<pv->q_size_ncdm[i]; ++j) {
++            double q0 = pba->q_ncdm[i][j], q02=q0*q0;
++            double e = sqrt(q02+a2*m0*m0);
++            double w = pba->factor_ncdm[i]*pba->w_ncdm[i][j]*q02/(a2*a2);
++            collisionless += w*b/e*y[monopole];
++            monopole += pv->l_max_ncdm[i]+1;
++          }
++        }
++        dy[pv->index_pt_phi_prime_scf] -= 3.*a2*(curvature*y[pv->index_pt_phi_scf]+collisionless);
++      }
++
+ 
+     }
+ 
+@@ -9588,7 +9844,7 @@
+ 
+             dlnf0_dlnq = pba->dlnf0_dlnq_ncdm[n_ncdm][index_q];
+             q = pba->q_ncdm[n_ncdm][index_q];
+-            epsilon = sqrt(q*q+a2*pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]);
++            epsilon = sqrt(q*q+a2*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm]));
+             qk_div_epsilon = k*q/epsilon;
+ 
+             /** - -----> ncdm density for given momentum bin */
+@@ -9599,6 +9855,12 @@
+ 
+             dy[idx+1] = qk_div_epsilon/3.0*(y[idx] - 2*s_l[2]*y[idx+2])
+               -epsilon*metric_euler/(3*q*k)*dlnf0_dlnq;
++            if (ny_active(pba)) {
++              double phi = pvecback[pba->index_bg_phi_scf];
++              double mass_slope = ny_half_mass2_prime(pba,n_ncdm,phi);
++              dy[idx+1] -= k*a2*mass_slope/(3.*q*epsilon)*dlnf0_dlnq*y[pv->index_pt_phi_scf];
++            }
++
+ 
+             /** - -----> ncdm shear for given momentum bin */
+ 
+@@ -9912,7 +10174,7 @@
+ 
+           dlnf0_dlnq = pba->dlnf0_dlnq_ncdm[n_ncdm][index_q];
+           q = pba->q_ncdm[n_ncdm][index_q];
+-          epsilon = sqrt(q*q+a2*pba->M_ncdm[n_ncdm]*pba->M_ncdm[n_ncdm]);
++          epsilon = sqrt(q*q+a2*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm])*(ny_active(pba) ? ny_mass(pba,n_ncdm,ppw->pvecback[pba->index_bg_phi_scf]) : pba->M_ncdm[n_ncdm]));
+           qk_div_epsilon = k*q/epsilon;
+ 
+           /** - ----> ncdm density for given momentum bin */
+@@ -9994,6 +10256,8 @@
+   double Delta;
+   double cb2;
+   double metric_continuity=0.,metric_euler=0.,metric_shear=0.,metric_shear_prime=0.;
++  double thomson_drag_rate=0., dthomson_drag_rate=0., ddthomson_drag_rate=0.;
++  double thomson_hierarchy_rate=0., dthomson_hierarchy_rate=0., ddthomson_hierarchy_rate=0.;
+ 
+   /* idm_g effects on tca */
+   double theta_idm = 0., theta_idm_prime = 0.;
+@@ -10030,8 +10294,26 @@
+   a = pvecback[pba->index_bg_a];
+   a_prime_over_a = pvecback[pba->index_bg_H] * a;
+   a_primeprime_over_a = pvecback[pba->index_bg_H_prime] * a + 2. * a_prime_over_a * a_prime_over_a;
+-  R = 4./3. * pvecback[pba->index_bg_rho_g]/pvecback[pba->index_bg_rho_b];
++  R = pba->io_acoustic_r_factor * (4./3. * pvecback[pba->index_bg_rho_g]/pvecback[pba->index_bg_rho_b]);
+   s2_squared = 1.-3.*pba->K/k2;
++  thomson_drag_rate =
++    perturbations_io_acoustic_drag_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_dkappa];
++  dthomson_drag_rate =
++    perturbations_io_acoustic_drag_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_ddkappa];
++  ddthomson_drag_rate =
++    perturbations_io_acoustic_drag_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_dddkappa];
++  thomson_hierarchy_rate =
++    perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_dkappa];
++  dthomson_hierarchy_rate =
++    perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_ddkappa];
++  ddthomson_hierarchy_rate =
++    perturbations_io_acoustic_hierarchy_factor_at_time(pba,pth,pvecthermo)
++    * pvecthermo[pth->index_th_dddkappa];
+ 
+   /** - --> (a) define short-cut notations for the scalar perturbations */
+   if (ppw->approx[ppw->index_ap_rsa] == (int)rsa_off) {
+@@ -10070,22 +10352,22 @@
+   }
+ 
+   /** - --> (b) define short-cut notations used only in tight-coupling approximation */
+-  tau_c = 1./pvecthermo[pth->index_th_dkappa]; /* inverse of opacity */
+-  dtau_c = -pvecthermo[pth->index_th_ddkappa]*tau_c*tau_c; /* its first derivative wrt conformal time */
++  tau_c = 1./thomson_drag_rate; /* inverse local drag opacity */
++  dtau_c = -dthomson_drag_rate*tau_c*tau_c; /* its first derivative wrt conformal time */
+   F = tau_c/(1+R); /* F = tau_c/(1+R) */
+   if (ppr->tight_coupling_approximation >= (int)second_order_CLASS) {
+     F_prime = dtau_c/(1+R)+tau_c*a_prime_over_a*R/(1+R)/(1+R); /*F' needed by second_order_CLASS and compromise_CLASS */
+     if (ppr->tight_coupling_approximation == (int)second_order_CLASS) {
+-      F_prime_prime =(- pvecthermo[pth->index_th_dddkappa]*tau_c*tau_c /* F'' needed by second_order_CLASS only */
+-                      + 2.*pvecthermo[pth->index_th_ddkappa]*pvecthermo[pth->index_th_ddkappa]*tau_c*tau_c*tau_c)/(1+R)
++      F_prime_prime =(- ddthomson_drag_rate*tau_c*tau_c /* F'' needed by second_order_CLASS only */
++                      + 2.*dthomson_drag_rate*dthomson_drag_rate*tau_c*tau_c*tau_c)/(1+R)
+         +2.*dtau_c*a_prime_over_a*R/(1+R)/(1+R)
+         +tau_c*((a_primeprime_over_a-2.*a_prime_over_a*a_prime_over_a)+2.*a_prime_over_a*a_prime_over_a*R/(1+R))*R/(1+R)/(1+R);
+     }
+   }
+   /* these are only needed for the photon shear */
+   if (pth->has_idm_g == _TRUE_) {
+-    tau_2_idm_g = 1./(pvecthermo[pth->index_th_dkappa] + dmu_idm_g);
+-    dtau_2_idm_g = - (pvecthermo[pth->index_th_ddkappa] + ddmu_idm_g)*tau_2_idm_g*tau_2_idm_g;
++    tau_2_idm_g = 1./(thomson_hierarchy_rate + dmu_idm_g);
++    dtau_2_idm_g = - (dthomson_hierarchy_rate + ddmu_idm_g)*tau_2_idm_g*tau_2_idm_g;
+   }
+ 
+   if (pth->has_idm_b == _TRUE_) {
+@@ -10124,6 +10406,8 @@
+     metric_shear = 0.;
+     metric_shear_prime = 0.;
+   }
++
++  metric_euler *= pba->io_acoustic_metric_factor;
+ 
+   /** - --> (d) if some approximation schemes are turned on, enforce a few y[ ] values computed in perturbations_einstein */
+ 
+@@ -10178,7 +10462,7 @@
+ 
+ 
+   if (pth->has_idm_g == _TRUE_ && (ppr->tight_coupling_approximation == (int)first_order_CLASS || ppr->tight_coupling_approximation == (int)second_order_CLASS ||  ppr->tight_coupling_approximation == (int)compromise_CLASS )) {
+-    slip += -F*dmu_idm_g * ( k2*delta_g/4. + metric_euler + pvecthermo[pth->index_th_dkappa]*(theta_b-theta_g) + dmu_idm_g * (theta_idm - theta_g)
++    slip += -F*dmu_idm_g * ( k2*delta_g/4. + metric_euler + thomson_drag_rate*(theta_b-theta_g) + dmu_idm_g * (theta_idm - theta_g)
+                              - theta_idm_prime);
+   }
+ 
+@@ -10229,15 +10513,15 @@
+         -pvecmetric[ppw->index_mt_h_prime_prime];
+ 
+       /* monster expression for slip at second-order in tight-coupling */
+-      slip=(-2./(1.+R)*a_prime_over_a-pvecthermo[pth->index_th_ddkappa]/pvecthermo[pth->index_th_dkappa])*(theta_b-theta_g)
++      slip=(-2./(1.+R)*a_prime_over_a-dthomson_drag_rate/thomson_drag_rate)*(theta_b-theta_g)
+         +(-a_primeprime_over_a*theta_b
+           -k2*a_prime_over_a*(delta_g/2.-2.*shear_g)
+           +k2*(cb2*(-theta_b-metric_continuity)
+                -4./3.*(-theta_g-metric_continuity)/4.
+                +shear_g_prime)
+-          )/pvecthermo[pth->index_th_dkappa]/(1.+R)
++          )/thomson_drag_rate/(1.+R)
+         -2.*R*(3.*a_prime_over_a*a_prime_over_a*cb2+(1.+R)*(a_primeprime_over_a-a_prime_over_a*a_prime_over_a)-3.*a_prime_over_a*a_prime_over_a)
+-        /(1.+R)/(1.+R)/(1.+R)*(theta_b-theta_g)/pvecthermo[pth->index_th_dkappa]
++        /(1.+R)/(1.+R)/(1.+R)*(theta_b-theta_g)/thomson_drag_rate
+         +(
+           a_primeprime_over_a*a_prime_over_a*((2.-3.*cb2)*R-2.)*theta_b/(1.+R)
+           +a_prime_over_a*k2*(1.-3.*cb2)*theta_b/3./(1.+R)
+@@ -10252,9 +10536,9 @@
+           +k2*k2*(3.*cb2-1.)*y[pv->index_pt_eta]/3.
+           +2.*a_prime_over_a*k2*(3.*cb2-1.)*pvecmetric[ppw->index_mt_eta_prime]
+           +k2*(1.-3.*cb2)*Delta/6.
+-          )/pvecthermo[pth->index_th_dkappa]/pvecthermo[pth->index_th_dkappa]/(1.+R)/(1.+R)
+-        -(4.*a_primeprime_over_a*theta_b-4.*k2*cb2*(-theta_b-metric_continuity)+2.*a_prime_over_a*k2*delta_g+k2*4./3.*(-theta_g-metric_continuity))/2./(1.+R)/(1.+R)*pvecthermo[pth->index_th_ddkappa]/pvecthermo[pth->index_th_dkappa]/pvecthermo[pth->index_th_dkappa]/pvecthermo[pth->index_th_dkappa]
+-        +4.*a_prime_over_a*R/(1.+R)/(1.+R)*pvecthermo[pth->index_th_ddkappa]/pvecthermo[pth->index_th_dkappa]/pvecthermo[pth->index_th_dkappa]*(theta_b-theta_g);
++          )/thomson_drag_rate/thomson_drag_rate/(1.+R)/(1.+R)
++        -(4.*a_primeprime_over_a*theta_b-4.*k2*cb2*(-theta_b-metric_continuity)+2.*a_prime_over_a*k2*delta_g+k2*4./3.*(-theta_g-metric_continuity))/2./(1.+R)/(1.+R)*dthomson_drag_rate/thomson_drag_rate/thomson_drag_rate/thomson_drag_rate
++        +4.*a_prime_over_a*R/(1.+R)/(1.+R)*dthomson_drag_rate/thomson_drag_rate/thomson_drag_rate*(theta_b-theta_g);
+ 
+       /* second-order correction to shear */
+       shear_g = (1.-11./6.*dtau_c)*shear_g-11./6.*tau_c*16./45.*tau_c*(theta_prime+k2*pvecmetric[ppw->index_mt_alpha_prime]);
+--- a/source/thermodynamics.c
++++ b/source/thermodynamics.c
+@@ -37,6 +37,106 @@
+ #include "hyrectools.h"
+ #include "helium.h"
+ #include "wrap_hyrec.h"
++
++static int thermodynamics_io_recombination_gamma_active(
++                                                         const struct thermodynamics * pth
++                                                         ) {
++  return pth->io_recombination_gamma != 0.0;
++}
++
++/* Trace: Paper 13 §3.3 (GTTP) and §3.4 (Temperature Transfer Theorem):
++   T_obs = T_IO x^K_gauge, so the local-to-observer temperature ratio entering
++   local recombination is T_IO/T_obs = x^(-K_gauge). When gamma=0, K_gauge=0
++   and this factor must reduce exactly to unity. */
++static double thermodynamics_io_recombination_tio_factor(
++                                                          const struct thermodynamics * pth
++                                                          ) {
++  if (thermodynamics_io_recombination_gamma_active(pth) == _FALSE_) {
++    return 1.0;
++  }
++  return 1.0 / pow(pth->io_recombination_x, log(1.0 + pth->io_recombination_gamma * pth->io_recombination_gamma));
++}
++
++/* Trace: Paper 10 §10.1 derives K_gauge = ln(1+gamma^2). Paper 25 §6.8
++   Theorem 25.12 gives Gamma_w(gamma)/Gamma_w(0) = 1+gamma^2 = exp(K_gauge) on
++   the constructed extension, hence f_Gamma = exp(-K_gauge)=1/(1+gamma^2). */
++static double thermodynamics_io_recombination_fgamma(
++                                                     const struct thermodynamics * pth
++                                                     ) {
++  if (thermodynamics_io_recombination_gamma_active(pth) == _FALSE_) {
++    return 1.0;
++  }
++  return 1.0 / (1.0 + pth->io_recombination_gamma * pth->io_recombination_gamma);
++}
++
++/* Trace: Paper 32 Appendix B defines f_Gamma = exp(-K_gauge)=1/(1+gamma^2).
++   Reusing that scalar on primordial upward radiative coefficients is part of
++   the Paper 34 recombination-channel exploration layer. It is sourced, but it
++   remains conditional on the stated channel-lift scope rather than a completed
++   unconditional theorem of the older stack. */
++static double thermodynamics_io_recombination_inverse_upward_factor(
++                                                                    const struct thermodynamics * pth
++                                                                    ) {
++  return 1.0 / thermodynamics_io_recombination_fgamma(pth);
++}
++
++/* Trace: same scalar source as above. Applying f_Gamma to the line-escape
++   coefficients is a Paper 34 exploration-layer channel lift, conditional on
++   the stated scope. */
++static double thermodynamics_io_recombination_line_escape_factor(
++                                                                  const struct thermodynamics * pth
++                                                                  ) {
++  return thermodynamics_io_recombination_fgamma(pth);
++}
++
++/* Trace: same scalar source as above. Applying f_Gamma to the HyRec Ly-alpha
++   diffusion / virtual-bin transfer block is a Paper 34 exploration-layer
++   channel lift, conditional on the stated scope. */
++static double thermodynamics_io_recombination_lya_diffusion_factor(
++                                                                   const struct thermodynamics * pth
++                                                                   ) {
++  return thermodynamics_io_recombination_fgamma(pth);
++}
++
++static int thermodynamics_io_recombination_active(struct precision * ppr, double z) {
++  return z > ppr->reionization_z_start_max;
++}
++
++static double thermodynamics_io_recombination_local_hubble(
++                                                            const struct thermodynamics * pth,
++                                                            double z
++                                                            ) {
++  double y = pth->io_recombination_x * (1.0 + z);
++  /* STANDARD-SOURCE local Hubble law: the closed-dust / Oppenheimer-Snyder
++     cycloid gives H_loc = (c/r_s) sqrt((1-u)/u^3) with u = 1/[x(1+z)].
++     Rewritten in terms of y = x(1+z) = 1/u, this becomes the form below. */
++  return _c_ * pth->io_recombination_x * (1.0 + z) * sqrt(y - 1.0) / pth->io_recombination_rs_m;
++}
++
++static double thermodynamics_io_recombination_local_dlnH_dlna(
++                                                               const struct thermodynamics * pth,
++                                                               double z
++                                                               ) {
++  double y = pth->io_recombination_x * (1.0 + z);
++  /* STANDARD-SOURCE derivative of the same closed-dust / Oppenheimer-Snyder
++     local-Hubble law above, expressed in terms of y = x(1+z). */
++  return -(3.0 * y - 2.0) / (2.0 * (y - 1.0));
++}
++
++/* Trace: same GTTP temperature-transfer law as thermodynamics_io_recombination_tio_factor(). */
++static double thermodynamics_io_recombination_trad0(
++                                                    struct precision * ppr,
++                                                    struct thermodynamics * pth,
++                                                    struct thermo_workspace * ptw,
++                                                    double z
++                                                    ) {
++  double factor = 1.0;
++  if ((thermodynamics_io_recombination_active(ppr,z) == _TRUE_) &&
++      (pth->io_recombination_use_tio_temperature == _TRUE_)) {
++    factor = thermodynamics_io_recombination_tio_factor(pth);
++  }
++  return factor * ptw->Tcmb;
++}
+ 
+ 
+ /**
+@@ -92,7 +192,7 @@
+     }
+ 
+     /* Calculate dkappa/dtau (dkappa/dtau = a n_e x_e sigma_T = a^{-2} n_e(today) x_e sigma_T in units of 1/Mpc) */
+-    pvecthermo[pth->index_th_dkappa] = (1.+z) * (1.+z) * pth->n_e * x0 * sigmaTrescale * _sigma_ * _Mpc_over_m_;
++    pvecthermo[pth->index_th_dkappa] = (1.+z) * (1.+z) * pth->n_e_opacity * x0 * sigmaTrescale * _sigma_ * _Mpc_over_m_;
+ 
+     /* the baryon optical depth kappa_b scales like (1+z)**2 */
+     pvecthermo[pth->index_th_kappa_b] = pth->thermodynamics_table[(pth->tt_size-1)*pth->th_size+pth->index_th_kappa_b]*pow((1+z)/(1.+pth->z_table[pth->tt_size-1]),2);
+@@ -118,14 +218,20 @@
+     pvecthermo[pth->index_th_ddg]=0.;
+ 
+     /* Calculate Tb assuming Tb ~ T_g at early times */
+-    pvecthermo[pth->index_th_Tb] = pba->T_cmb*(1.+z);
++    pvecthermo[pth->index_th_Tb] =
++      (pth->io_recombination_use_tio_temperature == _TRUE_
++       ? thermodynamics_io_recombination_tio_factor(pth) * pba->T_cmb
++       : pba->T_cmb) * (1.+z);
+ 
+     /* Tb derivative */
+-    pvecthermo[pth->index_th_dTb] = pba->T_cmb;
++    pvecthermo[pth->index_th_dTb] =
++      (pth->io_recombination_use_tio_temperature == _TRUE_
++       ? thermodynamics_io_recombination_tio_factor(pth) * pba->T_cmb
++       : pba->T_cmb);
+ 
+     /* Calculate baryon equation of state parameter wb = (k_B/mu) Tb */
+     /* note that m_H / mu = 1 + (m_H/m_He-1) Y_p + x_e (1-Y_p) */
+-    pvecthermo[pth->index_th_wb] = _k_B_ / ( _c_ * _c_ * _m_H_ ) * (1. + (1./_not4_ - 1.) * pth->YHe + x0 * (1.-pth->YHe)) * pba->T_cmb * (1.+z);
++    pvecthermo[pth->index_th_wb] = _k_B_ / ( _c_ * _c_ * _m_H_ ) * (1. + (1./_not4_ - 1.) * pth->YHe + x0 * (1.-pth->YHe)) * pvecthermo[pth->index_th_Tb];
+ 
+     /* Calculate cb2 (cb2 = (k_B/mu) Tb (1-1/3 dlnTb/dlna) = (k_B/mu) Tb (1+1/3 (1+z) dlnTb/dz)) */
+     /* note that m_H / mu = 1 + (m_H/m_He-1) Y_p + x_e (1-Y_p) */
+@@ -351,8 +457,21 @@
+    * It is calculated via n_He/n_H = rho_He/(m_He/m_H * rho_H) = YHe * rho_b / (m_He/m_H * (1-YHe) rho_b) = YHe / (m_He/m_H * (1-YHe))*/
+   pth->fHe = pth->YHe/(_not4_ *(1.-pth->YHe));
+ 
+-  /** - infer number of hydrogen nuclei today in m**-3 */
++  /** - infer number of hydrogen nuclei today in m**-3 for chemistry.
++      Trace: Paper 26 §3.3 Lemma 26.TK1 plus Paper 31 §15.2 keep chemistry on
++      the geometric/inventory baryon slot. */
+   pth->n_e = 3.*pow(pba->H0 * _c_ / _Mpc_over_m_,2)*pba->Omega0_b/(8.*_PI_*_G_*_m_H_)*(1.-pth->YHe);
++
++  /** - infer hydrogen/electron density used in Thomson opacity
++      (default IO-native typed-baryon routing keeps this on the geometric
++      inventory density, but an optional diagnostic switch can instead route
++      opacity/visibility through omega_b,eff while leaving chemistry on
++      omega_b,geom). Primitive opacity on omega_b,geom is the traced route
++      (Paper 26 §3.3 Lemma 26.TK1 / Paper 31 §15.2); the effective-opacity
++      switch is diagnostic and marked UNTRACED in background.h. */
++  pth->n_e_opacity = 3.*pow(pba->H0 * _c_ / _Mpc_over_m_,2)
++    *(pba->io_use_eff_baryons_for_opacity == _TRUE_ ? pba->Omega0_b_eff : pba->Omega0_b)
++    /(8.*_PI_*_G_*_m_H_)*(1.-pth->YHe);
+ 
+   /** - test whether all parameters are in the correct regime */
+   class_call(thermodynamics_checks(ppr,pba,pth),
+@@ -808,8 +927,16 @@
+   ptw->fHe = pth->fHe;
+   /* Hubble parameter today in SI units */
+   ptw->SIunit_H0 = pba->H0 * _c_ / _Mpc_over_m_;
+-  /* H number density today in SI units*/
++  /* H number density today in SI units for chemistry. Trace: Paper 26 §3.3
++     Lemma 26.TK1 / Paper 31 §15.2 geometric chemistry slot. */
+   ptw->SIunit_nH0 = 3.*ptw->SIunit_H0*ptw->SIunit_H0*pba->Omega0_b/(8.*_PI_*_G_*_m_H_)*(1.-ptw->YHe);
++  /* H number density today in SI units for Thomson opacity.
++     Default behavior keeps opacity on omega_b,geom; the optional diagnostic
++     switch routes opacity/visibility through omega_b,eff instead. Primitive
++     opacity on omega_b,geom is the traced route; the switch is UNTRACED. */
++  ptw->SIunit_nH0_opacity = 3.*ptw->SIunit_H0*ptw->SIunit_H0
++    *(pba->io_use_eff_baryons_for_opacity == _TRUE_ ? pba->Omega0_b_eff : pba->Omega0_b)
++    /(8.*_PI_*_G_*_m_H_)*(1.-ptw->YHe);
+   /* CMB temperature today in Kelvin */
+   ptw->Tcmb = pba->T_cmb;
+ 
+@@ -908,6 +1035,26 @@
+     class_call(thermodynamics_hyrec_init(ppr,pba,pth,ptw->SIunit_nH0,pba->T_cmb,ptw->fHe, ptw->ptdw->ap_z_limits[ptw->ptdw->index_ap_brec],ptw->ptdw->phyrec),
+                ptw->ptdw->phyrec->error_message,
+                pth->error_message);
++    ptw->ptdw->phyrec->data->cosmo->io_inverse_upward_rates_factor =
++      (pth->io_recombination_inverse_upward_rates == _TRUE_)
++      ? thermodynamics_io_recombination_inverse_upward_factor(pth)
++      : 1.0;
++    ptw->ptdw->phyrec->data->cosmo->io_line_escape_factor =
++      (pth->io_recombination_line_escape_complement == _TRUE_)
++      ? thermodynamics_io_recombination_line_escape_factor(pth)
++      : 1.0;
++    ptw->ptdw->phyrec->data->cosmo->io_lya_diffusion_factor =
++      (pth->io_recombination_lya_diffusion_complement == _TRUE_)
++      ? thermodynamics_io_recombination_lya_diffusion_factor(pth)
++      : 1.0;
++    if (pth->io_recombination_use_full_hyrec == _TRUE_) {
++      class_call(thermodynamics_hyrec_prepare_full_history(ppr,
++                                                           pba,
++                                                           pth,
++                                                           ptw->ptdw->phyrec),
++                 ptw->ptdw->phyrec->error_message,
++                 pth->error_message);
++    }
+     break;
+ 
+   case recfast:
+@@ -918,6 +1065,14 @@
+     class_call(recfast_init(ppr,pba,pth,ptw->ptdw->precfast,pth->recfast_photoion_mode,ptw->fHe),
+                ptw->ptdw->precfast->error_message,
+                pth->error_message);
++    ptw->ptdw->precfast->io_inverse_upward_rates_factor =
++      (pth->io_recombination_inverse_upward_rates == _TRUE_)
++      ? thermodynamics_io_recombination_inverse_upward_factor(pth)
++      : 1.0;
++    ptw->ptdw->precfast->io_line_escape_factor =
++      (pth->io_recombination_line_escape_complement == _TRUE_)
++      ? thermodynamics_io_recombination_line_escape_factor(pth)
++      : 1.0;
+ 
+     break;
+   }
+@@ -1994,7 +2149,7 @@
+ 
+   if (ptw->has_ap_idmtca == _TRUE_ && ptdw->ap_current == ptdw->index_ap_idmtca) {
+     /* Store Tmat in workspace for later use */
+-    ptdw->Tmat = ptw->Tcmb*(1.+z);
++    ptdw->Tmat = thermodynamics_io_recombination_trad0(ppr,pth,ptw,z)*(1.+z);
+ 
+     /* Set the new vector and its indices */
+     ptdw->ptv = ptv;
+@@ -2029,7 +2184,7 @@
+   else if (ptdw->ap_current == ptdw->index_ap_brec) {
+ 
+     /* Store Tmat in workspace for later use */
+-    ptdw->Tmat = ptw->Tcmb*(1.+z);
++    ptdw->Tmat = thermodynamics_io_recombination_trad0(ppr,pth,ptw,z)*(1.+z);
+ 
+     /* Set the new vector and its indices */
+     ptdw->ptv = ptv;
+@@ -2052,8 +2207,11 @@
+   }
+   /* - in this scheme we start to evolve Helium and thus need to set its initial condition via the analytic function */
+   else if (ptdw->ap_current == ptdw->index_ap_H) {
++    double full_x_He, full_Tmat;
++    double full_Trad = thermodynamics_io_recombination_trad0(ppr,pth,ptw,z)*(1.+z);
++
+     /* Store Tmat in workspace for later use */
+-    ptdw->Tmat = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat] + ptw->Tcmb*(1.+z);
++    ptdw->Tmat = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat] + full_Trad;
+ 
+     /* Obtain initial contents of new vector analytically, especially x_He */
+     class_call(thermodynamics_ionization_fractions(z,ptdw->ptv->y,pba,pth,ptw,ptdw->ap_current-1),
+@@ -2063,6 +2221,19 @@
+     /* Set the new vector and its indices */
+     ptv->y[ptv->index_ti_D_Tmat] = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat];
+     ptv->y[ptv->index_ti_x_He] = ptdw->x_He;
++    if ((pth->recombination == hyrec) &&
++        (ptdw->phyrec->full_history_ready == _TRUE_)) {
++      class_call(thermodynamics_hyrec_get_full_state(ptdw->phyrec,
++                                                     z,
++                                                     NULL,
++                                                     &full_x_He,
++                                                     NULL,
++                                                     &full_Tmat),
++                 ptdw->phyrec->error_message,
++                 pth->error_message);
++      ptv->y[ptv->index_ti_D_Tmat] = full_Tmat - full_Trad;
++      ptv->y[ptv->index_ti_x_He] = full_x_He;
++    }
+     if (pba->has_idm == _TRUE_)
+       ptv->y[ptv->index_ti_T_idm] = ptdw->ptv->y[ptdw->ptv->index_ti_T_idm];
+ 
+@@ -2080,8 +2251,11 @@
+   /* - in the scheme of full recombination (=frec) we evolve all quantities and thus need to set their initial conditions.
+      Tmat and x_He are solely taken from the previous scheme, x_H is set via the analytic function */
+   else if (ptdw->ap_current == ptdw->index_ap_frec) {
++    double full_x_H, full_x_He, full_Tmat;
++    double full_Trad = thermodynamics_io_recombination_trad0(ppr,pth,ptw,z)*(1.+z);
++
+     /* Store Tmat in workspace for later use */
+-    ptdw->Tmat = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat] + ptw->Tcmb*(1.+z);
++    ptdw->Tmat = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat] + full_Trad;
+ 
+     /* Obtain initial contents of new vector analytically, especially x_H */
+     class_call(thermodynamics_ionization_fractions(z,ptdw->ptv->y,pba,pth,ptw,ptdw->ap_current-1),
+@@ -2092,6 +2266,20 @@
+     ptv->y[ptv->index_ti_D_Tmat] = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat];
+     ptv->y[ptv->index_ti_x_H] = ptdw->x_H;
+     ptv->y[ptv->index_ti_x_He] = ptdw->ptv->y[ptdw->ptv->index_ti_x_He];
++    if ((pth->recombination == hyrec) &&
++        (ptdw->phyrec->full_history_ready == _TRUE_)) {
++      class_call(thermodynamics_hyrec_get_full_state(ptdw->phyrec,
++                                                     z,
++                                                     &full_x_H,
++                                                     &full_x_He,
++                                                     NULL,
++                                                     &full_Tmat),
++                 ptdw->phyrec->error_message,
++                 pth->error_message);
++      ptv->y[ptv->index_ti_D_Tmat] = full_Tmat - full_Trad;
++      ptv->y[ptv->index_ti_x_H] = full_x_H;
++      ptv->y[ptv->index_ti_x_He] = full_x_He;
++    }
+     if (pba->has_idm == _TRUE_)
+       ptv->y[ptv->index_ti_T_idm] = ptdw->ptv->y[ptdw->ptv->index_ti_T_idm];
+ 
+@@ -2132,7 +2320,7 @@
+   /* - in all other approximations we only evolve Tmat and set its initial conditions from the previous scheme */
+   else{
+     /* Store Tmat in workspace for later use */
+-    ptdw->Tmat = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat] + ptw->Tcmb*(1.+z);
++    ptdw->Tmat = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat] + thermodynamics_io_recombination_trad0(ppr,pth,ptw,z)*(1.+z);
+ 
+     /* Set the new vector and its indices */
+     ptv->y[ptv->index_ti_D_Tmat] = ptdw->ptv->y[ptdw->ptv->index_ti_D_Tmat];
+@@ -2601,9 +2789,19 @@
+ 
+   /* Photon temperature in Kelvins. Modify this for some non-trivial photon temperature changes */
+   Trad = ptw->Tcmb * (1.+z);
++  if (thermodynamics_io_recombination_active(ppr,z) == _TRUE_) {
++    if ((pth->io_recombination_local_hubble == _TRUE_) &&
++        (thermodynamics_io_recombination_gamma_active(pth) == _TRUE_)) {
++      Hz = thermodynamics_io_recombination_local_hubble(pth,z);
++    }
++    if ((pth->io_recombination_use_tio_temperature == _TRUE_) &&
++        (thermodynamics_io_recombination_gamma_active(pth) == _TRUE_)) {
++      Trad *= thermodynamics_io_recombination_tio_factor(pth);
++    }
++  }
+ 
+   /** Set Tmat from the evolver (it is always evolved) and store it in the workspace. */
+-  Tmat = y[ptv->index_ti_D_Tmat] + ptw->Tcmb*(1.+z);
++  Tmat = y[ptv->index_ti_D_Tmat] + Trad;
+ 
+   /* For varying fundamental constants (according to 1705.03925) */
+   if (pth->has_varconst == _TRUE_) {
+@@ -2755,7 +2953,14 @@
+ 
+   if ( ap_current == ptdw->index_ap_brec || (ptw->has_ap_idmtca == _TRUE_ && ap_current == ptdw->index_ap_idmtca)) {
+     /* Early time steady state equation */
+-    dHdlna = (1.+z)*pvecback[pba->index_bg_H_prime]/pvecback[pba->index_bg_H] * _c_ / _Mpc_over_m_;
++    if ((thermodynamics_io_recombination_active(ppr,z) == _TRUE_) &&
++        (pth->io_recombination_local_hubble == _TRUE_) &&
++        (thermodynamics_io_recombination_gamma_active(pth) == _TRUE_)) {
++      dHdlna = Hz * thermodynamics_io_recombination_local_dlnH_dlna(pth,z);
++    }
++    else {
++      dHdlna = (1.+z)*pvecback[pba->index_bg_H_prime]/pvecback[pba->index_bg_H] * _c_ / _Mpc_over_m_;
++    }
+     eps =  Trad * Hz / rate_gamma_b;
+     depsdlna = dHdlna/Hz + 3.;
+     /* Recfast v 1.5: add here a smoothing term as suggested by Adam Moss */
+@@ -2767,7 +2972,7 @@
+     dy[ptv->index_ti_D_Tmat] =
+       + 2.*Tmat/(1.+z)                                                          /* Adiabatic expansion */
+       + rate_gamma_b * (Tmat-Trad) / (Hz*(1.+z))                                /* Coupling to photons*/
+-      - ptw->Tcmb;                                                              /* dTrad/dz */
++      - Trad/(1.+z);                                                            /* dTrad/dz */
+ 
+     /* Add heating from energy injection */
+     if (pth->has_exotic_injection == _TRUE_) {
+@@ -2780,6 +2985,22 @@
+         * mu_bar/(pth->m_idm*_eV_/_c_/_c_ + _m_p_)
+         * ptdw->R_idm_b*(Tmat-ptdw->T_idm) / (pvecback[pba->index_bg_a]*pvecback[pba->index_bg_H]*(1.+z));
+     }
++  }
++
++  if ((pth->recombination == hyrec) &&
++      (ap_current >= ptdw->index_ap_H) &&
++      (ap_current != ptdw->index_ap_reio) &&
++      (ptw->ptdw->phyrec->full_history_ready == _TRUE_)) {
++    double dTmat_full_dz;
++    class_call(thermodynamics_hyrec_get_full_derivs(ptw->ptdw->phyrec,
++                                                    z,
++                                                    NULL,
++                                                    NULL,
++                                                    NULL,
++                                                    &dTmat_full_dz),
++               ptw->ptdw->phyrec->error_message,
++               error_message);
++    dy[ptv->index_ti_D_Tmat] = dTmat_full_dz - Trad/(1.+z);
+   }
+ 
+   /** - Derivative of the Dark Matter temperature */
+@@ -2953,9 +3174,34 @@
+ 
+   /* Assign local variables (note that pvecback is filled through derivs) */
+   Trad = ptw->Tcmb*(1.+z);
++  if ((thermodynamics_io_recombination_active(ptpaw->ppr,z) == _TRUE_) &&
++      (pth->io_recombination_use_tio_temperature == _TRUE_)) {
++    Trad *= thermodynamics_io_recombination_tio_factor(pth);
++  }
+   Tmat = y[ptv->index_ti_D_Tmat] + Trad;
+   /* Note that dy[index_ti_Q] represents dQ/d(-z), thus we need -dy here */
+   dTmat = -dy[ptv->index_ti_D_Tmat] + Trad/(1.+z);
++  if ((pth->recombination == hyrec) &&
++      (ap_current >= ptdw->index_ap_H) &&
++      (ap_current != ptdw->index_ap_reio) &&
++      (ptdw->phyrec->full_history_ready == _TRUE_)) {
++    class_call(thermodynamics_hyrec_get_full_state(ptdw->phyrec,
++                                                   z,
++                                                   NULL,
++                                                   NULL,
++                                                   NULL,
++                                                   &Tmat),
++               ptdw->phyrec->error_message,
++               error_message);
++    class_call(thermodynamics_hyrec_get_full_derivs(ptdw->phyrec,
++                                                    z,
++                                                    NULL,
++                                                    NULL,
++                                                    NULL,
++                                                    &dTmat),
++               ptdw->phyrec->error_message,
++               error_message);
++  }
+ 
+   /* Get sigmaT rescale factor from fundamental constants */
+   if (pth->has_varconst == _TRUE_) {
+@@ -2971,7 +3217,12 @@
+   /** - In the recfast case, we manually smooth the results a bit */
+ 
+   /* Smoothing if we are shortly after an approximation switch, i.e. if z is within 2 delta after the switch*/
+-  if ((ap_current != 0) && (z > ptdw->ap_z_limits[ap_current-1]-2*ptdw->ap_z_limits_delta[ap_current])) {
++  if ((ap_current != 0) &&
++      !((pth->recombination == hyrec) &&
++        (ptdw->phyrec->full_history_ready == _TRUE_) &&
++        (ap_current >= ptdw->index_ap_H) &&
++        (ap_current != ptdw->index_ap_reio)) &&
++      (z > ptdw->ap_z_limits[ap_current-1]-2*ptdw->ap_z_limits_delta[ap_current])) {
+ 
+     class_call(thermodynamics_ionization_fractions(z,y,pba,pth,ptw,ap_current-1),
+                pth->error_message,
+@@ -3008,7 +3259,7 @@
+ 
+   /* dkappa/dtau = a n_e x_e sigma_T = a^{-2} n_e(today) x_e sigma_T (in units of 1/Mpc) */
+   pth->thermodynamics_table[(pth->tt_size-index_z-1)*pth->th_size+pth->index_th_dkappa]
+-    = (1.+z) * (1.+z) * ptw->SIunit_nH0 * x * sigmaTrescale * _sigma_ * _Mpc_over_m_;
++    = (1.+z) * (1.+z) * ptw->SIunit_nH0_opacity * x * sigmaTrescale * _sigma_ * _Mpc_over_m_;
+ 
+   if (pba->has_idm == _TRUE_) {
+     pth->thermodynamics_table[(pth->tt_size-index_z-1)*pth->th_size + pth->index_th_T_idm] = ptdw->T_idm;
+@@ -3172,8 +3423,10 @@
+   int index_tau;
+   int last_index_back;
+ 
+-  /** - compute minus the baryon drag interaction rate time, -dkappa_b/dtau = -[1/R * kappa'], with R = 3 rho_b / 4 rho_gamma,
+-      stored temporarily in column ddkappa */
++  /** - compute minus the baryon drag interaction rate time, -dkappa_b/dtau = -[1/R * kappa'], with
++      R = 3 rho_b / 4 rho_gamma, stored temporarily in column ddkappa.
++      Paper 34's isolated-R theorem classifies this primitive local inertia
++      ratio on the inventory branch rho_b_geom. */
+ 
+   /* find the value of last_index_back for tau_table[0] in order to speed up subsequent interpolations in the loop */
+   class_call(background_at_tau(pba,
+@@ -3231,12 +3484,14 @@
+ }
+ 
+ /**
+- * Compute the damping scale
+- *   r_d = 2pi/k_d = 2pi * [int_{tau_ini}^{tau} dtau (1/kappa') 1/6 (R^2+16/15(1+R))/(1+R)^2]^1/2
+- *                 =  2pi * [int_{tau_ini}^{tau} dtau (1/kappa') 1/6 (R^2/(1+R)+16/15)/(1+R)]^1/2
++   * Compute the damping scale
++   *   r_d = 2pi/k_d = 2pi * [int_{tau_ini}^{tau} dtau (1/kappa') 1/6 (R^2+16/15(1+R))/(1+R)^2]^1/2
++   *                 =  2pi * [int_{tau_ini}^{tau} dtau (1/kappa') 1/6 (R^2/(1+R)+16/15)/(1+R)]^1/2
+  *
+  * which is like in CosmoTherm (CT), but slightly different from Wayne Hu (WH)'s thesis eq. (5.59):
+- * The factor 16/15 in CT is 4/5 in WH, but 16/15 is taking more effects into account
++   * The factor 16/15 in CT is 4/5 in WH, but 16/15 is taking more effects into account.
++   * Paper 34 sharpens the primitive local R-leg selection to the inventory
++   * branch rho_b_geom.
+  *
+  * @param pba                Input: pointer to background structure
+  * @param pth                Input/Output: pointer to initialized thermodynamics structure
+@@ -3995,6 +4250,11 @@
+ 
+   /* Set Tmat from the y vector (it is always evolved). */
+   Tmat = y[ptv->index_ti_D_Tmat] + ptw->Tcmb*(1.+z);
++  if ((pth->io_recombination_use_tio_temperature == _TRUE_) &&
++      (current_ap != ptdw->index_ap_reio)) {
++    Tmat = y[ptv->index_ti_D_Tmat]
++      + thermodynamics_io_recombination_tio_factor(pth) * ptw->Tcmb * (1.+z);
++  }
+   if (pth->has_varconst == _TRUE_) {
+     Tmat *= rescale_T;
+   }
+@@ -4070,18 +4330,30 @@
+   /** - --> fifth regime: Hydrogen recombination starts (analytic approximation)
+       while Helium recombination continues (full equation) */
+   else if (current_ap == ptdw->index_ap_H) {
+-
+-    rhs = exp(1.5*log(ptw->const_NR_numberdens*Tmat/(1.+z)/(1.+z)) - ptw->const_Tion_H/Tmat)/ptw->SIunit_nH0;
+-    if (pth->has_varconst == _TRUE_) {
+-      rhs *= rescale_rhs;
+-    }
+-
+-    /* Assuming Saha equilibrium for HII->HI. Includes xHeII corrections from incomplete recombination of HeII --> HeI (non-zero x_HeII) */
+-    xHeII = y[ptv->index_ti_x_He]*ptw->fHe;
+-    x_H = 2./(1.+xHeII/rhs + sqrt((1.+xHeII/rhs)*(1.+xHeII/rhs)+4./rhs));
+-
+-    x_He = y[ptv->index_ti_x_He];
+-    x = x_H + ptw->fHe * x_He;
++    if ((pth->recombination == hyrec) &&
++        (ptdw->phyrec->full_history_ready == _TRUE_)) {
++      class_call(thermodynamics_hyrec_get_full_state(ptdw->phyrec,
++                                                     z,
++                                                     &x_H,
++                                                     &x_He,
++                                                     &x,
++                                                     NULL),
++                 ptdw->phyrec->error_message,
++                 pth->error_message);
++    }
++    else {
++      rhs = exp(1.5*log(ptw->const_NR_numberdens*Tmat/(1.+z)/(1.+z)) - ptw->const_Tion_H/Tmat)/ptw->SIunit_nH0;
++      if (pth->has_varconst == _TRUE_) {
++        rhs *= rescale_rhs;
++      }
++
++      /* Assuming Saha equilibrium for HII->HI. Includes xHeII corrections from incomplete recombination of HeII --> HeI (non-zero x_HeII) */
++      xHeII = y[ptv->index_ti_x_He]*ptw->fHe;
++      x_H = 2./(1.+xHeII/rhs + sqrt((1.+xHeII/rhs)*(1.+xHeII/rhs)+4./rhs));
++
++      x_He = y[ptv->index_ti_x_He];
++      x = x_H + ptw->fHe * x_He;
++    }
+ 
+     ptdw->x_H = x_H;
+     ptdw->x_He = x_He;
+@@ -4089,9 +4361,22 @@
+   }
+   /** - --> sixth regime: full Hydrogen and Helium equations */
+   else if (current_ap == ptdw->index_ap_frec) {
+-    x_H = y[ptv->index_ti_x_H];
+-    x_He = y[ptv->index_ti_x_He];
+-    x = x_H + ptw->fHe * x_He;
++    if ((pth->recombination == hyrec) &&
++        (ptdw->phyrec->full_history_ready == _TRUE_)) {
++      class_call(thermodynamics_hyrec_get_full_state(ptdw->phyrec,
++                                                     z,
++                                                     &x_H,
++                                                     &x_He,
++                                                     &x,
++                                                     NULL),
++                 ptdw->phyrec->error_message,
++                 pth->error_message);
++    }
++    else {
++      x_H = y[ptv->index_ti_x_H];
++      x_He = y[ptv->index_ti_x_He];
++      x = x_H + ptw->fHe * x_He;
++    }
+ 
+     ptdw->x_H = x_H;
+     ptdw->x_He = x_He;
+@@ -4100,10 +4385,22 @@
+   /** - --> seventh regime: calculate x_noreio during reionization
+       (i.e. x before taking reionisation into account) */
+   else if (current_ap == ptdw->index_ap_reio) {
+-
+-    x_H = y[ptv->index_ti_x_H];
+-    x_He = y[ptv->index_ti_x_He];
+-    x = x_H + ptw->fHe * x_He;
++    if ((pth->recombination == hyrec) &&
++        (ptdw->phyrec->full_history_ready == _TRUE_)) {
++      class_call(thermodynamics_hyrec_get_full_state(ptdw->phyrec,
++                                                     z,
++                                                     &x_H,
++                                                     &x_He,
++                                                     &x,
++                                                     NULL),
++                 ptdw->phyrec->error_message,
++                 pth->error_message);
++    }
++    else {
++      x_H = y[ptv->index_ti_x_H];
++      x_He = y[ptv->index_ti_x_He];
++      x = x_H + ptw->fHe * x_He;
++    }
+ 
+     ptdw->x_H = x_H;
+     ptdw->x_He = x_He;
+--- a/source/transfer.c
++++ b/source/transfer.c
+@@ -2437,12 +2437,35 @@
+             // Note: until 2.4.3 there was a bug here: the curvature effects had been omitted.
+           }
+ 
++          /* Trace: Paper 31 Part III / §13 and the framework map around §15
++             give the exact curved Weyl kernel
++             M_IO(k)=x^(-1/2)[(k^2-3K)/(k_p^2-3K)]^(-1/4). The closed-FRW LOS
++             geometry uses the standard transverse-distance kernel f_K(chi)
++             (Hogg 1999, Eqs. 15-17). When lcmb_curved_order vanishes, this
++             extra curvature factor is identically one. */
++          double lcmb_curved_factor = 1.;
++          if (ptr->lcmb_curved_order != 0.) {
++            double curved_num = k*k + ptr->lcmb_curved_shift * pba->K;
++            double curved_den = ptr->lcmb_pivot*ptr->lcmb_pivot + ptr->lcmb_curved_shift * pba->K;
++            class_test(curved_num <= 0. || curved_den <= 0.,
++                       ptr->error_message,
++                       "For lcmb_curved_order != 0, need positive k^2+lcmb_curved_shift*K and pivot^2+lcmb_curved_shift*K, got num=%e den=%e (k=%e, pivot=%e, K=%e, shift=%e)",
++                       curved_num,
++                       curved_den,
++                       k,
++                       ptr->lcmb_pivot,
++                       pba->K,
++                       ptr->lcmb_curved_shift);
++            lcmb_curved_factor = pow(curved_num/curved_den, ptr->lcmb_curved_order);
++          }
++
+           /* copy from input array to output array */
+           sources[index_tau-index_tau_min] =
+             interpolated_sources[index_tau]
+             * rescaling
+             * ptr->lcmb_rescale
+-            * pow(k/ptr->lcmb_pivot,ptr->lcmb_tilt);
++            * pow(k/ptr->lcmb_pivot,ptr->lcmb_tilt)
++            * lcmb_curved_factor;
+ 
+           /* store value of (tau0-tau) */
+           tau0_minus_tau[index_tau-index_tau_min] = tau0 - tau;

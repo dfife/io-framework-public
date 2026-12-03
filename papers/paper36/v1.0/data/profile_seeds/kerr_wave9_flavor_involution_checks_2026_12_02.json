@@ -1,0 +1,108 @@
+{
+  "symbolic": {
+    "invariant_residuals": [
+      "0",
+      "0",
+      "0"
+    ],
+    "ring_transpose_off_diagonal": "-z",
+    "determinant_proxy_identity": "adjugate(Phi) Phi = det(Phi) I"
+  },
+  "involution": {
+    "theta_i": "2.14441212706860969561899063935218595696791",
+    "determinant_factor": "0.914654679393578599419713691877770664523678",
+    "required_C": "1.09330878913012924962132143971342152637583",
+    "rank_three_flavon_vacuum_eigenvalues": [
+      0.24999999999999997,
+      0.9999999999999996,
+      3.999999999999996
+    ],
+    "even_potential_off_axis_example_Iminus": -1.666666666666666,
+    "ring_examples": {
+      "birth": {
+        "congruence_equivariance_error": 17.552487990259674,
+        "reciprocal_weight_example_Iminus": -5.898186302251865
+      },
+      "Z3": {
+        "congruence_equivariance_error": 16.548902913976143,
+        "reciprocal_weight_example_Iminus": -5.249999999999975
+      },
+      "quarter": {
+        "congruence_equivariance_error": 10.188152461080538,
+        "reciprocal_weight_example_Iminus": -1.5880227450890718
+      },
+      "zero": {
+        "congruence_equivariance_error": 4.473037069529888,
+        "reciprocal_weight_example_Iminus": 0.36419386982329627
+      }
+    },
+    "auxiliary_potential_relative_symmetry_error": 1.539154786254649e-16,
+    "auxiliary_potential_reciprocal_vacuum_residual": 9.186986956874213e-30
+  },
+  "trapping": {
+    "nominal|fixed|SKoff": {
+      "birth_I1": 33.00412480095584,
+      "birth_Iminus_derivative": -20.205531315845366,
+      "lambda_for_m_eff_equal_H0_eV4": 1.9738553879717236e-14,
+      "vacuum_slope_birth_eV4": 1.5722802327495048e-11,
+      "Iminus_today": 3.8618134144147227,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.169828727122399e-12
+    },
+    "nominal|fixed|SKyes": {
+      "birth_I1": 32.912339713741076,
+      "birth_Iminus_derivative": -20.149339356045488,
+      "lambda_for_m_eff_equal_H0_eV4": 1.9846847397633362e-14,
+      "vacuum_slope_birth_eV4": 1.5720805928362257e-11,
+      "Iminus_today": 3.8508103493676913,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.187465797902428e-12
+    },
+    "rival|fixed|SKoff": {
+      "birth_I1": 29.227915693177497,
+      "birth_Iminus_derivative": -15.270485829282071,
+      "lambda_for_m_eff_equal_H0_eV4": 3.3587082695328085e-14,
+      "vacuum_slope_birth_eV4": 1.8435278526853205e-11,
+      "Iminus_today": 3.3700737728819306,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.899719278179812e-12
+    },
+    "rival|fixed|SKyes": {
+      "birth_I1": 29.185931427526445,
+      "birth_Iminus_derivative": -15.248550630740807,
+      "lambda_for_m_eff_equal_H0_eV4": 3.36836957029147e-14,
+      "vacuum_slope_birth_eV4": 1.8435739239821275e-11,
+      "Iminus_today": 3.3652847807174595,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.910803727361276e-12
+    },
+    "nominal|free|SKoff": {
+      "birth_I1": 33.01111036953009,
+      "birth_Iminus_derivative": -20.209807966883293,
+      "lambda_for_m_eff_equal_H0_eV4": 1.9736269281748566e-14,
+      "vacuum_slope_birth_eV4": 1.57134267780515e-11,
+      "Iminus_today": 3.858874108935858,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.173733066944485e-12
+    },
+    "nominal|free|SKyes": {
+      "birth_I1": 32.91969997090845,
+      "birth_Iminus_derivative": -20.153845396050635,
+      "lambda_for_m_eff_equal_H0_eV4": 1.9843735969806993e-14,
+      "vacuum_slope_birth_eV4": 1.571090361369229e-11,
+      "Iminus_today": 3.8478505621637993,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.191352270809578e-12
+    },
+    "rival|free|SKoff": {
+      "birth_I1": 29.269203811451113,
+      "birth_Iminus_derivative": -15.292057317021175,
+      "lambda_for_m_eff_equal_H0_eV4": 3.3516586666269095e-14,
+      "vacuum_slope_birth_eV4": 1.8435985223704724e-11,
+      "Iminus_today": 3.3726968331405835,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.894979311350752e-12
+    },
+    "rival|free|SKyes": {
+      "birth_I1": 29.184981385427736,
+      "birth_Iminus_derivative": -15.24805426950322,
+      "lambda_for_m_eff_equal_H0_eV4": 3.3710619823435004e-14,
+      "vacuum_slope_birth_eV4": 1.8437403398258084e-11,
+      "Iminus_today": 3.363141205495978,
+      "lambda_for_flavor_energy_equal_today_CW_eV4": 3.917181190376855e-12
+    }
+  }
+}

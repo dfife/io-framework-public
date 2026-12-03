@@ -1,0 +1,239 @@
+{
+  "symplectic": "Exact polynomial checks of delta Q, both potentials, both currents and exact boundary shift passed.",
+  "DL_Meissner": {
+    "gamma": "0.2375329579659206643583771469602444938725469604717132699427",
+    "theta_asinh_inverse_gamma": "2.144412127208197843123724747018050371742",
+    "tail_bound": "2.17228907035e-79"
+  },
+  "GM_ENP_asymptotic": {
+    "gamma": "0.2740668582328299962167636786174782411741536732875587155194",
+    "theta_asinh_inverse_gamma": "2.005800645969145072038836553220062901933",
+    "tail_bound": "6.09215688552e-92"
+  },
+  "bounce_geometry": {
+    "nominal|fixed|SKoff": {
+      "r_B_m": 0.00019001028024931345,
+      "X": "9.475939825432e+62",
+      "marginal_tube_norm": "8.979343557521e+125",
+      "formal_ABK_level_if_imported": "5.818493373732e+62"
+    },
+    "nominal|fixed|SKyes": {
+      "r_B_m": 0.0001900196276053641,
+      "X": "9.476872166167e+62",
+      "marginal_tube_norm": "8.981110605387e+125",
+      "formal_ABK_level_if_imported": "5.819065857147e+62"
+    },
+    "nominal|free|SKoff": {
+      "r_B_m": 0.0008496211581287016,
+      "X": "1.894605245592e+64",
+      "marginal_tube_norm": "3.589529036626e+128",
+      "formal_ABK_level_if_imported": "1.1633408686e+64"
+    },
+    "nominal|free|SKyes": {
+      "r_B_m": 0.0008496702149010591,
+      "X": "1.894824039347e+64",
+      "marginal_tube_norm": "3.590358140086e+128",
+      "formal_ABK_level_if_imported": "1.163475214114e+64"
+    }
+  },
+  "area_benchmarks": {
+    "rho_c_over_rho_P": 0.40920343670796056,
+    "T_b_K_leading": 4.654809563035359e+31,
+    "R_min_over_lP_leading": 1.0801922497242296,
+    "A_min_over_lP2_leading": 14.662633452617035,
+    "rows": {
+      "nominal|fixed|SKoff": {
+        "H0_km_s_Mpc": 66.93594244326961,
+        "Omega_k": -0.0002,
+        "a_b": 1.9443759055856066e-32,
+        "curvature_radius_today_m": 9.772301729489196e+27,
+        "equator_R_b_m": 0.00019001028024931345,
+        "A_b_over_lP2": 1.736777903492103e+63,
+        "rho1_over_rho_c": 2.110608590645814e-63,
+        "fractional_gamma_log_only": -1.6768395335154924e-61
+      },
+      "nominal|fixed|SKyes": {
+        "H0_km_s_Mpc": 66.93264976190565,
+        "Omega_k": -0.0002,
+        "a_b": 1.9443759055856066e-32,
+        "curvature_radius_today_m": 9.772782467602839e+27,
+        "equator_R_b_m": 0.0001900196276053641,
+        "A_b_over_lP2": 1.736948785622667e+63,
+        "rho1_over_rho_c": 2.1104009476250515e-63,
+        "fractional_gamma_log_only": -1.6766756978256363e-61
+      },
+      "nominal|free|SKoff": {
+        "H0_km_s_Mpc": 66.94623532060339,
+        "Omega_k": -1.0000000000081748e-05,
+        "a_b": 1.9443759055856066e-32,
+        "curvature_radius_today_m": 4.369634265102729e+28,
+        "equator_R_b_m": 0.0008496211581287016,
+        "A_b_over_lP2": 3.472487781690841e+64,
+        "rho1_over_rho_c": 1.0556288729025731e-64,
+        "fractional_gamma_log_only": -8.559299647488204e-63
+      },
+      "nominal|free|SKyes": {
+        "H0_km_s_Mpc": 66.94237009594328,
+        "Omega_k": -1.0000000000096263e-05,
+        "a_b": 1.9443759055856066e-32,
+        "curvature_radius_today_m": 4.369886565968095e+28,
+        "equator_R_b_m": 0.0008496702149010591,
+        "A_b_over_lP2": 3.472888793268607e+64,
+        "rho1_over_rho_c": 1.055506980315434e-64,
+        "fractional_gamma_log_only": -8.558317962414987e-63
+      }
+    }
+  },
+  "static_triangle": {
+    "symmetric_zero_t": 1.8217393097176795,
+    "symmetric_zero_weights": [
+      3.3187341125706475,
+      0.5489259602983333,
+      0.5489259602983333
+    ],
+    "symmetric_zero_gram_spectrum": [
+      0.06900152971397343,
+      1.0,
+      14.49243232932981
+    ],
+    "symmetric_zero_polynomial": "t**8 - 4*t**6 + 2*t**5 - 4*t**3 + 3*t**2 - 1",
+    "normalized_monomial_permutations": [
+      [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ]
+      ],
+      [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          2,
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          1,
+          2,
+          0
+        ]
+      ],
+      [
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    ],
+    "det_correct_link": 1.0,
+    "det_proposed_link": 4.0,
+    "heavy_threshold_example_exact_over_MN4": -1.8987874708294346e-14,
+    "heavy_threshold_example_leading_over_MN4": -1.8997721932938333e-14,
+    "heavy_threshold_example_exact_over_leading": 0.9994816628710145
+  },
+  "equal_spacing_polynomial": "-(S1*lambda - S2)*(S1**3*lambda - S1**2*lambda**2 - S1*S2*lambda - S2**2)/S1**3",
+  "C_for_rounded_gamma": "1.0933087891301292496213214397134215",
+  "between_horizons": {
+    "g_inverse_rr": "-minus_Delta/Sigma",
+    "g_inverse_tt": "(a**2*minus_Delta*sin_squared + (a**2 + r**2)**2)/(Sigma*minus_Delta)",
+    "orientation_jacobian": -1
+  },
+  "PT_even_bounce_velocity": 0,
+  "spin_one": {
+    "nufit": {
+      "SKoff": {
+        "e_P1_lower_minus_P3_upper": 0.6164050400000001,
+        "mu_P3_lower_minus_P1_upper": 0.0888826606231985,
+        "tau_P3_lower_minus_P1_upper": 0.05370826887319863,
+        "tau_P3_central": 0.41857116000000005,
+        "NO_reciprocal_masses_meV": [
+          1.5244203121066817,
+          8.742073969485928,
+          50.133061519200716
+        ],
+        "IO_b_minus_2a_upper_eV2": -0.0023287
+      },
+      "SKyes": {
+        "e_P1_lower_minus_P3_upper": 0.61630568,
+        "mu_P3_lower_minus_P1_upper": 0.09561510354630604,
+        "tau_P3_lower_minus_P1_upper": 0.07347002379630602,
+        "tau_P3_central": 0.53385696,
+        "NO_reciprocal_masses_meV": [
+          1.5263595322166381,
+          8.74241233422381,
+          50.07324408725271
+        ],
+        "IO_b_minus_2a_upper_eV2": -0.0023266999999999997
+      }
+    },
+    "algebra": {
+      "regular_coefficient_residual": 2.117582368135751e-22,
+      "jacobian_smallest_singular_value": 0.0020000008571386726
+    },
+    "witness": {
+      "witness_masses_meV": [
+        1.5263595322166381,
+        8.74241233422381,
+        50.07324408725271
+      ],
+      "today_mix_angles_sine_squared": [
+        0.307,
+        0.454,
+        0.02224
+      ],
+      "today_delta_CP_deg": 232,
+      "model_phase_today_rad": 0.0,
+      "model_phase_anchor_rad": 3.141592653589793,
+      "guaranteed_min_gram_eigenvalue_eV2": 2.09679607991641e-06,
+      "phase_derivative_det_at_today_eV6": 2.8179847702399745e-14,
+      "trace_square_residual_scaled": 2.491757485200843e-16,
+      "anchor_transpose_residual_scaled": 4.948255884011909e-17
+    }
+  }
+}

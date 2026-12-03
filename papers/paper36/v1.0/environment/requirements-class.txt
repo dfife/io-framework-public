@@ -1,0 +1,3 @@
+-r requirements.txt
+cobaya==3.6.2
+planckpr4lensing @ git+https://github.com/carronj/planck_PR4_lensing.git@7535f7426d2876a2cdc5d6972697c6b116dcad4d

@@ -1,0 +1,3000 @@
+{
+  "aligned": {
+    "portal": {
+      "SKoff": {
+        "verified_phase_degree": 188.60682856169902,
+        "scan": [
+          {
+            "M_GeV": 200.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.8821369744670805e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 4.995504514180903e-31,
+            "max_tau_threshold_alone": 3.48843944497379e-30,
+            "max_tau_charged_rotation": 4.9295325764402344e-29,
+            "max_unitary_PMNS_leakage_only": 3.857524763805773e-29,
+            "phase_shift_leakage_degree": -3.0939302505907246e-30,
+            "max_tree_CC_nonunitary_shift": 3.1238379609302977e-13,
+            "max_eta_diag": 3.7890180249971084e-13,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.6146793783718545e-55,
+              3.0655060471257615e-56,
+              6.091838993960047e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8821369853863374e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 4.9955045520340394e-31,
+            "max_tau_threshold_alone": 3.488439471406747e-30,
+            "max_tau_charged_rotation": 4.9295326137934716e-29,
+            "max_unitary_PMNS_leakage_only": 3.857524793035932e-29,
+            "phase_shift_leakage_degree": -3.09393027403431e-30,
+            "max_tree_CC_nonunitary_shift": 3.1238379431776563e-09,
+            "max_eta_diag": 3.789017996286685e-09,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.614679360574688e-55,
+              3.0655060133374426e-56,
+              6.0918389268151645e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8821380665125565e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 4.9955082997892555e-31,
+            "max_tau_threshold_alone": 3.488442088523215e-30,
+            "max_tau_charged_rotation": 4.929536312054854e-29,
+            "max_unitary_PMNS_leakage_only": 3.857527687049643e-29,
+            "phase_shift_leakage_degree": -3.0939325951798927e-30,
+            "max_tree_CC_nonunitary_shift": 3.1238361854914437e-07,
+            "max_eta_diag": 3.789015153670657e-07,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.6146775984844366e-55,
+              3.0655026679684525e-56,
+              6.091832278826562e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.882246177086522e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 4.99588307531089e-31,
+            "max_tau_threshold_alone": 3.48870380016995e-30,
+            "max_tau_charged_rotation": 4.929906138193035e-29,
+            "max_unitary_PMNS_leakage_only": 3.8578170884207095e-29,
+            "phase_shift_leakage_degree": -3.0941647097381464e-30,
+            "max_tree_CC_nonunitary_shift": 3.123660427968181e-05,
+            "max_eta_diag": 3.7887309136055294e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.6145014043360065e-55,
+              3.065168159313226e-56,
+              6.091167536092932e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.610398830492977e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 4.9989115643746e-31,
+            "max_tau_threshold_alone": 3.490818641759728e-30,
+            "max_tau_charged_rotation": 4.9328946322389467e-29,
+            "max_unitary_PMNS_leakage_only": 3.8601556853586186e-29,
+            "phase_shift_leakage_degree": -3.096040382936158e-30,
+            "max_tree_CC_nonunitary_shift": 0.00028100168738854107,
+            "max_eta_diag": 0.00034077920291237157,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.613078693344586e-55,
+              3.062467109677038e-56,
+              6.0857999526514375e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8930368325071937e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.033360627474304e-31,
+            "max_tau_threshold_alone": 3.514874964843461e-30,
+            "max_tau_charged_rotation": 4.9668887520111876e-29,
+            "max_unitary_PMNS_leakage_only": 3.886757225527341e-29,
+            "phase_shift_leakage_degree": -3.1173761655635394e-30,
+            "max_tree_CC_nonunitary_shift": 0.003106194924694667,
+            "max_eta_diag": 0.0037605206638426304,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.5970296306412745e-55,
+              3.0319975939163856e-56,
+              6.0252502811178074e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.929334044762483e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 5.336209533845329e-31,
+            "max_tau_threshold_alone": 3.726359123821333e-30,
+            "max_tau_charged_rotation": 5.265738156602317e-29,
+            "max_unitary_PMNS_leakage_only": 4.1206169193183044e-29,
+            "phase_shift_leakage_degree": -3.304943485364695e-30,
+            "max_tree_CC_nonunitary_shift": 0.026753573159851305,
+            "max_eta_diag": 0.03192387944161995,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.4658791328598622e-55,
+              2.783005348509827e-56,
+              5.530447580864281e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 3.821200204854724e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 8.781115843815731e-31,
+            "max_tau_threshold_alone": 6.131991432194623e-30,
+            "max_tau_charged_rotation": 8.665150133826418e-29,
+            "max_unitary_PMNS_leakage_only": 6.780770936190514e-29,
+            "phase_shift_leakage_degree": -5.4385217481028344e-30,
+            "max_tree_CC_nonunitary_shift": 0.20260813099255068,
+            "max_eta_diag": 0.2155541161835312,
+            "Br_mu_e_tau_e_tau_mu": [
+              6.772203806806051e-56,
+              1.2857185147843717e-56,
+              2.5550072527058018e-55
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.882136974466163e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 2.987458347271404e-30,
+            "max_tau_threshold_alone": 3.4884394449715696e-30,
+            "max_tau_charged_rotation": 2.9480051918334397e-28,
+            "max_unitary_PMNS_leakage_only": 2.306913050068033e-28,
+            "phase_shift_leakage_degree": 1.8502611151211454e-29,
+            "max_tree_CC_nonunitary_shift": 4.9981407374908623e-14,
+            "max_eta_diag": 6.062428839999232e-14,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.87437534138101e-55,
+              5.457067891458171e-56,
+              1.0844401695126832e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8821369762131435e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 2.9874583508932115e-30,
+            "max_tau_threshold_alone": 3.4884394492009105e-30,
+            "max_tau_charged_rotation": 2.9480051954074167e-28,
+            "max_unitary_PMNS_leakage_only": 2.3069130528647906e-28,
+            "phase_shift_leakage_degree": 1.8502611173643347e-29,
+            "max_tree_CC_nonunitary_shift": 4.998140732946187e-10,
+            "max_eta_diag": 6.062428832649391e-10,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.874375334929428e-55,
+              5.457067879209701e-56,
+              1.0844401670786403e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8821371491933664e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 2.9874587094960336e-30,
+            "max_tau_threshold_alone": 3.488439867939546e-30,
+            "max_tau_charged_rotation": 2.9480055492744364e-28,
+            "max_unitary_PMNS_leakage_only": 2.3069133297776155e-28,
+            "phase_shift_leakage_degree": 1.8502613394624462e-29,
+            "max_tree_CC_nonunitary_shift": 4.9981402829782756e-08,
+            "max_eta_diag": 6.06242810493922e-08,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.874374696160995e-55,
+              5.457066666493095e-56,
+              1.0844399260850102e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.88215444716322e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 2.9874945697782464e-30,
+            "max_tau_threshold_alone": 3.488481741803023e-30,
+            "max_tau_charged_rotation": 2.9480409359763934e-28,
+            "max_unitary_PMNS_leakage_only": 2.3069410210601037e-28,
+            "phase_shift_leakage_degree": 1.850283549273611e-29,
+            "max_tree_CC_nonunitary_shift": 4.998095286641725e-06,
+            "max_eta_diag": 6.06235533480436e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8743108203967083e-55,
+              5.456945396881116e-56,
+              1.0844158271290896e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.6076474164296e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 2.987784349836531e-30,
+            "max_tau_threshold_alone": 3.488820116457388e-30,
+            "max_tau_charged_rotation": 2.9483268891235206e-28,
+            "max_unitary_PMNS_leakage_only": 2.307164788999401e-28,
+            "phase_shift_leakage_degree": 1.8504630224951447e-29,
+            "max_tree_CC_nonunitary_shift": 4.497958541616223e-05,
+            "max_eta_diag": 5.455590621661368e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8737947309872466e-55,
+              5.455965589232146e-56,
+              1.0842211176634804e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.88388372018167e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 2.9910805979995196e-30,
+            "max_tau_threshold_alone": 3.492669128150785e-30,
+            "max_tau_charged_rotation": 2.9515796061720903e-28,
+            "max_unitary_PMNS_leakage_only": 2.3097101493089116e-28,
+            "phase_shift_leakage_degree": 1.8525045303900874e-29,
+            "max_tree_CC_nonunitary_shift": 0.0004993600194163503,
+            "max_eta_diag": 0.0006055087133027204,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8679340177426107e-55,
+              5.44483888994277e-56,
+              1.0820099962511236e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.65939927226536e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0200586038279905e-30,
+            "max_tau_threshold_alone": 3.5265065935872446e-30,
+            "max_tau_charged_rotation": 2.980174920884791e-28,
+            "max_unitary_PMNS_leakage_only": 2.3320869432386764e-28,
+            "phase_shift_leakage_degree": 1.870451852543431e-29,
+            "max_tree_CC_nonunitary_shift": 0.004461842725583585,
+            "max_eta_diag": 0.005397288734017948,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8171765778455446e-55,
+              5.348474719429875e-56,
+              1.0628603027738764e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 3.051866762187208e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 3.349683420126845e-30,
+            "max_tau_threshold_alone": 3.911407762926971e-30,
+            "max_tau_charged_rotation": 3.305446625741765e-28,
+            "max_unitary_PMNS_leakage_only": 2.586622974189746e-28,
+            "phase_shift_leakage_degree": 2.074602642037712e-29,
+            "max_tree_CC_nonunitary_shift": 0.04585158210602132,
+            "max_eta_diag": 0.05406855326676924,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.3237858494805456e-55,
+              4.411761040133493e-56,
+              8.767145627234288e-55
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.882136974466032e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 5.625278673637656e-30,
+            "max_tau_threshold_alone": 3.488439444971252e-30,
+            "max_tau_charged_rotation": 5.550989773812292e-28,
+            "max_unitary_PMNS_leakage_only": 4.343835887900053e-28,
+            "phase_shift_leakage_degree": 3.483976404577657e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495351843728008e-14,
+            "max_eta_diag": 1.515607209999946e-14,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.2464390716063264e-55,
+              6.163439466025478e-56,
+              1.224811835267793e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8821369749026876e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 5.625278675342547e-30,
+            "max_tau_threshold_alone": 3.488439446028648e-30,
+            "max_tau_charged_rotation": 5.550989775494668e-28,
+            "max_unitary_PMNS_leakage_only": 4.34383588921657e-28,
+            "phase_shift_leakage_degree": 3.4839764056336175e-29,
+            "max_tree_CC_nonunitary_shift": 1.249535184088759e-10,
+            "max_eta_diag": 1.5156072095405869e-10,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.2464390696827313e-55,
+              6.16343946237349e-56,
+              1.2248118345420619e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.882137018147744e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 5.625278844151663e-30,
+            "max_tau_threshold_alone": 3.488439550713307e-30,
+            "max_tau_charged_rotation": 5.550989942074447e-28,
+            "max_unitary_PMNS_leakage_only": 4.34383601957084e-28,
+            "phase_shift_leakage_degree": 3.4839765101843446e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495351559657622e-08,
+            "max_eta_diag": 1.515607164058697e-08,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.2464388792284236e-55,
+              6.163439100791594e-56,
+              1.2248117626877363e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.882141342650137e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 5.6252957250632365e-30,
+            "max_tau_threshold_alone": 3.4884500191791764e-30,
+            "max_tau_charged_rotation": 5.551006600052292e-28,
+            "max_unitary_PMNS_leakage_only": 4.343849054997842e-28,
+            "phase_shift_leakage_degree": 3.4839869652570664e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495323436732031e-06,
+            "max_eta_diag": 1.5156026158834958e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.2464198338823423e-55,
+              6.163402942762722e-56,
+              1.2248045772871258e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.607254292953174e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.625432136469893e-30,
+            "max_tau_threshold_alone": 3.4885346128427675e-30,
+            "max_tau_charged_rotation": 5.551141209974273e-28,
+            "max_unitary_PMNS_leakage_only": 4.343954391781694e-28,
+            "phase_shift_leakage_degree": 3.484071450693198e-29,
+            "max_tree_CC_nonunitary_shift": 1.1245586567335444e-05,
+            "max_eta_diag": 1.3640092775586797e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.246265938248123e-55,
+              6.163110768351105e-56,
+              1.2247465157649378e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8825737601264727e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.6269838162206096e-30,
+            "max_tau_threshold_alone": 3.489496865766117e-30,
+            "max_tau_charged_rotation": 5.55267239783681e-28,
+            "max_unitary_PMNS_leakage_only": 4.345152597698012e-28,
+            "phase_shift_leakage_degree": 3.4850324725291994e-29,
+            "max_tree_CC_nonunitary_shift": 0.000124925118543021,
+            "max_eta_diag": 0.0001515147936172744,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.2445161457666682e-55,
+              6.159788746960998e-56,
+              1.2240863565895223e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.620218885509867e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 5.640624956886248e-30,
+            "max_tau_threshold_alone": 3.497956232125232e-30,
+            "max_tau_charged_rotation": 5.566133390034931e-28,
+            "max_unitary_PMNS_leakage_only": 4.355686276083224e-28,
+            "phase_shift_leakage_degree": 3.4934810161423957e-29,
+            "max_tree_CC_nonunitary_shift": 0.0011222859120254417,
+            "max_eta_diag": 0.0013603353676358277,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.2291940901272687e-55,
+              6.13069947088172e-56,
+              1.218305673609237e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 2.925492751353729e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 5.7957929319578866e-30,
+            "max_tau_threshold_alone": 3.5941815244601636e-30,
+            "max_tau_charged_rotation": 5.719252176288561e-28,
+            "max_unitary_PMNS_leakage_only": 4.4755068677150155e-28,
+            "phase_shift_leakage_degree": 3.589583199742502e-29,
+            "max_tree_CC_nonunitary_shift": 0.012218271553946303,
+            "max_eta_diag": 0.01471017514965636,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.062289484696686e-55,
+              5.813827227330491e-56,
+              1.1553361455869755e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.882136974465993e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 9.806124974568373e-30,
+            "max_tau_threshold_alone": 3.488439444971158e-30,
+            "max_tau_charged_rotation": 9.676622726204273e-28,
+            "max_unitary_PMNS_leakage_only": 7.572282202726456e-28,
+            "phase_shift_leakage_degree": 6.07335387522114e-29,
+            "max_tree_CC_nonunitary_shift": 1.388372427080918e-15,
+            "max_eta_diag": 1.6840080111110965e-15,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.3859504815265816e-55,
+              6.428305095996443e-56,
+              1.2774464981264668e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.882136974514404e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 9.806124974898532e-30,
+            "max_tau_threshold_alone": 3.488439445088719e-30,
+            "max_tau_charged_rotation": 9.67662272653007e-28,
+            "max_unitary_PMNS_leakage_only": 7.572282202981403e-28,
+            "phase_shift_leakage_degree": 6.073353875425669e-29,
+            "max_tree_CC_nonunitary_shift": 1.3883724270458512e-11,
+            "max_eta_diag": 1.6840080110543933e-11,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.3859504812991616e-55,
+              6.4283050955646815e-56,
+              1.2774464980406663e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8821369793194106e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 9.806125007595446e-30,
+            "max_tau_threshold_alone": 3.4884394567203474e-30,
+            "max_tau_charged_rotation": 9.67662275879518e-28,
+            "max_unitary_PMNS_leakage_only": 7.572282228229935e-28,
+            "phase_shift_leakage_degree": 6.073353895676271e-29,
+            "max_tree_CC_nonunitary_shift": 1.3883724235738763e-09,
+            "max_eta_diag": 1.6840080054393452e-09,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.3859504587824525e-55,
+              6.42830505281619e-56,
+              1.277446489545595e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.882137459820003e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 9.806128277286863e-30,
+            "max_tau_threshold_alone": 3.488440619883222e-30,
+            "max_tau_charged_rotation": 9.6766259853062e-28,
+            "max_unitary_PMNS_leakage_only": 7.572284753083146e-28,
+            "phase_shift_leakage_degree": 6.073355920736433e-29,
+            "max_tree_CC_nonunitary_shift": 1.3883720763764767e-07,
+            "max_eta_diag": 1.6840074439347057e-07,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.385948207112692e-55,
+              6.428300777969208e-56,
+              1.2774456400388857e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.60713780883379e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 9.806154699035687e-30,
+            "max_tau_threshold_alone": 3.4884500191791764e-30,
+            "max_tau_charged_rotation": 9.676652058122505e-28,
+            "max_unitary_PMNS_leakage_only": 7.572305155937373e-28,
+            "phase_shift_leakage_degree": 6.073372284858963e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495323436732031e-06,
+            "max_eta_diag": 1.5156026158834958e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.385930011883901e-55,
+              6.428266233907622e-56,
+              1.2774387753692964e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8821855094747465e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 9.806455246428562e-30,
+            "max_tau_threshold_alone": 3.488556936170659e-30,
+            "max_tau_charged_rotation": 9.676948636407989e-28,
+            "max_unitary_PMNS_leakage_only": 7.572537238404203e-28,
+            "phase_shift_leakage_degree": 6.073558426752721e-29,
+            "max_tree_CC_nonunitary_shift": 1.3883373576108639e-05,
+            "max_eta_diag": 1.683951295361677e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.3857230514788575e-55,
+              6.427873314804502e-56,
+              1.277360693647158e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.608579200421575e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 9.809097421310983e-30,
+            "max_tau_threshold_alone": 3.489496865766117e-30,
+            "max_tau_charged_rotation": 9.679555918038617e-28,
+            "max_unitary_PMNS_leakage_only": 7.574577523826889e-28,
+            "phase_shift_leakage_degree": 6.075194839005552e-29,
+            "max_tree_CC_nonunitary_shift": 0.000124925118543021,
+            "max_eta_diag": 0.0001515147936172744,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.383904435739374e-55,
+              6.42442063087142e-56,
+              1.276674568932542e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 2.886986436385976e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 9.839152160598519e-30,
+            "max_tau_threshold_alone": 3.5001885649144425e-30,
+            "max_tau_charged_rotation": 9.709213746587016e-28,
+            "max_unitary_PMNS_leakage_only": 7.597785770509938e-28,
+            "phase_shift_leakage_degree": 6.093809028381488e-29,
+            "max_tree_CC_nonunitary_shift": 0.001384875195880596,
+            "max_eta_diag": 0.0016783552836248813,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.3633204049271866e-55,
+              6.385341373543806e-56,
+              1.2689086555732596e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.882136974465989e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 1.438792812505913e-29,
+            "max_tau_threshold_alone": 3.488439444971148e-30,
+            "max_tau_charged_rotation": 1.4197917387246945e-27,
+            "max_unitary_PMNS_leakage_only": 1.11103470900123e-27,
+            "phase_shift_leakage_degree": 8.911061123670574e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495351843728289e-16,
+            "max_eta_diag": 1.5156072099999914e-16,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.403400183567287e-55,
+              6.461433757848967e-56,
+              1.2840298964622863e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8821369744702367e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4387928125102658e-29,
+            "max_tau_threshold_alone": 3.488439444981802e-30,
+            "max_tau_charged_rotation": 1.4197917387289898e-27,
+            "max_unitary_PMNS_leakage_only": 1.1110347090045913e-27,
+            "phase_shift_leakage_degree": 8.911061123697581e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495351843699887e-12,
+            "max_eta_diag": 1.5156072099954058e-12,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.403400183546661e-55,
+              6.461433757809808e-56,
+              1.2840298964545046e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8821369749026875e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4387928129420336e-29,
+            "max_tau_threshold_alone": 3.488439446028648e-30,
+            "max_tau_charged_rotation": 1.4197917391550554e-27,
+            "max_unitary_PMNS_leakage_only": 1.1110347093380019e-27,
+            "phase_shift_leakage_degree": 8.911061126371703e-29,
+            "max_tree_CC_nonunitary_shift": 1.249535184088759e-10,
+            "max_eta_diag": 1.5156072095405869e-10,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.403400181504533e-55,
+              6.4614337539327805e-56,
+              1.2840298956840534e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.8821370181477442e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4387928561187999e-29,
+            "max_tau_threshold_alone": 3.488439550713307e-30,
+            "max_tau_charged_rotation": 1.419791781761618e-27,
+            "max_unitary_PMNS_leakage_only": 1.1110347426790678e-27,
+            "phase_shift_leakage_degree": 8.911061393783939e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495351559657622e-08,
+            "max_eta_diag": 1.515607164058697e-08,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.4033999772916995e-55,
+              6.461433366230007e-56,
+              1.2840298186389314e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.607124558675747e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4387932050219615e-29,
+            "max_tau_threshold_alone": 3.4884403966499425e-30,
+            "max_tau_charged_rotation": 1.4197921260570734e-27,
+            "max_unitary_PMNS_leakage_only": 1.1110350121018224e-27,
+            "phase_shift_leakage_degree": 8.911063554690897e-29,
+            "max_tree_CC_nonunitary_shift": 1.1245814358383479e-07,
+            "max_eta_diag": 1.3640461168755366e-07,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.403398327087666e-55,
+              6.461430233279582e-56,
+              1.2840291960523416e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8821413426501372e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 1.438797173795425e-29,
+            "max_tau_threshold_alone": 3.4884500191791764e-30,
+            "max_tau_charged_rotation": 1.419796042417878e-27,
+            "max_unitary_PMNS_leakage_only": 1.1110380767856546e-27,
+            "phase_shift_leakage_degree": 8.911088135007544e-29,
+            "max_tree_CC_nonunitary_shift": 1.2495323436732031e-06,
+            "max_eta_diag": 1.5156026158834958e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.403379556101258e-55,
+              6.461394596128879e-56,
+              1.2840221141617514e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.607254292953174e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4388320641115904e-29,
+            "max_tau_threshold_alone": 3.4885346128427675e-30,
+            "max_tau_charged_rotation": 1.4198304719634123e-27,
+            "max_unitary_PMNS_leakage_only": 1.111065019061103e-27,
+            "phase_shift_leakage_degree": 8.91130422570335e-29,
+            "max_tree_CC_nonunitary_shift": 1.1245586567335444e-05,
+            "max_eta_diag": 1.3640092775586797e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.4032145431238726e-55,
+              6.461081315184808e-56,
+              1.2839598583044209e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 2.8825737601264726e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4392289414579706e-29,
+            "max_tau_threshold_alone": 3.489496865766117e-30,
+            "max_tau_charged_rotation": 1.420222108043868e-27,
+            "max_unitary_PMNS_leakage_only": 1.111371487444328e-27,
+            "phase_shift_leakage_degree": 8.913762257368126e-29,
+            "max_tree_CC_nonunitary_shift": 0.000124925118543021,
+            "max_eta_diag": 0.0001515147936172744,
+            "Br_mu_e_tau_e_tau_mu": [
+              3.401338364866126e-55,
+              6.457519347482955e-56,
+              1.283252016486209e-54
+            ]
+          }
+        ],
+        "nonuniversal_counterexample": {
+          "M_GeV": 1000,
+          "y": [
+            0.1,
+            0.01
+          ],
+          "Br_mu_e": 2.9845728440494534e-12,
+          "charged_rotation_degree": -12.322859238711917,
+          "eta_mumu": 8.347791764082076e-06
+        }
+      },
+      "SKyes": {
+        "verified_phase_degree": 234.86229634689903,
+        "scan": [
+          {
+            "M_GeV": 200.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.876958922719727e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 5.017028970984714e-31,
+            "max_tau_threshold_alone": 3.503470312012922e-30,
+            "max_tau_charged_rotation": 4.95077277564401e-29,
+            "max_unitary_PMNS_leakage_only": 3.475762154219082e-29,
+            "phase_shift_leakage_degree": -2.156979071603435e-29,
+            "max_tree_CC_nonunitary_shift": 3.1235184621402335e-13,
+            "max_eta_diag": 3.7890180249971084e-13,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.3471847247128786e-55,
+              3.5514518186353433e-56,
+              6.1444487014120095e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8769589336193668e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 5.017029009000946e-31,
+            "max_tau_threshold_alone": 3.5034703385597715e-30,
+            "max_tau_charged_rotation": 4.95077281315819e-29,
+            "max_unitary_PMNS_leakage_only": 3.4757621805564576e-29,
+            "phase_shift_leakage_degree": -2.156979087947476e-29,
+            "max_tree_CC_nonunitary_shift": 3.123518444389408e-09,
+            "max_eta_diag": 3.789017996286685e-09,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.3471847098640674e-55,
+              3.5514517794908773e-56,
+              6.1444486336872574e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8769600128032325e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 5.0170327729043605e-31,
+            "max_tau_threshold_alone": 3.50347296695278e-30,
+            "max_tau_charged_rotation": 4.950776527354512e-29,
+            "max_unitary_PMNS_leakage_only": 3.4757647881620973e-29,
+            "phase_shift_leakage_degree": -2.1569807061683273e-29,
+            "max_tree_CC_nonunitary_shift": 3.123516686882967e-07,
+            "max_eta_diag": 3.789015153670657e-07,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.3471832396891819e-55,
+              3.551447903812082e-56,
+              6.144441928285986e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.8770679291455737e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 5.01740916324578e-31,
+            "max_tau_threshold_alone": 3.5037358062535925e-30,
+            "max_tau_charged_rotation": 4.951147946986747e-29,
+            "max_unitary_PMNS_leakage_only": 3.4760255487260653e-29,
+            "phase_shift_leakage_degree": -2.157142528253448e-29,
+            "max_tree_CC_nonunitary_shift": 3.1233409473357704e-05,
+            "max_eta_diag": 3.7887309136055294e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.3470362346128005e-55,
+              3.5510603686535503e-56,
+              6.143771444770175e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.593132773085627e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.0204507013582585e-31,
+            "max_tau_threshold_alone": 3.5058597601995545e-30,
+            "max_tau_charged_rotation": 4.954149317752281e-29,
+            "max_unitary_PMNS_leakage_only": 3.478132704798536e-29,
+            "phase_shift_leakage_degree": -2.1584501814665433e-29,
+            "max_tree_CC_nonunitary_shift": 0.0002809729471977087,
+            "max_eta_diag": 0.00034077920291237157,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.3458492159755429e-55,
+              3.5479311470845182e-56,
+              6.138357506361837e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.887839198058022e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.055048197387713e-31,
+            "max_tau_threshold_alone": 3.5300197363348665e-30,
+            "max_tau_charged_rotation": 4.988289910210222e-29,
+            "max_unitary_PMNS_leakage_only": 3.502101605122889e-29,
+            "phase_shift_leakage_degree": -2.1733247367655048e-29,
+            "max_tree_CC_nonunitary_shift": 0.0031058772303928,
+            "max_eta_diag": 0.0037605206638426304,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.332458909262354e-55,
+              3.5126315862623932e-56,
+              6.077284922041304e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.911494987855744e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 5.359202008635664e-31,
+            "max_tau_threshold_alone": 3.74241513093102e-30,
+            "max_tau_charged_rotation": 5.288426986763554e-29,
+            "max_unitary_PMNS_leakage_only": 3.712817212369946e-29,
+            "phase_shift_leakage_degree": -2.3040900580750574e-29,
+            "max_tree_CC_nonunitary_shift": 0.02675083686739268,
+            "max_eta_diag": 0.03192387944161995,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.2230353607757396e-55,
+              3.224168947735116e-56,
+              5.578209058079316e-55
+            ]
+          },
+          {
+            "M_GeV": 200.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 3.8143350306548084e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 8.818951611581108e-31,
+            "max_tau_threshold_alone": 6.158412744462264e-30,
+            "max_tau_charged_rotation": 8.702486232557703e-29,
+            "max_unitary_PMNS_leakage_only": 6.10970724480522e-29,
+            "phase_shift_leakage_degree": -3.7915455879712165e-29,
+            "max_tree_CC_nonunitary_shift": 0.2025874087100511,
+            "max_eta_diag": 0.2155541161835312,
+            "Br_mu_e_tau_e_tau_mu": [
+              5.650291719444031e-56,
+              1.4895313489481952e-56,
+              2.577072541075335e-55
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.876958922718811e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0003306043110024e-30,
+            "max_tau_threshold_alone": 3.5034703120106916e-30,
+            "max_tau_charged_rotation": 2.960707454483565e-28,
+            "max_unitary_PMNS_leakage_only": 2.078607802530312e-28,
+            "phase_shift_leakage_degree": 1.2899368049929203e-28,
+            "max_tree_CC_nonunitary_shift": 4.99762953942676e-14,
+            "max_eta_diag": 6.062428839999232e-14,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.3981940965298465e-55,
+              6.322125414075416e-56,
+              1.0938054991157447e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8769589244626536e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0003306079484163e-30,
+            "max_tau_threshold_alone": 3.503470316258256e-30,
+            "max_tau_charged_rotation": 2.960707458072942e-28,
+            "max_unitary_PMNS_leakage_only": 2.0786078050502863e-28,
+            "phase_shift_leakage_degree": 1.2899368065567927e-28,
+            "max_tree_CC_nonunitary_shift": 4.997629534882549e-10,
+            "max_eta_diag": 6.062428832649391e-10,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.3981940911470618e-55,
+              6.322125399885309e-56,
+              1.0938054966606812e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8769590971320995e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0003309680963735e-30,
+            "max_tau_threshold_alone": 3.503470736801137e-30,
+            "max_tau_charged_rotation": 2.9607078134646916e-28,
+            "max_unitary_PMNS_leakage_only": 2.078608054558242e-28,
+            "phase_shift_leakage_degree": 1.2899369613957646e-28,
+            "max_tree_CC_nonunitary_shift": 4.9976290849606594e-08,
+            "max_eta_diag": 6.06242810493922e-08,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.3981935581997246e-55,
+              6.322123994928175e-56,
+              1.093805253585807e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.876976364024394e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 3.000366982892128e-30,
+            "max_tau_threshold_alone": 3.503512791089267e-30,
+            "max_tau_charged_rotation": 2.9607433526396444e-28,
+            "max_unitary_PMNS_leakage_only": 2.078633005353782e-28,
+            "phase_shift_leakage_degree": 1.2899524452929394e-28,
+            "max_tree_CC_nonunitary_shift": 4.997584093226228e-06,
+            "max_eta_diag": 6.06235533480436e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.398140264366237e-55,
+              6.321983501587959e-56,
+              1.0937809465089852e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.590386302217013e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0006580115446898e-30,
+            "max_tau_threshold_alone": 3.503852623720621e-30,
+            "max_tau_charged_rotation": 2.961030537891786e-28,
+            "max_unitary_PMNS_leakage_only": 2.0788346279440075e-28,
+            "phase_shift_leakage_degree": 1.2900775676943533e-28,
+            "max_tree_CC_nonunitary_shift": 4.497498501009195e-05,
+            "max_eta_diag": 5.455590621661368e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.397709672523469e-55,
+              6.320848374270201e-56,
+              1.0935845555137044e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8787025302282634e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0039684624675794e-30,
+            "max_tau_threshold_alone": 3.507718219902271e-30,
+            "max_tau_charged_rotation": 2.964297270134899e-28,
+            "max_unitary_PMNS_leakage_only": 2.081128084907825e-28,
+            "phase_shift_leakage_degree": 1.291500835010436e-28,
+            "max_tree_CC_nonunitary_shift": 0.0004993089460495478,
+            "max_eta_diag": 0.0006055087133027204,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.392819869962754e-55,
+              6.307957864246997e-56,
+              1.0913543386441695e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.64204518058851e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 3.0330713277237504e-30,
+            "max_tau_threshold_alone": 3.5417014830376554e-30,
+            "max_tau_charged_rotation": 2.9930157953490773e-28,
+            "max_unitary_PMNS_leakage_only": 2.1012903439303964e-28,
+            "phase_shift_leakage_degree": 1.3040130751518208e-28,
+            "max_tree_CC_nonunitary_shift": 0.004461386378817168,
+            "max_eta_diag": 0.005397288734017948,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.350471123449493e-55,
+              6.196317990321391e-56,
+              1.072039266572276e-54
+            ]
+          },
+          {
+            "M_GeV": 500.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 3.046383773640644e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 3.364116420012697e-30,
+            "max_tau_threshold_alone": 3.928261101202654e-30,
+            "max_tau_charged_rotation": 3.319689019660356e-28,
+            "max_unitary_PMNS_leakage_only": 2.3306360403121422e-28,
+            "phase_shift_leakage_degree": 1.4463398067600745e-28,
+            "max_tree_CC_nonunitary_shift": 0.045846892514183134,
+            "max_eta_diag": 0.05406855326676924,
+            "Br_mu_e_tau_e_tau_mu": [
+              1.9388176017215322e-55,
+              5.111115922950861e-56,
+              8.84285954007651e-55
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.87695892271868e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 5.649516679524022e-30,
+            "max_tau_threshold_alone": 3.503470312010373e-30,
+            "max_tau_charged_rotation": 5.574907686260498e-28,
+            "max_unitary_PMNS_leakage_only": 3.9139451611468226e-28,
+            "phase_shift_leakage_degree": 2.428905496237148e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494073848567751e-14,
+            "max_eta_diag": 1.515607209999946e-14,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.7086201666792403e-55,
+              7.140471414560879e-56,
+              1.2353894280769641e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8769589231545514e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 5.6495166812362594e-30,
+            "max_tau_threshold_alone": 3.5034703130723245e-30,
+            "max_tau_charged_rotation": 5.574907687950123e-28,
+            "max_unitary_PMNS_leakage_only": 3.913945162333049e-28,
+            "phase_shift_leakage_degree": 2.4289054969733266e-28,
+            "max_tree_CC_nonunitary_shift": 1.249407384572762e-10,
+            "max_eta_diag": 1.5156072095405869e-10,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.7086201650743165e-55,
+              7.140471410329975e-56,
+              1.2353894273449656e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.876958966321914e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 5.649516850772734e-30,
+            "max_tau_threshold_alone": 3.5034704182080446e-30,
+            "max_tau_charged_rotation": 5.574907855247654e-28,
+            "max_unitary_PMNS_leakage_only": 3.913945279786718e-28,
+            "phase_shift_leakage_degree": 2.428905569862407e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494073564526419e-08,
+            "max_eta_diag": 1.515607164058697e-08,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.7086200061714794e-55,
+              7.140470991429909e-56,
+              1.2353893548700991e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.8769632830548994e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 5.649533804420195e-30,
+            "max_tau_threshold_alone": 3.5034809317800775e-30,
+            "max_tau_charged_rotation": 5.574924585000817e-28,
+            "max_unitary_PMNS_leakage_only": 3.91395702515366e-28,
+            "phase_shift_leakage_degree": 2.4289128587704382e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494045444477175e-06,
+            "max_eta_diag": 1.5156026158834958e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.708604115958437e-55,
+              7.140429101609625e-56,
+              1.2353821074156778e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.589993885026833e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.649670803591595e-30,
+            "max_tau_threshold_alone": 3.5035658899379156e-30,
+            "max_tau_charged_rotation": 5.575059774925367e-28,
+            "max_unitary_PMNS_leakage_only": 3.9140519372097524e-28,
+            "phase_shift_leakage_degree": 2.4289717590373583e-28,
+            "max_tree_CC_nonunitary_shift": 1.1244436395224483e-05,
+            "max_eta_diag": 1.3640092775586797e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.7084757153295582e-55,
+              7.140090611543207e-56,
+              1.2353235444686e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8773949236493277e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 5.6512291691662704e-30,
+            "max_tau_threshold_alone": 3.5045322889833286e-30,
+            "max_tau_charged_rotation": 5.576597560317124e-28,
+            "max_unitary_PMNS_leakage_only": 3.915131561847804e-28,
+            "phase_shift_leakage_degree": 2.4296417495735743e-28,
+            "max_tree_CC_nonunitary_shift": 0.00012491234149609274,
+            "max_eta_diag": 0.0001515147936172744,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.7070158009131058e-55,
+              7.136241981422741e-56,
+              1.2346576840950529e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.602935185376482e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 5.6649290863062726e-30,
+            "max_tau_threshold_alone": 3.5130281047671746e-30,
+            "max_tau_charged_rotation": 5.590116552772134e-28,
+            "max_unitary_PMNS_leakage_only": 3.9246227674570494e-28,
+            "phase_shift_leakage_degree": 2.4355317762655834e-28,
+            "max_tree_CC_nonunitary_shift": 0.0011221711272653221,
+            "max_eta_diag": 0.0013603353676358277,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.6942320621813874e-55,
+              7.102541456665531e-56,
+              1.228827078580576e-54
+            ]
+          },
+          {
+            "M_GeV": 1000.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 2.9202368065505444e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 5.8207656437738e-30,
+            "max_tau_threshold_alone": 3.6096680093084244e-30,
+            "max_tau_charged_rotation": 5.743895091947858e-28,
+            "max_unitary_PMNS_leakage_only": 4.0325852312622175e-28,
+            "phase_shift_leakage_degree": 2.5025308298871843e-28,
+            "max_tree_CC_nonunitary_shift": 0.012217021897905566,
+            "max_eta_diag": 0.01471017514965636,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.5549775835944138e-55,
+              6.735438443872517e-56,
+              1.165313739658039e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.8769589227186416e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 9.848377266169482e-30,
+            "max_tau_threshold_alone": 3.503470312010278e-30,
+            "max_tau_charged_rotation": 9.718317023003654e-28,
+            "max_unitary_PMNS_leakage_only": 6.822886050726725e-28,
+            "phase_shift_leakage_degree": 4.2341281613547735e-28,
+            "max_tree_CC_nonunitary_shift": 1.388230427618667e-15,
+            "max_eta_diag": 1.6840080111110965e-15,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8250195230376773e-55,
+              7.447323695650437e-56,
+              1.2884786489463754e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8769589227669656e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 9.848377266501063e-30,
+            "max_tau_threshold_alone": 3.503470312128345e-30,
+            "max_tau_charged_rotation": 9.718317023330856e-28,
+            "max_unitary_PMNS_leakage_only": 6.822886050956442e-28,
+            "phase_shift_leakage_degree": 4.234128161497364e-28,
+            "max_tree_CC_nonunitary_shift": 1.388230427583604e-11,
+            "max_eta_diag": 1.6840080110543933e-11,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.825019522847933e-55,
+              7.447323695150232e-56,
+              1.2884786488598339e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.876958927563339e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 9.84837729933886e-30,
+            "max_tau_threshold_alone": 3.503470323810091e-30,
+            "max_tau_charged_rotation": 9.718317055734989e-28,
+            "max_unitary_PMNS_leakage_only": 6.822886073706236e-28,
+            "phase_shift_leakage_degree": 4.23412817561537e-28,
+            "max_tree_CC_nonunitary_shift": 1.3882304241119842e-09,
+            "max_eta_diag": 1.6840080054393452e-09,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8250195040614376e-55,
+              7.447323645625226e-56,
+              1.2884786402913983e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.876959407200664e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 9.84838058311861e-30,
+            "max_tau_threshold_alone": 3.503471491984762e-30,
+            "max_tau_charged_rotation": 9.718320296148286e-28,
+            "max_unitary_PMNS_leakage_only": 6.8228883486856e-28,
+            "phase_shift_leakage_degree": 4.234129587415907e-28,
+            "max_tree_CC_nonunitary_shift": 1.388230076950095e-07,
+            "max_eta_diag": 1.6840074439347057e-07,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8250176254128665e-55,
+              7.4473186931270555e-56,
+              1.2884777834482674e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.589877610182999e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 9.84840711871255e-30,
+            "max_tau_threshold_alone": 3.5034809317800775e-30,
+            "max_tau_charged_rotation": 9.71834648130624e-28,
+            "max_unitary_PMNS_leakage_only": 6.822906732357229e-28,
+            "phase_shift_leakage_degree": 4.234140995905097e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494045444477175e-06,
+            "max_eta_diag": 1.5156026158834958e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8250024444830684e-55,
+              7.447278673121075e-56,
+              1.2884708594947314e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8770073705293232e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 9.848708961093621e-30,
+            "max_tau_threshold_alone": 3.50358830945179e-30,
+            "max_tau_charged_rotation": 9.718644337477967e-28,
+            "max_unitary_PMNS_leakage_only": 6.823115846622013e-28,
+            "phase_shift_leakage_degree": 4.234270767469634e-28,
+            "max_tree_CC_nonunitary_shift": 1.388195361735436e-05,
+            "max_eta_diag": 1.683951295361677e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.824829770019005e-55,
+              7.446823468257049e-56,
+              1.2883921034513307e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.591316412164426e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 9.851362520487649e-30,
+            "max_tau_threshold_alone": 3.5045322889833286e-30,
+            "max_tau_charged_rotation": 9.721262853273368e-28,
+            "max_unitary_PMNS_leakage_only": 6.824954213784944e-28,
+            "phase_shift_leakage_degree": 4.2354116163886405e-28,
+            "max_tree_CC_nonunitary_shift": 0.00012491234149609274,
+            "max_eta_diag": 0.0001515147936172744,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.82331243389818e-55,
+              7.442823462892579e-56,
+              1.2877000532976894e-54
+            ]
+          },
+          {
+            "M_GeV": 3000.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 2.8817996720878367e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 9.881546758594715e-30,
+            "max_tau_threshold_alone": 3.5152700561545784e-30,
+            "max_tau_charged_rotation": 9.751048470446053e-28,
+            "max_unitary_PMNS_leakage_only": 6.84586564026329e-28,
+            "phase_shift_leakage_degree": 4.248388772842344e-28,
+            "max_tree_CC_nonunitary_shift": 0.0013847335541069166,
+            "max_eta_diag": 0.0016783552836248813,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8061384411819542e-55,
+              7.3975493393470725e-56,
+              1.2798670727637272e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 1e-06,
+            "max_sigma_over_M": 2.876958922718637e-07,
+            "max_tau_Yukawa_leakage_to_mZ": 1.444992233135901e-29,
+            "max_tau_threshold_alone": 3.503470312010268e-30,
+            "max_tau_charged_rotation": 1.4259092881861809e-27,
+            "max_unitary_PMNS_leakage_only": 1.00108038963317e-27,
+            "phase_shift_leakage_degree": 6.212477590878642e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494073848568033e-16,
+            "max_eta_diag": 1.5156072099999914e-16,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.839578433218182e-55,
+              7.485703931923471e-56,
+              1.2951189021434002e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.0001,
+            "max_sigma_over_M": 2.8769589227228777e-09,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4449922331402725e-29,
+            "max_tau_threshold_alone": 3.5034703120209674e-30,
+            "max_tau_charged_rotation": 1.4259092881904946e-27,
+            "max_unitary_PMNS_leakage_only": 1.0010803896361985e-27,
+            "phase_shift_leakage_degree": 6.21247759089747e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494073848539633e-12,
+            "max_eta_diag": 1.5156072099954058e-12,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8395784332009732e-55,
+              7.485703931878106e-56,
+              1.2951189021355515e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.001,
+            "max_sigma_over_M": 2.8769589231545513e-10,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4449922335739004e-29,
+            "max_tau_threshold_alone": 3.5034703130723245e-30,
+            "max_tau_charged_rotation": 1.4259092886183962e-27,
+            "max_unitary_PMNS_leakage_only": 1.001080389936613e-27,
+            "phase_shift_leakage_degree": 6.212477592761773e-28,
+            "max_tree_CC_nonunitary_shift": 1.249407384572762e-10,
+            "max_eta_diag": 1.5156072095405869e-10,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8395784314971527e-55,
+              7.485703927386489e-56,
+              1.2951189013584465e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.01,
+            "max_sigma_over_M": 2.876958966321914e-11,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4449922769367053e-29,
+            "max_tau_threshold_alone": 3.5034704182080446e-30,
+            "max_tau_charged_rotation": 1.4259093314085405e-27,
+            "max_unitary_PMNS_leakage_only": 1.0010804199780573e-27,
+            "phase_shift_leakage_degree": 6.212477779192155e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494073564526419e-08,
+            "max_eta_diag": 1.515607164058697e-08,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.839578261115086e-55,
+              7.48570347822485e-56,
+              1.2951188236479555e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.03,
+            "max_sigma_over_M": 9.589864383830209e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4449926273432087e-29,
+            "max_tau_threshold_alone": 3.503471267789623e-30,
+            "max_tau_charged_rotation": 1.425909677187484e-27,
+            "max_unitary_PMNS_leakage_only": 1.0010806627372022e-27,
+            "phase_shift_leakage_degree": 6.212479285700287e-28,
+            "max_tree_CC_nonunitary_shift": 1.1244664162974586e-07,
+            "max_eta_diag": 1.3640461168755366e-07,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.839576884290872e-55,
+              7.485699848637333e-56,
+              1.2951181956846479e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.1,
+            "max_sigma_over_M": 2.8769632830548996e-12,
+            "max_tau_Yukawa_leakage_to_mZ": 1.444996613217186e-29,
+            "max_tau_threshold_alone": 3.5034809317800775e-30,
+            "max_tau_charged_rotation": 1.4259136104229685e-27,
+            "max_unitary_PMNS_leakage_only": 1.0010834241224768e-27,
+            "phase_shift_leakage_degree": 6.212496422230296e-28,
+            "max_tree_CC_nonunitary_shift": 1.2494045444477175e-06,
+            "max_eta_diag": 1.5156026158834958e-06,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8395612229859122e-55,
+              7.4856585622651215e-56,
+              1.2951110526341695e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 0.3,
+            "max_sigma_over_M": 9.589993885026832e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 1.445031653867537e-29,
+            "max_tau_threshold_alone": 3.5035658899379156e-30,
+            "max_tau_charged_rotation": 1.4259481883173362e-27,
+            "max_unitary_PMNS_leakage_only": 1.0011077000369778e-27,
+            "phase_shift_leakage_degree": 6.212647073043555e-28,
+            "max_tree_CC_nonunitary_shift": 1.1244436395224483e-05,
+            "max_eta_diag": 1.3640092775586797e-05,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8394235467602227e-55,
+              7.485295619846656e-56,
+              1.2950482591292674e-54
+            ]
+          },
+          {
+            "M_GeV": 10000.0,
+            "Y": 1.0,
+            "max_sigma_over_M": 2.8773949236493277e-13,
+            "max_tau_Yukawa_leakage_to_mZ": 1.4454302412652793e-29,
+            "max_tau_threshold_alone": 3.5045322889833286e-30,
+            "max_tau_charged_rotation": 1.4263415118657687e-27,
+            "max_unitary_PMNS_leakage_only": 1.0013838385644276e-27,
+            "phase_shift_leakage_degree": 6.214360726044378e-28,
+            "max_tree_CC_nonunitary_shift": 0.00012491234149609274,
+            "max_eta_diag": 0.0001515147936172744,
+            "Br_mu_e_tau_e_tau_mu": [
+              2.8378581841727453e-55,
+              7.4811690069878995e-56,
+              1.2943343043210347e-54
+            ]
+          }
+        ],
+        "nonuniversal_counterexample": {
+          "M_GeV": 1000,
+          "y": [
+            0.1,
+            0.01
+          ],
+          "Br_mu_e": 2.9403214203812664e-12,
+          "charged_rotation_degree": -12.225132755044473,
+          "eta_mumu": 8.241499257867015e-06
+        }
+      }
+    },
+    "LFV_limits_mu_e_tau_e_tau_mu": [
+      1.5e-13,
+      5.6e-08,
+      4.2e-08
+    ],
+    "thermal_transfer": {
+      "Hc_per_sec": 3.437651906687816e+43,
+      "H_pl_per_sec": 1.854858e+43,
+      "I_radiation": 1.3110287771460598,
+      "energy_fraction_per_Hpl_squared": 0.07278427275543994,
+      "backreacted_unit_Hpl_theta_drift": 0.7172784553218524,
+      "radiation_theta_drift_per_Hpl": 0.7073933840679649,
+      "radiation_plus_stiff": [
+        {
+          "f_r": 1,
+          "T_b_GeV": 4.013154753622516e+18,
+          "a_b": 1.9434159544158176e-32,
+          "a_b_over_a_eq": 6.60761424501378e-29,
+          "velocity_1e_minus4_per_Hpl_jitter": 1.3614696319727445e-40,
+          "velocity_1e_minus4_over_H0": 6.178024001852352e-23,
+          "I_to_a1e_minus4": 1.3110287771460776
+        },
+        {
+          "f_r": 0.1,
+          "T_b_GeV": 2.2567627623460347e+18,
+          "a_b": 3.455936576878791e-32,
+          "a_b_over_a_eq": 1.175018436138789e-28,
+          "velocity_1e_minus4_per_Hpl_jitter": 7.656106370499705e-40,
+          "velocity_1e_minus4_over_H0": 3.474158204259438e-22,
+          "I_to_a1e_minus4": 2.1547169317497747
+        },
+        {
+          "f_r": 0.01,
+          "T_b_GeV": 1.2690709624179018e+18,
+          "a_b": 6.14562085706395e-32,
+          "a_b_over_a_eq": 2.0895110914017433e-28,
+          "velocity_1e_minus4_per_Hpl_jitter": 4.305345002185077e-39,
+          "velocity_1e_minus4_over_H0": 1.9536627285041755e-21,
+          "I_to_a1e_minus4": 3.2400326799081203
+        },
+        {
+          "f_r": 1e-10,
+          "T_b_GeV": 1.269070962417902e+16,
+          "a_b": 6.14562085706395e-30,
+          "a_b_over_a_eq": 2.089511091401743e-26,
+          "velocity_1e_minus4_per_Hpl_jitter": 4.305345002185075e-33,
+          "velocity_1e_minus4_over_H0": 1.9536627285041744e-15,
+          "I_to_a1e_minus4": 12.437121664938815
+        }
+      ],
+      "stiff_then_radiation": [
+        {
+          "reheat_a_over_aB": 2.0,
+          "I_stiff": 0.9228864611045245,
+          "I_radiation": 1.0015727651952564,
+          "I_total": 1.9244592262997808
+        },
+        {
+          "reheat_a_over_aB": 10.0,
+          "I_stiff": 2.5336340698473294,
+          "I_radiation": 1.0000001000000416,
+          "I_total": 3.533634169847371
+        },
+        {
+          "reheat_a_over_aB": 100.0,
+          "I_stiff": 4.8362192461746565,
+          "I_radiation": 1.0000000000001001,
+          "I_total": 5.836219246174757
+        },
+        {
+          "reheat_a_over_aB": 1000000.0,
+          "I_stiff": 14.046559618150923,
+          "I_radiation": 1.0,
+          "I_total": 15.046559618150923
+        }
+      ],
+      "BBN_R_over_Mpl_squared_unit_trace_fraction": 1.0054501148990374e-85
+    },
+    "superficial_UV_degrees": [
+      {
+        "loops": 1,
+        "mass_insertions": 0,
+        "Yukawa_vertex_degree": 0,
+        "fermion_2pt_degree": 1,
+        "fermion_kinetic_coefficient_degree": 0
+      },
+      {
+        "loops": 1,
+        "mass_insertions": 1,
+        "Yukawa_vertex_degree": -1,
+        "fermion_2pt_degree": 0,
+        "fermion_kinetic_coefficient_degree": -1
+      },
+      {
+        "loops": 1,
+        "mass_insertions": 2,
+        "Yukawa_vertex_degree": -2,
+        "fermion_2pt_degree": -1,
+        "fermion_kinetic_coefficient_degree": -2
+      },
+      {
+        "loops": 2,
+        "mass_insertions": 0,
+        "Yukawa_vertex_degree": 0,
+        "fermion_2pt_degree": 1,
+        "fermion_kinetic_coefficient_degree": 0
+      },
+      {
+        "loops": 2,
+        "mass_insertions": 1,
+        "Yukawa_vertex_degree": -1,
+        "fermion_2pt_degree": 0,
+        "fermion_kinetic_coefficient_degree": -1
+      },
+      {
+        "loops": 2,
+        "mass_insertions": 2,
+        "Yukawa_vertex_degree": -2,
+        "fermion_2pt_degree": -1,
+        "fermion_kinetic_coefficient_degree": -2
+      }
+    ]
+  },
+  "day1": {
+    "textures": 48,
+    "points": 20400,
+    "ranges": {
+      "heavy_vacuum_ev4": [
+        1.190952184587351e-36,
+        3236913.5800939254
+      ],
+      "heavy_over_light": [
+        4.916126184555483e-26,
+        1.3374503731753141e+17
+      ],
+      "dH_H2_power": [
+        1.0854793969965558e-80,
+        5.303817106364894e-54
+      ],
+      "d_charged_Z_wave_e": [
+        -2.1495507039441516e-43,
+        2.1495507039441524e-43
+      ],
+      "d_charged_Z_wave_mu": [
+        -2.1495507039441516e-43,
+        2.149550703944153e-43
+      ],
+      "d_charged_Z_wave_tau": [
+        -3.668743030325437e-58,
+        4.725541202634494e-58
+      ],
+      "higgs_mixing": [
+        5.397242315477768e-72,
+        3.8874205535777124e-70
+      ],
+      "heavy_active_probability": [
+        3.0312144199999986e-16,
+        0.43110823236706236
+      ],
+      "d_quark": [
+        -5.436910237704158e-54,
+        -7.548532914295751e-56
+      ],
+      "d_gluon": [
+        -1.2082022750453685e-54,
+        -1.677451758732389e-56
+      ],
+      "d_alpha": [
+        -1.2628960925222068e-55,
+        -1.7533879179445258e-57
+      ],
+      "d_alpha_lepton_envelope": [
+        1.1557856251901782e-58,
+        6.657357619194999e-46
+      ],
+      "d_electron": [
+        -2.1495507039952643e-43,
+        2.1495507039428002e-43
+      ],
+      "eta": [
+        1.6064828481894265e-114,
+        3.779898222926918e-94
+      ],
+      "eta_envelope": [
+        3.9443630206099e-114,
+        4.6251274664206526e-94
+      ],
+      "y_light_max": [
+        2.9237000057464445e-13,
+        3.880768492978824e-13
+      ],
+      "heavy_Gamma_over_H": [
+        1.415847734978464,
+        70792386748932.3
+      ],
+      "high_T_light_unit_rate_delta_neff": [
+        8.55055001595942e-11,
+        1.5064818577458898e-10
+      ],
+      "equilibrium_heavy_scalar_decay_delta_neff": [
+        8.713251018040984e-46,
+        4.632257170953893e-31
+      ],
+      "direct_higgs_decay_delta_neff": [
+        5.829949509987354e-12,
+        1.0271518384171472e-11
+      ]
+    },
+    "portal_edges": {
+      "200.0": {
+        "one_loop_fraction_y_floor_approx": {
+          "1.0": [
+            5.2676471448322406e-05,
+            5.2690575630807755e-05
+          ],
+          "0.01": [
+            0.00011348801743673985,
+            0.00011351840397676084
+          ],
+          "0.001": [
+            0.00016657762887752742,
+            0.00016662223021871576
+          ]
+        },
+        "soft_y": {
+          "1e-06": {
+            "heavy_vacuum_ev4": [
+              0.5175726979742937,
+              0.5179061728169897
+            ],
+            "heavy_over_light": [
+              21364860200.529972,
+              21399205970.886074
+            ],
+            "dH_H2_power": [
+              2.118322892966697e-57,
+              2.1215268425507788e-57
+            ],
+            "d_charged_Z_wave_e": [
+              -2.1495507039441516e-43,
+              2.1495507039441524e-43
+            ],
+            "d_charged_Z_wave_mu": [
+              -2.1495507039441516e-43,
+              2.149550703944153e-43
+            ],
+            "d_charged_Z_wave_tau": [
+              -3.668743030325437e-58,
+              4.725541202634494e-58
+            ],
+            "higgs_mixing": [
+              9.63875324452097e-72,
+              9.66792200676376e-72
+            ],
+            "heavy_active_probability": [
+              7.578036049994256e-13,
+              7.578036049994256e-13
+            ],
+            "d_quark": [
+              -1.3521465818130558e-55,
+              -1.3480670658493653e-55
+            ],
+            "d_gluon": [
+              -3.004770181806791e-56,
+              -2.995704590776367e-56
+            ],
+            "d_alpha": [
+              -3.140792398680547e-57,
+              -3.131316419595591e-57
+            ],
+            "d_alpha_lepton_envelope": [
+              1.155085256842309e-46,
+              6.657357619194999e-46
+            ],
+            "d_electron": [
+              -2.1495507039455037e-43,
+              2.1495507039428002e-43
+            ],
+            "eta": [
+              1.1379007935115143e-95,
+              3.7798981233453575e-94
+            ],
+            "eta_envelope": [
+              1.3923486575536094e-95,
+              4.625127346258263e-94
+            ],
+            "y_light_max": [
+              2.9237000057475516e-13,
+              2.9270663046521663e-13
+            ],
+            "heavy_Gamma_over_H": [
+              70.7923867489232,
+              70.7923867489232
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550550015965895e-11,
+              8.570251269605872e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              4.956896773486373e-34,
+              9.264514341914802e-33
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.829949509991767e-12,
+              5.843382249849454e-12
+            ]
+          },
+          "2e-07": {
+            "heavy_vacuum_ev4": [
+              8087.073405818929,
+              8092.283950236035
+            ],
+            "heavy_over_light": [
+              333825940632066.75,
+              334362593293879.0
+            ],
+            "dH_H2_power": [
+              1.3239518080985745e-54,
+              1.3259542765886236e-54
+            ],
+            "d_charged_Z_wave_e": [
+              -5.373876759852563e-42,
+              5.3738767598525636e-42
+            ],
+            "d_charged_Z_wave_mu": [
+              -5.373876759852563e-42,
+              5.373876759852567e-42
+            ],
+            "d_charged_Z_wave_tau": [
+              -9.171857575800251e-57,
+              1.1813853006569052e-56
+            ],
+            "higgs_mixing": [
+              1.0415057032711939e-70,
+              1.0432268759736959e-70
+            ],
+            "heavy_active_probability": [
+              3.0312144199999077e-14,
+              3.0312144199999077e-14
+            ],
+            "d_quark": [
+              -1.459047407929523e-54,
+              -1.4566401917927256e-54
+            ],
+            "d_gluon": [
+              -3.2423275731767176e-55,
+              -3.2369782039838345e-55
+            ],
+            "d_alpha": [
+              -3.389103718322437e-56,
+              -3.3835121898253595e-56
+            ],
+            "d_alpha_lepton_envelope": [
+              2.887713142101572e-45,
+              1.6643394047963292e-44
+            ],
+            "d_electron": [
+              -5.373876759854022e-42,
+              5.373876759851104e-42
+            ],
+            "eta": [
+              7.111879975018248e-93,
+              2.3624363261816706e-91
+            ],
+            "eta_envelope": [
+              8.702179128499186e-93,
+              2.8907045903142155e-91
+            ],
+            "y_light_max": [
+              2.92370000574349e-13,
+              2.9270663046480925e-13
+            ],
+            "heavy_Gamma_over_H": [
+              2.8316954699481935,
+              2.8316954699482144
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550550015942139e-11,
+              8.570251269582017e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              1.2392241933694208e-32,
+              2.3161285854746406e-31
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.829949509975568e-12,
+              5.843382249833191e-12
+            ]
+          },
+          "1e-09": {
+            "heavy_vacuum_ev4": [
+              5.175726979723326e+17,
+              5.179061728150274e+17
+            ],
+            "heavy_over_light": [
+              2.136486020044902e+28,
+              2.1399205970804997e+28
+            ],
+            "dH_H2_power": [
+              2.118322711471136e-45,
+              2.1215266611965985e-45
+            ],
+            "d_charged_Z_wave_e": [
+              -2.1495507039408947e-37,
+              2.1495507039408947e-37
+            ],
+            "d_charged_Z_wave_mu": [
+              -2.1495507039408947e-37,
+              2.149550703940896e-37
+            ],
+            "d_charged_Z_wave_tau": [
+              -3.6687430303198775e-52,
+              4.725541202627333e-52
+            ],
+            "higgs_mixing": [
+              1.5146124533422593e-61,
+              1.5169032948170653e-61
+            ],
+            "heavy_active_probability": [
+              7.578036049999999e-19,
+              7.578036049999999e-19
+            ],
+            "d_quark": [
+              -2.1215268426792304e-45,
+              -2.1183228930947514e-45
+            ],
+            "d_gluon": [
+              -4.7145040948427345e-46,
+              -4.707384206877225e-46
+            ],
+            "d_alpha": [
+              -4.927923843988177e-47,
+              -4.920481647531049e-47
+            ],
+            "d_alpha_lepton_envelope": [
+              1.1550852568405586e-40,
+              6.6573576191849126e-40
+            ],
+            "d_electron": [
+              -2.149550725156163e-37,
+              2.1495506827256265e-37
+            ],
+            "eta": [
+              1.1378317547641261e-83,
+              3.7799379739071494e-82
+            ],
+            "eta_envelope": [
+              1.39226535028932e-83,
+              4.6251754329435744e-82
+            ],
+            "y_light_max": [
+              2.923699880787322e-13,
+              2.9270661792598093e-13
+            ],
+            "heavy_Gamma_over_H": [
+              7.079237765099608e-05,
+              7.079237767191037e-05
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550549285057342e-11,
+              8.570250535325285e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              4.956896561624536e-28,
+              9.264513945939718e-27
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.8299490116425425e-12,
+              5.8433817492011026e-12
+            ]
+          }
+        }
+      },
+      "1000.0": {
+        "one_loop_fraction_y_floor_approx": {
+          "1.0": [
+            0.0001540269369012649,
+            0.00015406817778103503
+          ],
+          "0.01": [
+            0.0003318409760594371,
+            0.00033192982684146136
+          ],
+          "0.001": [
+            0.0004870759416270345,
+            0.00048720635673981733
+          ]
+        },
+        "soft_y": {
+          "1e-06": {
+            "heavy_vacuum_ev4": [
+              323.4829362327568,
+              323.69135800944105
+            ],
+            "heavy_over_light": [
+              13353037625282.656,
+              13374503731755.146
+            ],
+            "dH_H2_power": [
+              5.295807232405185e-56,
+              5.30381710636537e-56
+            ],
+            "d_charged_Z_wave_e": [
+              -2.1495507039410247e-43,
+              2.149550703941025e-43
+            ],
+            "d_charged_Z_wave_mu": [
+              -2.1495507039410247e-43,
+              2.1495507039410263e-43
+            ],
+            "d_charged_Z_wave_tau": [
+              -3.6687430303201e-58,
+              4.72554120262762e-58
+            ],
+            "higgs_mixing": [
+              1.3273823132321657e-71,
+              1.3308489914103218e-71
+            ],
+            "heavy_active_probability": [
+              3.0312144199999077e-14,
+              3.0312144199999077e-14
+            ],
+            "d_quark": [
+              -1.8613130240250926e-55,
+              -1.856464560161234e-55
+            ],
+            "d_gluon": [
+              -4.136251164500206e-56,
+              -4.125476800358298e-56
+            ],
+            "d_alpha": [
+              -4.3234941211657524e-57,
+              -4.312232014931334e-57
+            ],
+            "d_alpha_lepton_envelope": [
+              1.1550852568406286e-46,
+              6.6573576191853156e-46
+            ],
+            "d_electron": [
+              -2.149550703942886e-43,
+              2.149550703939164e-43
+            ],
+            "eta": [
+              1.1379007918511766e-95,
+              3.779898124290834e-94
+            ],
+            "eta_envelope": [
+              1.3923486555500651e-95,
+              4.625127347398959e-94
+            ],
+            "y_light_max": [
+              2.923700005746488e-13,
+              2.9270663046511005e-13
+            ],
+            "heavy_Gamma_over_H": [
+              14.158477349784638,
+              14.158477349784642
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550550015959673e-11,
+              8.570251269599632e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              2.478448386741384e-33,
+              4.632257170954032e-32
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.829949509987526e-12,
+              5.843382249845197e-12
+            ]
+          },
+          "2e-07": {
+            "heavy_vacuum_ev4": [
+              5054420.8786360845,
+              5057677.468896775
+            ],
+            "heavy_over_light": [
+              2.086412128950109e+17,
+              2.089766208086435e+17
+            ],
+            "dH_H2_power": [
+              3.309879520246143e-53,
+              3.3148856914712655e-53
+            ],
+            "d_charged_Z_wave_e": [
+              -5.373876759852246e-42,
+              5.373876759852247e-42
+            ],
+            "d_charged_Z_wave_mu": [
+              -5.373876759852246e-42,
+              5.37387675985225e-42
+            ],
+            "d_charged_Z_wave_tau": [
+              -9.171857575799712e-57,
+              1.1813853006568355e-56
+            ],
+            "higgs_mixing": [
+              2.3760692501982026e-69,
+              2.3796776296802207e-69
+            ],
+            "heavy_active_probability": [
+              1.2124857679999985e-15,
+              1.2124857679999985e-15
+            ],
+            "d_quark": [
+              -3.3281950046121536e-53,
+              -3.323148358622372e-53
+            ],
+            "d_gluon": [
+              -7.39598889913812e-54,
+              -7.384774130271938e-54
+            ],
+            "d_alpha": [
+              -7.730796137350772e-55,
+              -7.719073689816803e-55
+            ],
+            "d_alpha_lepton_envelope": [
+              2.887713142101402e-45,
+              1.6643394047962311e-44
+            ],
+            "d_electron": [
+              -5.3738767598855285e-42,
+              5.3738767598189646e-42
+            ],
+            "eta": [
+              7.111879716106902e-93,
+              2.3624363411263223e-91
+            ],
+            "eta_envelope": [
+              8.702178816077312e-93,
+              2.890704608347549e-91
+            ],
+            "y_light_max": [
+              2.9237000057434465e-13,
+              2.927066304648049e-13
+            ],
+            "heavy_Gamma_over_H": [
+              0.5663390939896388,
+              0.5663390939896428
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550550015941883e-11,
+              8.570251269581761e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              6.196120966846922e-32,
+              1.1580642927372862e-30
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.829949509975395e-12,
+              5.843382249833015e-12
+            ]
+          },
+          "1e-09": {
+            "heavy_vacuum_ev4": [
+              3.2348293623270775e+20,
+              3.2369135800939204e+20
+            ],
+            "heavy_over_light": [
+              1.3353037625280633e+31,
+              1.337450373175312e+31
+            ],
+            "dH_H2_power": [
+              5.295806778677836e-44,
+              5.303816652991493e-44
+            ],
+            "d_charged_Z_wave_e": [
+              -2.1495507039408947e-37,
+              2.1495507039408947e-37
+            ],
+            "d_charged_Z_wave_mu": [
+              -2.1495507039408947e-37,
+              2.149550703940896e-37
+            ],
+            "d_charged_Z_wave_tau": [
+              -3.6687430303198775e-52,
+              4.725541202627333e-52
+            ],
+            "higgs_mixing": [
+              3.7865311331279493e-60,
+              3.79225823681427e-60
+            ],
+            "heavy_active_probability": [
+              3.03121442e-20,
+              3.03121442e-20
+            ],
+            "d_quark": [
+              -5.303817106378648e-44,
+              -5.295807232418421e-44
+            ],
+            "d_gluon": [
+              -1.1786260236396995e-44,
+              -1.176846051648538e-44
+            ],
+            "d_alpha": [
+              -1.231980960922847e-45,
+              -1.2301204118087903e-45
+            ],
+            "d_alpha_lepton_envelope": [
+              1.1550852568405586e-40,
+              6.6573576191849126e-40
+            ],
+            "d_electron": [
+              -2.1495512343226053e-37,
+              2.149550173559184e-37
+            ],
+            "eta": [
+              1.1361745175963544e-83,
+              3.780894428378247e-82
+            ],
+            "eta_envelope": [
+              1.3902656469404468e-83,
+              4.6263295670396574e-82
+            ],
+            "y_light_max": [
+              2.9236998807873213e-13,
+              2.92706617925981e-13
+            ],
+            "heavy_Gamma_over_H": [
+              1.4158475530199218e-05,
+              1.4158475534382078e-05
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550549285057338e-11,
+              8.570250535325287e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              2.4784482808122677e-27,
+              4.6322569729698584e-26
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.82994901164254e-12,
+              5.843381749201105e-12
+            ]
+          }
+        }
+      },
+      "10000.0": {
+        "one_loop_fraction_y_floor_approx": {
+          "1.0": [
+            0.0007149297103964733,
+            0.0007151211336035028
+          ],
+          "0.01": [
+            0.0015402693690126103,
+            0.0015406817778103117
+          ],
+          "0.001": [
+            0.0022608062517774164,
+            0.002261411585108644
+          ]
+        },
+        "soft_y": {
+          "1e-06": {
+            "heavy_vacuum_ev4": [
+              3234829.3623270835,
+              3236913.5800939254
+            ],
+            "heavy_over_light": [
+              1.3353037625280653e+17,
+              1.3374503731753141e+17
+            ],
+            "dH_H2_power": [
+              5.295807232404707e-54,
+              5.303817106364894e-54
+            ],
+            "d_charged_Z_wave_e": [
+              -2.1495507039408953e-43,
+              2.149550703940896e-43
+            ],
+            "d_charged_Z_wave_mu": [
+              -2.1495507039408953e-43,
+              2.149550703940897e-43
+            ],
+            "d_charged_Z_wave_tau": [
+              -3.668743030319879e-58,
+              4.725541202627335e-58
+            ],
+            "higgs_mixing": [
+              3.881404053110515e-70,
+              3.8874205535777124e-70
+            ],
+            "heavy_active_probability": [
+              3.0312144199999986e-16,
+              3.0312144199999986e-16
+            ],
+            "d_quark": [
+              -5.436910237704158e-54,
+              -5.428495616097254e-54
+            ],
+            "d_gluon": [
+              -1.2082022750453685e-54,
+              -1.2063323591327232e-54
+            ],
+            "d_alpha": [
+              -1.2628960925222068e-55,
+              -1.2609415278369715e-55
+            ],
+            "d_alpha_lepton_envelope": [
+              1.1550852568405591e-46,
+              6.657357619184914e-46
+            ],
+            "d_electron": [
+              -2.1495507039952643e-43,
+              2.149550703886527e-43
+            ],
+            "eta": [
+              1.1379006209701044e-95,
+              3.779898222926918e-94
+            ],
+            "eta_envelope": [
+              1.3923484493521374e-95,
+              4.6251274664206526e-94
+            ],
+            "y_light_max": [
+              2.9237000057464445e-13,
+              2.9270663046510566e-13
+            ],
+            "heavy_Gamma_over_H": [
+              1.415847734978464,
+              1.415847734978464
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.55055001595942e-11,
+              8.570251269599374e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              2.478448386741309e-32,
+              4.632257170953893e-31
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.829949509987354e-12,
+              5.843382249845021e-12
+            ]
+          },
+          "2e-07": {
+            "heavy_vacuum_ev4": [
+              50544208786.3606,
+              50576774688.967514
+            ],
+            "heavy_over_light": [
+              2.0864121289500994e+21,
+              2.0897662080864255e+21
+            ],
+            "dH_H2_power": [
+              3.309879520246134e-51,
+              3.314885691471255e-51
+            ],
+            "d_charged_Z_wave_e": [
+              -5.3738767598522354e-42,
+              5.373876759852237e-42
+            ],
+            "d_charged_Z_wave_mu": [
+              -5.3738767598522354e-42,
+              5.373876759852239e-42
+            ],
+            "d_charged_Z_wave_tau": [
+              -9.171857575799693e-57,
+              1.1813853006568332e-56
+            ],
+            "higgs_mixing": [
+              2.3666768311190328e-67,
+              2.370256560319746e-67
+            ],
+            "heavy_active_probability": [
+              1.2124857679999999e-17,
+              1.2124857679999999e-17
+            ],
+            "d_quark": [
+              -3.3150187846096775e-51,
+              -3.310012208636915e-51
+            ],
+            "d_gluon": [
+              -7.366708410243727e-52,
+              -7.355582685859811e-52
+            ],
+            "d_alpha": [
+              -7.700190157064501e-53,
+              -7.688560784945995e-53
+            ],
+            "d_alpha_lepton_envelope": [
+              2.887713142101396e-45,
+              1.6643394047962277e-44
+            ],
+            "d_electron": [
+              -5.3738767631672545e-42,
+              5.3738767565372176e-42
+            ],
+            "eta": [
+              7.111853015952854e-93,
+              2.3624378823221502e-91
+            ],
+            "eta_envelope": [
+              8.702146597669363e-93,
+              2.8907064680701143e-91
+            ],
+            "y_light_max": [
+              2.9237000057434455e-13,
+              2.9270663046480476e-13
+            ],
+            "heavy_Gamma_over_H": [
+              0.05663390939896387,
+              0.056633909398964295
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550550015941878e-11,
+              8.570251269581755e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              6.196120966846916e-31,
+              1.158064292737285e-29
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.829949509975393e-12,
+              5.843382249833007e-12
+            ]
+          },
+          "1e-09": {
+            "heavy_vacuum_ev4": [
+              3.2348293623270765e+24,
+              3.2369135800939184e+24
+            ],
+            "heavy_over_light": [
+              1.3353037625280626e+35,
+              1.3374503731753114e+35
+            ],
+            "dH_H2_power": [
+              5.295806778677836e-42,
+              5.303816652991491e-42
+            ],
+            "d_charged_Z_wave_e": [
+              -2.1495507039408947e-37,
+              2.1495507039408947e-37
+            ],
+            "d_charged_Z_wave_mu": [
+              -2.1495507039408947e-37,
+              2.149550703940896e-37
+            ],
+            "d_charged_Z_wave_tau": [
+              -3.6687430303198775e-52,
+              4.725541202627333e-52
+            ],
+            "higgs_mixing": [
+              3.786531133118557e-58,
+              3.792258236804849e-58
+            ],
+            "heavy_active_probability": [
+              3.03121442e-22,
+              3.03121442e-22
+            ],
+            "d_quark": [
+              -5.3038171063654714e-42,
+              -5.2958072324052854e-42
+            ],
+            "d_gluon": [
+              -1.1786260236367714e-42,
+              -1.176846051645619e-42
+            ],
+            "d_alpha": [
+              -1.2319809609197863e-43,
+              -1.2301204118057392e-43
+            ],
+            "d_alpha_lepton_envelope": [
+              1.1550852568405586e-40,
+              6.6573576191849126e-40
+            ],
+            "d_electron": [
+              -2.1496037421119585e-37,
+              2.149497665769831e-37
+            ],
+            "eta": [
+              9.63191057816482e-84,
+              3.879320078086071e-82
+            ],
+            "eta_envelope": [
+              1.1819653622344741e-83,
+              4.745140928074102e-82
+            ],
+            "y_light_max": [
+              2.923699880787322e-13,
+              2.9270661792598093e-13
+            ],
+            "heavy_Gamma_over_H": [
+              1.4158475530199217e-06,
+              1.4158475534382077e-06
+            ],
+            "high_T_light_unit_rate_delta_neff": [
+              8.550549285057342e-11,
+              8.570250535325285e-11
+            ],
+            "equilibrium_heavy_scalar_decay_delta_neff": [
+              2.4784482808122674e-26,
+              4.632256972969857e-25
+            ],
+            "direct_higgs_decay_delta_neff": [
+              5.8299490116425425e-12,
+              5.8433817492011026e-12
+            ]
+          }
+        }
+      }
+    },
+    "independent": {
+      "exact_heavy_delta_ev4": 3236386.1152227838,
+      "series_relative_difference": -2.919886554764162e-14
+    },
+    "stellar": {
+      "mag_muB": 1.6045151935735267e-20,
+      "mass_flip_probability": 7.746944444444446e-20,
+      "mass_rough_core_luminosity_erg_s": 6.609175650711716e+41,
+      "magnetic_same_core_luminosity_comparator_erg_s": 3.0893628076899507e+37,
+      "ec_strength_over_GF": 5.422427530939255e-33,
+      "ec_same_core_luminosity_comparator_erg_s": 8.820816098486393e-05,
+      "higgs_invisible_branching_upper_reference": 5.257904440045132e-23
+    },
+    "ec": {
+      "gstar": 106.75,
+      "equilibrium_delta_neff": 0.14055361783883377,
+      "energy_rate_over_H_coefficient": 0.15463271431815892,
+      "formal_Tstar_GeV": 4.536614109134982e+18,
+      "reheating_temperature_for_point01_formal_GeV": 2.7111793486394163e+18,
+      "delta_neff_at_reheat_GeV": {
+        "100000000000000.0": 5.017937603389302e-16,
+        "1e+16": 5.017937603389304e-10,
+        "1e+17": 5.017937603389302e-07,
+        "1e+18": 0.0005017937603389302
+      },
+      "instantaneous_thermal_bounce_T_over_MPl": 1.647093124750983,
+      "formal_RD_bounce_delta_neff": 0.032372528095760335,
+      "formal_flat_LQC_bounce_dilute_delta_neff": 0.05818024261745825
+    },
+    "matched_finite_2loop_ev4_first_eight_textures": {
+      "200,1e-06": {
+        "W": [
+          -2.7183980607083325e-07,
+          2.7184000369572183e-07
+        ],
+        "G_charged": [
+          -1.7570146362707333e-06,
+          1.7570146431281044e-06
+        ],
+        "Z": [
+          6.369183610897991e-14,
+          6.369183610898091e-14
+        ],
+        "h": [
+          6.178156694703108e-16,
+          6.178156694703205e-16
+        ],
+        "G_neutral": [
+          1.6395723597855601e-15,
+          1.6395723597855857e-15
+        ],
+        "sum": [
+          -1.4851745666257874e-06,
+          1.4851749030064954e-06
+        ]
+      },
+      "200,0.0001": {
+        "W": [
+          -2.708669144855014e-11,
+          2.7282669158789136e-11
+        ],
+        "G_charged": [
+          -1.7570223765957908e-10,
+          1.7570253527449693e-10
+        ],
+        "Z": [
+          6.312192655082871e-14,
+          6.312192655082968e-14
+        ],
+        "h": [
+          -1.6289341081189627e-21,
+          -1.6289341081189375e-21
+        ],
+        "G_neutral": [
+          1.93393419236488e-21,
+          1.93393419236491e-21
+        ],
+        "sum": [
+          -1.4835644657393412e-10,
+          1.4867896575280261e-10
+        ]
+      },
+      "200,0.001": {
+        "W": [
+          -1.7454100640688233e-13,
+          3.705185696020195e-13
+        ],
+        "G_charged": [
+          -1.7577884201153822e-12,
+          1.7580860347444115e-12
+        ],
+        "Z": [
+          6.312184405066629e-14,
+          6.312184405066727e-14
+        ],
+        "h": [
+          -1.6351092457485972e-19,
+          -1.6351092457485716e-19
+        ],
+        "G_neutral": [
+          1.917535319888782e-19,
+          1.917535319888812e-19
+        ],
+        "sum": [
+          -1.3241479782200885e-12,
+          1.6466669006308037e-12
+        ]
+      },
+      "200,0.01": {
+        "W": [
+          9.457319964586298e-14,
+          1.0138966192548183e-13
+        ],
+        "G_charged": [
+          -1.8343869900703062e-14,
+          1.864146220360796e-14
+        ],
+        "Z": [
+          6.311359544855175e-14,
+          6.311359544855273e-14
+        ],
+        "h": [
+          -1.634807930070218e-17,
+          -1.6348079300701928e-17
+        ],
+        "G_neutral": [
+          1.917218845309531e-17,
+          1.917218845309561e-17
+        ],
+        "sum": [
+          1.4616221158248337e-13,
+          1.7633108140717579e-13
+        ]
+      },
+      "200,0.05": {
+        "W": [
+          9.700624934113781e-14,
+          9.860088289157733e-14
+        ],
+        "G_charged": [
+          -1.4751301806589017e-15,
+          1.7721822673603644e-15
+        ],
+        "Z": [
+          6.291413968077376e-14,
+          6.291413968077474e-14
+        ],
+        "h": [
+          -4.0688000281944106e-16,
+          -4.068800028194347e-16
+        ],
+        "G_neutral": [
+          4.773913956465158e-16,
+          4.773913956465232e-16
+        ],
+        "sum": [
+          1.6011040378451974e-13,
+          1.6176308268209972e-13
+        ]
+      },
+      "200,0.1": {
+        "W": [
+          9.653999398272915e-14,
+          9.796376125585182e-14
+        ],
+        "G_charged": [
+          -9.436857959082364e-16,
+          1.2390622768442817e-15
+        ],
+        "Z": [
+          6.229710037205746e-14,
+          6.229710037205843e-14
+        ],
+        "h": [
+          -1.604952189895593e-15,
+          -1.604952189895568e-15
+        ],
+        "G_neutral": [
+          1.885875594805798e-15,
+          1.8858755948058276e-15
+        ],
+        "sum": [
+          1.5959809923691173e-13,
+          1.6035708003654184e-13
+        ]
+      },
+      "200,1": {
+        "W": [
+          5.535217261088705e-14,
+          5.613793421913013e-14
+        ],
+        "G_charged": [
+          -4.427894021004843e-16,
+          6.121000427831793e-16
+        ],
+        "Z": [
+          2.3379520156325525e-14,
+          2.3379520156325888e-14
+        ],
+        "h": [
+          -1.1271375916897444e-14,
+          -1.1271375916897269e-14
+        ],
+        "G_neutral": [
+          3.5248459728569914e-14,
+          3.5248459728570463e-14
+        ],
+        "sum": [
+          1.0305174878502817e-13,
+          1.0332087662166893e-13
+        ]
+      },
+      "1000,1e-06": {
+        "W": [
+          -4.415725081056364e-07,
+          4.415727142445381e-07
+        ],
+        "G_charged": [
+          -4.392638253788999e-05,
+          4.3926386637248306e-05
+        ],
+        "Z": [
+          6.68777763660534e-14,
+          6.687777636605444e-14
+        ],
+        "h": [
+          9.314820118538024e-13,
+          9.314820118538172e-13
+        ],
+        "G_neutral": [
+          1.024732724743987e-12,
+          1.0247327247440031e-12
+        ],
+        "sum": [
+          -4.3484807800552936e-05,
+          4.348481615223518e-05
+        ]
+      },
+      "1000,0.0001": {
+        "W": [
+          -4.405996288484779e-11,
+          4.425594059659766e-11
+        ],
+        "G_charged": [
+          -4.392639409450352e-09,
+          4.392639800136714e-09
+        ],
+        "Z": [
+          6.312192737831358e-14,
+          6.312192737831457e-14
+        ],
+        "h": [
+          5.389565895032691e-21,
+          5.389565895032776e-21
+        ],
+        "G_neutral": [
+          1.2164865756231175e-20,
+          1.2164865756231366e-20
+        ],
+        "sum": [
+          -4.348320346908821e-09,
+          4.3486429591967985e-09
+        ]
+      },
+      "1000,0.001": {
+        "W": [
+          -3.4427444985966167e-13,
+          5.402521556268068e-13
+        ],
+        "G_charged": [
+          -4.392733541463703e-11,
+          4.392772606000397e-11
+        ],
+        "Z": [
+          6.312192361313318e-14,
+          6.312192361313416e-14
+        ],
+        "h": [
+          -3.925244718655095e-19,
+          -3.9252447186550337e-19
+        ],
+        "G_neutral": [
+          1.9175486198025074e-19,
+          1.9175486198025373e-19
+        ],
+        "sum": [
+          -4.3323961536166696e-11,
+          4.3646573332987835e-11
+        ]
+      },
+      "1000,0.01": {
+        "W": [
+          9.288214253841811e-14,
+          1.0309497512055616e-13
+        ],
+        "G_charged": [
+          -4.402146712327929e-13,
+          4.4060531542337013e-13
+        ],
+        "Z": [
+          6.31215508522362e-14,
+          6.312155085223718e-14
+        ],
+        "h": [
+          -3.9252314216223253e-17,
+          -3.925231421622264e-17
+        ],
+        "G_neutral": [
+          1.9175257129734343e-17,
+          1.9175257129734642e-17
+        ],
+        "sum": [
+          -2.740182223170865e-13,
+          5.965889317569386e-13
+        ]
+      },
+      "1000,0.05": {
+        "W": [
+          9.71141617957514e-14,
+          9.88486997755934e-14
+        ],
+        "G_charged": [
+          -1.8521310251070893e-14,
+          1.8911926024770048e-14
+        ],
+        "Z": [
+          6.311251523718241e-14,
+          6.311251523718339e-14
+        ],
+        "h": [
+          -9.811708266658717e-16,
+          -9.811708266658565e-16
+        ],
+        "G_neutral": [
+          4.793047113273786e-16,
+          4.793047113273861e-16
+        ],
+        "sum": [
+          1.429380386463669e-13,
+          1.7863673694236608e-13
+        ]
+      },
+      "1000,0.1": {
+        "W": [
+          9.722452207895783e-14,
+          9.869380258359554e-14
+        ],
+        "G_charged": [
+          -5.343179464542259e-15,
+          5.7337064621389124e-15
+        ],
+        "Z": [
+          6.308429147182779e-14,
+          6.308429147182878e-14
+        ],
+        "h": [
+          -3.922971078850459e-15,
+          -3.922971078850398e-15
+        ],
+        "G_neutral": [
+          1.916260250027722e-15,
+          1.9162602500277518e-15
+        ],
+        "sum": [
+          1.5442820376205885e-13,
+          1.6403580918410253e-13
+        ]
+      },
+      "1000,1": {
+        "W": [
+          9.443517483892373e-14,
+          9.577680393941911e-14
+        ],
+        "G_charged": [
+          -9.668658434768696e-16,
+          1.3460182944135987e-15
+        ],
+        "Z": [
+          5.951901299530797e-14,
+          5.95190129953089e-14
+        ],
+        "h": [
+          -3.705079504275886e-13,
+          -3.7050795042758284e-13
+        ],
+        "G_neutral": [
+          1.7944320162878128e-13,
+          1.7944320162878405e-13
+        ],
+        "sum": [
+          -3.673579770755236e-14,
+          -3.576454267015775e-14
+        ]
+      },
+      "10000,1e-06": {
+        "W": [
+          -4.846950918873748e-07,
+          4.846953340125379e-07
+        ],
+        "G_charged": [
+          -0.004392624318590671,
+          0.004392665307903862
+        ],
+        "Z": [
+          8.107595343155604e-14,
+          8.107595343155731e-14
+        ],
+        "h": [
+          1.0223956045197129e-08,
+          1.022395604519729e-08
+        ],
+        "G_neutral": [
+          1.024732724743699e-08,
+          1.0247327247437151e-08
+        ],
+        "sum": [
+          -0.004392119151892289,
+          0.004392201084176343
+        ]
+      },
+      "10000,0.0001": {
+        "W": [
+          -4.837222311530914e-11,
+          4.856820082747768e-11
+        ],
+        "G_charged": [
+          -4.3926448234434725e-07,
+          4.3926448327798217e-07
+        ],
+        "Z": [
+          6.31219275575656e-14,
+          6.312192755756659e-14
+        ],
+        "h": [
+          1.0223534807695769e-16,
+          1.0223534807695928e-16
+        ],
+        "G_neutral": [
+          1.024751900138498e-16,
+          1.024751900138514e-16
+        ],
+        "sum": [
+          -4.3921585081688166e-07,
+          4.39216174381505e-07
+        ]
+      },
+      "10000,0.001": {
+        "W": [
+          -3.8739710190308933e-13,
+          5.833748135513699e-13
+        ],
+        "G_charged": [
+          -4.392646037910971e-09,
+          4.3926465616939175e-09
+        ],
+        "Z": [
+          6.312192734017196e-14,
+          6.312192734017293e-14
+        ],
+        "h": [
+          -4.110139947654763e-19,
+          -4.110139947654705e-19
+        ],
+        "G_neutral": [
+          2.020011771641499e-19,
+          2.0200117716415362e-19
+        ],
+        "sum": [
+          -4.391999541379092e-09,
+          4.392322286310341e-09
+        ]
+      },
+      "10000,0.01": {
+        "W": [
+          9.245115531372625e-14,
+          1.0352655045340859e-13
+        ],
+        "G_charged": [
+          -4.392767281780181e-11,
+          4.392819655974908e-11
+        ],
+        "Z": [
+          6.312192355302195e-14,
+          6.312192355302294e-14
+        ],
+        "h": [
+          -4.212379164984477e-17,
+          -4.212379164984411e-17
+        ],
+        "G_neutral": [
+          1.917538474947571e-17,
+          1.917538474947601e-17
+        ],
+        "sum": [
+          -4.376104729220228e-11,
+          4.408374669020893e-11
+        ]
+      },
+      "10000,0.05": {
+        "W": [
+          9.710415856792606e-14,
+          9.887340462720934e-14
+        ],
+        "G_charged": [
+          -1.7582826097526583e-12,
+          1.758806351314833e-12
+        ],
+        "Z": [
+          6.312183174386452e-14,
+          6.312183174386551e-14
+        ],
+        "h": [
+          -1.0530933541892724e-15,
+          -1.053093354189256e-15
+        ],
+        "G_neutral": [
+          4.793838258748946e-16,
+          4.793838258749021e-16
+        ],
+        "sum": [
+          -1.5968610829098984e-12,
+          1.91845863209831e-12
+        ]
+      },
+      "10000,0.1": {
+        "W": [
+          9.724934593386453e-14,
+          9.872777172510973e-14
+        ],
+        "G_charged": [
+          -4.404891630013362e-13,
+          4.4101290337282926e-13
+        ],
+        "Z": [
+          6.312154484153861e-14,
+          6.31215448415396e-14
+        ],
+        "h": [
+          -4.212355134142543e-15,
+          -4.212355134142477e-15
+        ],
+        "G_neutral": [
+          1.9175257129632895e-15,
+          1.917525712963319e-15
+        ],
+        "sum": [
+          -2.8093467585586664e-13,
+          5.990889647270539e-13
+        ]
+      },
+      "10000,1": {
+        "W": [
+          9.726814148405863e-14,
+          9.865018317849474e-14
+        ],
+        "G_charged": [
+          -5.616959970644384e-15,
+          6.140543220396855e-15
+        ],
+        "Z": [
+          6.308369089834016e-14,
+          6.308369089834114e-14
+        ],
+        "h": [
+          -4.2099427310845286e-13,
+          -4.2099427310844635e-13
+        ],
+        "G_neutral": [
+          1.9162602500277219e-13,
+          1.9162602500277516e-13
+        ],
+        "sum": [
+          -7.32513339994849e-14,
+          -6.287587250288037e-14
+        ]
+      }
+    },
+    "WZ_only_radial_dH_control": {
+      "200,1e-06": [
+        3.019652563528817e-52,
+        3.019636994706917e-52
+      ],
+      "10000,1e-06": [
+        6.239611708805755e-52,
+        6.239515196310752e-52
+      ],
+      "1000,0.05": [
+        -8.827058991238172e-58,
+        -8.826921458033379e-58
+      ],
+      "10000,0.1": [
+        -8.830609329959605e-58,
+        -8.830471606295204e-58
+      ]
+    }
+  },
+  "benchmark_y_max": {
+    "2": 0.1922,
+    "4": 0.3844,
+    "6": 0.5766,
+    "8": 0.7688,
+    "10": 0.9
+  }
+}

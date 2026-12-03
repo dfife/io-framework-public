@@ -1,0 +1,125 @@
+{
+  "schwarzschild_wave5": {
+    "textures": 96,
+    "ranges": {
+      "product_error": [
+        0.0,
+        6.661338147750939e-16
+      ],
+      "relative_null_error": [
+        2.5691439237363194e-18,
+        4.534287721924735e-17
+      ],
+      "relative_hop_error": [
+        0.0,
+        6.661338147750939e-16
+      ],
+      "clock_min_singular": [
+        0.14300951034830817,
+        0.2480387668616172
+      ],
+      "normalized_right_link_breaking": [
+        0.030265213429578542,
+        0.04863807616465245
+      ],
+      "relative_projected_slope_error": [
+        0.0,
+        1.2212453270876722e-15
+      ]
+    }
+  },
+  "schwarzschild_wave8": {
+    "textures": 96,
+    "ranges": {
+      "product_error": [
+        0.0,
+        6.661338147750939e-16
+      ],
+      "relative_null_error": [
+        1.1636375218154972e-18,
+        5.940051412547328e-17
+      ],
+      "relative_hop_error": [
+        0.0,
+        6.661338147750939e-16
+      ],
+      "clock_min_singular": [
+        0.14549272281831882,
+        0.24867993636633928
+      ],
+      "normalized_right_link_breaking": [
+        0.03079601684656925,
+        0.04884124335057941
+      ],
+      "relative_projected_slope_error": [
+        0.0,
+        1.3322676295501878e-15
+      ]
+    }
+  },
+  "joint_wave5": {
+    "textures": 64,
+    "ranges": {
+      "product_error": [
+        0.0,
+        6.661338147750939e-16
+      ],
+      "relative_null_error": [
+        2.332680817091233e-18,
+        5.237461707220695e-17
+      ],
+      "relative_hop_error": [
+        0.0,
+        6.661338147750939e-16
+      ],
+      "clock_min_singular": [
+        0.1434378735801968,
+        0.24883780496704727
+      ],
+      "normalized_right_link_breaking": [
+        0.030327620800601616,
+        0.04878260518927595
+      ],
+      "relative_projected_slope_error": [
+        0.0,
+        1.2212453270876722e-15
+      ]
+    }
+  },
+  "joint_wave8": {
+    "textures": 64,
+    "ranges": {
+      "product_error": [
+        0.0,
+        7.771561172376096e-16
+      ],
+      "relative_null_error": [
+        2.839706716878579e-18,
+        7.553751067913077e-17
+      ],
+      "relative_hop_error": [
+        0.0,
+        8.881784197001252e-16
+      ],
+      "clock_min_singular": [
+        0.1639299173314722,
+        0.24768904690266558
+      ],
+      "normalized_right_link_breaking": [
+        0.03465946852976864,
+        0.04862562809315292
+      ],
+      "relative_projected_slope_error": [
+        0.0,
+        8.881784197001252e-16
+      ]
+    }
+  },
+  "entropy": {
+    "gamma_M": "0.2375329579659206643583771469602444938725469604717132699",
+    "theta_for_gamma_M": "2.144412127208197843123724747018050371742",
+    "theta_for_rival_gamma": "2.005800147093796784342126593267865618108",
+    "root_tail_bound": "2.991158351e-78",
+    "finite_area_one_efold_example": "0.001001001001001001"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "symbolic": "Exact polynomial checks of delta Q, both potentials, both currents and exact boundary shift passed.",
+  "DL_Meissner": {
+    "gamma": "0.2375329579659206643583771469602444938725469604717132699427",
+    "theta_asinh_inverse_gamma": "2.144412127208197843123724747018050371742",
+    "tail_bound": "2.17228907035e-79"
+  },
+  "GM_ENP_asymptotic": {
+    "gamma": "0.2740668582328299962167636786174782411741536732875587155194",
+    "theta_asinh_inverse_gamma": "2.005800645969145072038836553220062901933",
+    "tail_bound": "6.09215688552e-92"
+  },
+  "bounce_geometry": {
+    "nominal|fixed|SKoff": {
+      "r_B_m": 0.00019001028024931345,
+      "X": "9.475939825432e+62",
+      "marginal_tube_norm": "8.979343557521e+125",
+      "formal_ABK_level_if_imported": "5.818493373732e+62"
+    },
+    "nominal|fixed|SKyes": {
+      "r_B_m": 0.0001900196276053641,
+      "X": "9.476872166167e+62",
+      "marginal_tube_norm": "8.981110605387e+125",
+      "formal_ABK_level_if_imported": "5.819065857147e+62"
+    },
+    "nominal|free|SKoff": {
+      "r_B_m": 0.0008496211581287016,
+      "X": "1.894605245592e+64",
+      "marginal_tube_norm": "3.589529036626e+128",
+      "formal_ABK_level_if_imported": "1.1633408686e+64"
+    },
+    "nominal|free|SKyes": {
+      "r_B_m": 0.0008496702149010591,
+      "X": "1.894824039347e+64",
+      "marginal_tube_norm": "3.590358140086e+128",
+      "formal_ABK_level_if_imported": "1.163475214114e+64"
+    }
+  }
+}

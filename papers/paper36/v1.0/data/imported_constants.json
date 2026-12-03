@@ -1,0 +1,44 @@
+{
+  "normalization": {
+    "metric_signature": "(-,+,+,+)",
+    "G_SI": 6.6743e-11,
+    "c_m_s": 299792458,
+    "M_Pl_reduced_GeV": 2.435e+18,
+    "T_CMB_K": 2.7255,
+    "gamma_DL_rounded": 0.237532958,
+    "gamma_GM_profile_rounded": 0.274067,
+    "theta_birth_relation": "asinh(1/gamma_B)",
+    "f_over_M_Pl": {
+      "Z0-NY1": "sqrt(2/3)",
+      "Z0-H1": "sqrt(3/2)"
+    },
+    "mu_parent": "symbolic positive matched M_U",
+    "reference_radiation_length_note": "The inherited numerical reference length cancels in the local homogeneous radiation normalization."
+  },
+  "oscillation": {
+    "ordering": "normal",
+    "d21_supplied_eV2": 7.41e-05,
+    "d31_supplied_eV2": 0.002507,
+    "release": "NuFIT 5.3 SKoff and SKyes, analyzed separately"
+  },
+  "portal": {
+    "v_GeV": 246.22,
+    "m_H_GeV": 125.25,
+    "M_N_benchmark_TeV": [
+      2,
+      10
+    ],
+    "y_floor": 0.1,
+    "y_cap": 0.9,
+    "componentwise_y_over_mass_GeV_inv": 9.61e-05
+  },
+  "score": {
+    "sky_entries": 2219,
+    "PR4_entries": 9,
+    "sky_entries_with_PR4": 2228,
+    "legacy_Neff": 3.046,
+    "normalized_Neff": 3.044,
+    "extra_Neff_control": 0.125,
+    "YHe_fixed": 0.2454
+  }
+}

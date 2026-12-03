@@ -1,0 +1,24 @@
+{
+  "upstream": "https://github.com/lesgourg/class_public",
+  "commit": "e85808324f51fc694d12e3ed7439552a3c3f9540",
+  "retained_binary_sha256": "fa85ae8e87c209e38ff07e70e3544183d3069572f3a0c8d6ef07a63b08f725d0",
+  "modified_source_sha256": {
+    "external/HyRec2020/history.c": "02d574120fc6489c137e36f5d88c984ef763a7e3e54446d08dea3f28c3ccce1f",
+    "external/HyRec2020/history.h": "f026849faca18b17ea6b6bd175df04de7297691b491d694fe7c3ff5e2361ad54",
+    "external/HyRec2020/hydrogen.c": "57c5a9f2172dfb9558d9e4f1a2e1745b2104c94bd1459e2a98b4c885543e17bb",
+    "external/HyRec2020/hydrogen.h": "0a089b28b19a8f2b685c2130ee1464c3e4d278c9ef6b1a73ae812baf3196a142",
+    "external/HyRec2020/wrap_hyrec.c": "bbbb5af64fb910aa3974574f2e6fb34a091b7b6f101374ab5842644d7112cbb9",
+    "external/HyRec2020/wrap_hyrec.h": "88fe757b4733e237fc1fb9facda3e62665dc3d6f4d1c7cd12eda3076698991e3",
+    "external/RecfastCLASS/wrap_recfast.c": "04201319a07f0fa7241953c324487fe36800fa26cf9e695ea005bc216c7d681e",
+    "external/RecfastCLASS/wrap_recfast.h": "ecd811ad96ed1cc058930de509df26cf6e4ee3605095be7b1513f6909db0e3ab",
+    "include/background.h": "ab625fb1811ccb44aab37f5b914846ac32fdf73116e6346ac27ee845a438cd9c",
+    "include/thermodynamics.h": "52298043a7eadfbbe9ff8a7bcdf227b558285132a350cf70fe3e12a22d5228d3",
+    "include/transfer.h": "aaa1dc563b6ff3d65da203ffec9051e59f115b73598580a66575152aef12dd91",
+    "source/background.c": "7a787548255c67bb00bcbe4742cdbab7b58e6123bdd81cbbe4e79e7c435e53a2",
+    "source/input.c": "76f05e6f5d20156fd16907159168906df31310e50e825728c3689e677e880a3c",
+    "source/perturbations.c": "8de44ae9ef9cea759a49e2f2323b93295c2d9172110e1cac225db194c12601d4",
+    "source/thermodynamics.c": "875b42d895ce73289e863340f287c8643885bbd6243e3bf4d0395af14f85ca39",
+    "source/transfer.c": "ded7706d31bf849b72478ddd7893604f48db277a5506a200bdc50c5b490ed1cf"
+  },
+  "scope": "Only the retained CLASS source modifications ship. Compiler, ABI and paths can change the executable hash."
+}

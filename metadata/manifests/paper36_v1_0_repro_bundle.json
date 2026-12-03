@@ -1,0 +1,154 @@
+{
+  "bundle": "paper36-v1.0-repro",
+  "classification": "public reproducibility support for the conditional Paper 36 v1.0 model",
+  "paper": "Paper 36 v1.0",
+  "title": "Paper 36 - Dark Energy from Neutrino Masses and Black Hole Horizons",
+  "subtitle": "A Zero-Parameter Model of Dynamic Cosmic Acceleration in a Closed Universe",
+  "root": "papers/paper36/v1.0",
+  "release_tag": "paper36-v1.0",
+  "release_url": "https://github.com/dfife/io-framework-public/releases/tag/paper36-v1.0",
+  "tree_url": "https://github.com/dfife/io-framework-public/tree/paper36-v1.0/papers/paper36/v1.0",
+  "tarball": "paper36-v1.0.tar.gz",
+  "tarball_sha256": "00e7aeb85f8db5b9037e427f6062e243d644127be9d2cbba1cf50c89b0e07238",
+  "SHA256SUMS_sha256": "cf33508e47bd58103dc73300edcfe1ea9e8960ae4a8f85c0555a4fc2ac5109cb",
+  "manuscript_registry": "papers/paper36/v1.0/data/postulate_theorem_boundary_registry.json",
+  "manuscript_registry_sha256": "4ea9c3ed053cff25dac3964dae516fcf30de9c1cf9dc12e963a3ae7c2f025bd6",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "subsections": []
+    },
+    {
+      "heading": "1. Introduction",
+      "subsections": []
+    },
+    {
+      "heading": "2. Premises, Postulates, and Lineage: Credit Where Due",
+      "subsections": [
+        "2.1 The three framework premises (P1-P3)",
+        "2.2 The four explicit postulates (putting the ball on the hill)",
+        "2.3 Prior art, gray-area credit, and what is new in this synthesis"
+      ]
+    },
+    {
+      "heading": "3. The Gravity Brick: Leak-Free Torsion and the Two-Thirds Stiffness",
+      "subsections": [
+        "3.1 Why naive promoted Holst gravity leaks",
+        "3.2 Exact Cartan-Holst-Nieh-Yan shift classification",
+        "3.3 Exact light-speed gravitational waves and spin-pendulum safety"
+      ]
+    },
+    {
+      "heading": "4. The Neutrino Brick: UV-Finite Vacuum Energy Without Cutoff Tuning",
+      "subsections": [
+        "4.1 Why neutrinos, and how the three-spot cyclic ring cancels infinities",
+        "4.2 The hilltop zero D(π) = 0, weighted Grassmann shift, and circle localization",
+        "4.3 Soft singlet portal, (2+1) corner protection, and the heavy-threshold trap"
+      ]
+    },
+    {
+      "heading": "5. The Black-Hole Bounce: Dead-Stop Symmetry, Horizon Pixels, and Birth Rungs",
+      "subsections": [
+        "5.1 Starting from dead stop on Schwarzschild and Kerr branches",
+        "5.2 The closed bounce equator, symplectic level, and the 0.237533 horizon pixel lock",
+        "5.3 Equal-ratio birth rungs, unique real mass root, and algebraic no-go boundaries"
+      ]
+    },
+    {
+      "heading": "6. Facing the Sky: 2,228 Cosmological and Neutrino Measurements",
+      "subsections": [
+        "6.1 Fixed-input predictions and causal turnaround inside Schwarzschild and Kerr horizons",
+        "6.2 Joint Boltzmann and oscillation fits - and the rival 0.274067 knockout",
+        "6.3 Planck PR4 lensing, large-angle CMB, structure growth, and radiation sensitivity"
+      ]
+    },
+    {
+      "heading": "7. Red-Team Stress Tests and Honest Boundaries",
+      "subsections": [
+        "7.1 Equivalence principle, supernova cooling, colliders, and Big Bang nucleosynthesis",
+        "7.2 Coupled neutrino Jeans stability and the order-one light-species coupling",
+        "7.3 Schwarzschild versus Kerr: what works identically and what remains open"
+      ]
+    },
+    {
+      "heading": "8. Falsifiability Map and Conclusion",
+      "subsections": [
+        "8.1 Falsifiability map",
+        "8.2 Conclusion"
+      ]
+    },
+    {
+      "heading": "9. Code and Data Availability",
+      "subsections": [
+        "9.1 Postulate, theorem, and boundary chain maps"
+      ]
+    },
+    {
+      "heading": "Appendix A: Notation and Framework Terms",
+      "subsections": []
+    }
+  ],
+  "postulates": {
+    "36.P1": {
+      "title": "Matched Twist-and-Neutrino Action",
+      "items": [
+        "36.P1a",
+        "36.P1b"
+      ]
+    },
+    "36.P2": {
+      "title": "Calm-Collar Zero Vacuum Floor",
+      "items": [
+        "36.P2"
+      ]
+    },
+    "36.P3": {
+      "title": "Symmetric Closed Bounce and Horizon Pixel-Lock",
+      "items": [
+        "36.P3"
+      ]
+    },
+    "36.P4": {
+      "title": "Equal-Ratio Neutrino Birth Rungs",
+      "items": [
+        "36.P4"
+      ]
+    }
+  },
+  "theorems": {
+    "36.T1": "Promoted-Holst Shift Obstruction",
+    "36.T2": "Unique Leak-Free One-Third Nieh-Yan Stiffness",
+    "36.T3": "Luminal Parity-Even Tensor Propagation and One-Loop Spin Suppression",
+    "36.T4": "Ultraviolet-Finite Cyclic Dirac Vacuum Potential",
+    "36.T5": "Weighted Ridge Kernel, Tadpole Cancellation, and Loop Stability",
+    "36.T6": "All-Orders Soft-Portal UV Protection",
+    "36.T7": "PT Bounce Rest Condition",
+    "36.T8": "Invariance of Isolated-Horizon Chern-Simons Level Under One-Third Nieh-Yan Term",
+    "36.T9": "Birth Geometric-Mean Cubic Factorization",
+    "36.T10": "Gelfond-Schneider Transcendence Boundary on Gravity-Blind Polynomials",
+    "36.T11": "Spin-1 SO(3, C) Isolated-Row and Cyclic Ring Obstruction"
+  },
+  "boundaries": {
+    "36.B1": "Heavy-Portal Yukawa Viability Window",
+    "36.B2": "Lightest-Neutrino Coupling and Short-Wave Jeans Scope",
+    "36.B3": "Spacelike Hot-Bounce Marginal Tubes vs Isolated Horizons",
+    "36.B4": "Kerr Between-Horizons Timelike-r Bounce Symmetry",
+    "36.B5": "Microscopic 5D Chiral Localization and Birth-Spacing Selection",
+    "36.B6": "Finite-Spin Kerr Cosmological Foliation, Planck Cross-Covariance, and Bounce Sterile State"
+  },
+  "validation_command": "python3 papers/paper36/v1.0/scripts/08_validate_expected_outputs.py",
+  "validation_expected_summary": "SUMMARY total_checks=232 pass_count=232 fail_count=0",
+  "release_validation_expected_summary": "SUMMARY total_checks=233 pass_count=233 fail_count=0",
+  "core_files": [
+    "papers/paper36/v1.0/README.md",
+    "papers/paper36/v1.0/MANIFEST.md",
+    "papers/paper36/v1.0/VERSION.md",
+    "papers/paper36/v1.0/CITATION.cff",
+    "papers/paper36/v1.0/SHA256SUMS.txt",
+    "papers/paper36/v1.0/SHA256SUMS_RELEASE.txt",
+    "papers/paper36/v1.0/data/imported_constants.json",
+    "papers/paper36/v1.0/data/postulate_theorem_boundary_registry.json",
+    "papers/paper36/v1.0/environment/class-paper36.patch",
+    "papers/paper36/v1.0/scripts/08_validate_expected_outputs.py"
+  ]
+}

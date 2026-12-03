@@ -1,0 +1,48 @@
+{
+  "rho_c_over_rho_P": 0.40920343670796056,
+  "T_b_K_leading": 4.654809563035359e+31,
+  "R_min_over_lP_leading": 1.0801922497242296,
+  "A_min_over_lP2_leading": 14.662633452617035,
+  "rows": {
+    "nominal|fixed|SKoff": {
+      "H0_km_s_Mpc": 66.93594244326961,
+      "Omega_k": -0.0002,
+      "a_b": 1.9443759055856066e-32,
+      "curvature_radius_today_m": 9.772301729489196e+27,
+      "equator_R_b_m": 0.00019001028024931345,
+      "A_b_over_lP2": 1.736777903492103e+63,
+      "rho1_over_rho_c": 2.110608590645814e-63,
+      "fractional_gamma_log_only": -1.6768395335154924e-61
+    },
+    "nominal|fixed|SKyes": {
+      "H0_km_s_Mpc": 66.93264976190565,
+      "Omega_k": -0.0002,
+      "a_b": 1.9443759055856066e-32,
+      "curvature_radius_today_m": 9.772782467602839e+27,
+      "equator_R_b_m": 0.0001900196276053641,
+      "A_b_over_lP2": 1.736948785622667e+63,
+      "rho1_over_rho_c": 2.1104009476250515e-63,
+      "fractional_gamma_log_only": -1.6766756978256363e-61
+    },
+    "nominal|free|SKoff": {
+      "H0_km_s_Mpc": 66.94623532060339,
+      "Omega_k": -1.0000000000081748e-05,
+      "a_b": 1.9443759055856066e-32,
+      "curvature_radius_today_m": 4.369634265102729e+28,
+      "equator_R_b_m": 0.0008496211581287016,
+      "A_b_over_lP2": 3.472487781690841e+64,
+      "rho1_over_rho_c": 1.0556288729025731e-64,
+      "fractional_gamma_log_only": -8.559299647488204e-63
+    },
+    "nominal|free|SKyes": {
+      "H0_km_s_Mpc": 66.94237009594328,
+      "Omega_k": -1.0000000000096263e-05,
+      "a_b": 1.9443759055856066e-32,
+      "curvature_radius_today_m": 4.369886565968095e+28,
+      "equator_R_b_m": 0.0008496702149010591,
+      "A_b_over_lP2": 3.472888793268607e+64,
+      "rho1_over_rho_c": 1.055506980315434e-64,
+      "fractional_gamma_log_only": -8.558317962414987e-63
+    }
+  }
+}

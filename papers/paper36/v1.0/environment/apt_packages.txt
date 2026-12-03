@@ -1,0 +1,4 @@
+build-essential
+git
+ca-certificates
+python3-venv

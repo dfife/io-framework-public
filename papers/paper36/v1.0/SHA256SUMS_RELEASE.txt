@@ -1,0 +1,3 @@
+00e7aeb85f8db5b9037e427f6062e243d644127be9d2cbba1cf50c89b0e07238  paper36-v1.0.tar.gz
+
+# The deterministic archive excludes this checksum file.

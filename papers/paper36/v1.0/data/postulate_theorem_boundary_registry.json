@@ -1,0 +1,279 @@
+{
+  "paper": "36",
+  "version": "v1.0",
+  "premises": {
+    "P1": "Branch-specific causal containment by the same formed parent, with the governed temporal scope.",
+    "P2": "The same local physical laws inside and outside the horizon.",
+    "P3": "Symbolic positive matched exterior gravitational mass M_U > 0."
+  },
+  "postulates": {
+    "36.P1a": {
+      "title": "Gravity sector",
+      "section": "2.2",
+      "manuscript_status": "POSTULATED",
+      "statement": "First-order Cartan gravity with promoted β(x) = 1/γ(x) on a smooth connected interval, h(β)=β, n(β)=β/3, α(β)=β (Z0-NY1, giving c_0=1, b=0; companion Z0-H1 has h=β, n=0, α=β)."
+    },
+    "36.P1b": {
+      "title": "Matter & flavor sector",
+      "section": "2.2",
+      "manuscript_status": "POSTULATED",
+      "statement": "Real θ = arsinh(β) dresses exclusively a lepton-number-conserving 3-site cyclic Dirac neutrino ring M(θ) = exp(-i(θ-π)/6) L [I - exp(i(θ-π)/3) P] R in a heavy vectorlike singlet portal (M_N ∈ [2,10] TeV, 0.1 ≤ y_ν ≤ min(0.9, 0.0961 M_N/TeV)), with frozen-ridge weighted-shift zero D(π)=0 and (2+1) τ-site isolation."
+    },
+    "36.P2": {
+      "title": "Calm-Collar Zero Vacuum Floor",
+      "section": "2.2",
+      "manuscript_status": "POSTULATED",
+      "statement": "V_tot(θ=0) = 0 at exterior-matched M_ext / M_U = 1."
+    },
+    "36.P3": {
+      "title": "Symmetric Closed Bounce and Horizon Pixel-Lock",
+      "section": "2.2",
+      "manuscript_status": "POSTULATED",
+      "statement": "Reflection-symmetric closed K=+1 bounce at rest (θ̇_B = 0) with initial angle matched to Meissner's isolated-horizon puncture root γ_M = 0.237532958, θ_i = arsinh(1/γ_M) = 2.144412 rad."
+    },
+    "36.P4": {
+      "title": "Equal-Ratio Neutrino Birth Rungs",
+      "section": "2.2",
+      "manuscript_status": "POSTULATED",
+      "statement": "m_2(θ_i)^2 = m_1(θ_i) m_3(θ_i) (D(θ_i) S_1^3 = S_2^3) at θ_i."
+    }
+  },
+  "theorems": {
+    "36.T1": {
+      "title": "Promoted-Holst Shift Obstruction",
+      "section": "3.2",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "Pure promoted Holst (h=β, n=0, α=β, f_H=sqrt(3/2) M_Pl) retains non-constant b/φ' = cosh(θ)/(4 f_H).",
+      "reproduction": "scripts/01_cartan_and_tensors.py"
+    },
+    "36.T2": {
+      "title": "Unique Leak-Free One-Third Nieh-Yan Stiffness",
+      "section": "3.2",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "Within (h=β, n(β), α(β)) at constant c_0 = 1 - k^2, n = β/3 (p = 2/3) uniquely enforces b(β) = 0 and fixes f_eff = (2/3) f_H = sqrt(2/3) M_Pl.",
+      "reproduction": "scripts/01_cartan_and_tensors.py"
+    },
+    "36.T3": {
+      "title": "Luminal Parity-Even Tensor Propagation and One-Loop Spin Suppression",
+      "section": "3.3",
+      "manuscript_status": {
+        "tree tensor": "DERIVED/THEOREM",
+        "1-loop axial": "DERIVED/CONDITIONAL_VERIFIED"
+      },
+      "statement": "Both tree-level tensor helicities obey c_T^2 = 1 with zero parity splitting in two-derivative reduced FLRW; on the gapped canonical patch ∂_θ arg det M = 0; 1-loop spin couplings satisfy 3.21–6.51e-80 GeV^-1/log (J_5^2) and ≤ 1.27e-47 GeV^-1/log (direct light EW).",
+      "reproduction": "scripts/01_cartan_and_tensors.py"
+    },
+    "36.T4": {
+      "title": "Ultraviolet-Finite Cyclic Dirac Vacuum Potential",
+      "section": "4.1",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "On the fixed-parameter 3-site cyclic Dirac ring, S_1 and S_2 are constant across θ and det(H_L) = (D_0/2)(1 + cos θ), making the subtracted one-loop determinant V_CW(θ) - V_CW(0) UV-finite and μ-independent.",
+      "reproduction": "scripts/02_cyclic_rank_and_circle.py"
+    },
+    "36.T5": {
+      "title": "Weighted Ridge Kernel, Tadpole Cancellation, and Loop Stability",
+      "section": "4.2",
+      "manuscript_status": {
+        "tree/tadpole": "DERIVED/THEOREM",
+        "2-vertex loop": "DERIVED/CONDITIONAL_VERIFIED"
+      },
+      "statement": "Frozen-ridge weighted Grassmann shift ∏ u_a = ∏ y_a gives D(π) = 0, symmetric half-links give common rank-preserving Gaussian tadpole dressing, and 2-vertex self-energy logarithm is ≤ 1.41e-64 eV/log on Z0-NY1 (finite pole mass open).",
+      "reproduction": "scripts/02_cyclic_rank_and_circle.py",
+      "additional_reproduction": "scripts/01_cartan_and_tensors.py"
+    },
+    "36.T6": {
+      "title": "All-Orders Soft-Portal UV Protection",
+      "section": "4.3",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "In mass-independent MS-bar on the frozen-phase renormalizable portal with soft Z_2 breaking solely through Σ, odd marginal Yukawa UV poles vanish to all orders.",
+      "reproduction": "scripts/03_singlet_portal_and_day1.py",
+      "reproduction_scope": "Power-counting checks at the sampled orders. The all-orders soft-insertion argument is in construction text."
+    },
+    "36.T7": {
+      "title": "PT Bounce Rest Condition",
+      "section": "5.1–5.2",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "Differentiable PT-even homogeneous Schwarzschild bounce trajectories satisfy θ̇_B = 0 for any θ_B.",
+      "reproduction": "scripts/04_bounce_spectrum_and_kerr.py"
+    },
+    "36.T8": {
+      "title": "Invariance of Isolated-Horizon Chern-Simons Level Under One-Third Nieh-Yan Term",
+      "section": "5.2",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "Splitting (β/3) dQ = d(βQ/3) - (1/3) dβ ∧ Q leaves the symplectic current invariant and preserves k_ABK = A β / (4π ℓ_Pl^2) on the fixed-β, type-I, torsion-free ABK U(1) isolated-horizon phase space without a 2/3 rescaling.",
+      "reproduction": "scripts/04_bounce_spectrum_and_kerr.py"
+    },
+    "36.T9": {
+      "title": "Birth Geometric-Mean Cubic Factorization",
+      "section": "5.3",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "For positive squared masses, m_2^2 = m_1 m_3 <=> D_i S_1^3 = S_2^3, factoring P(λ) = (λ - r)[λ^2 - (S_1 - r)λ + r^2] with r = S_2 / S_1.",
+      "reproduction": "scripts/04_bounce_spectrum_and_kerr.py"
+    },
+    "36.T10": {
+      "title": "Gelfond-Schneider Transcendence Boundary on Gravity-Blind Polynomials",
+      "section": "5.3",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "Conditional on exact positive algebraic γ_BI, C = 1/{2[1+cos(arsinh(1/γ_BI))]} is transcendental, excluding unique selection by algebraic semialgebraic polynomial data.",
+      "reproduction": "scripts/04_bounce_spectrum_and_kerr.py"
+    },
+    "36.T11": {
+      "title": "Spin-1 SO(3, C) Isolated-Row and Cyclic Ring Obstruction",
+      "section": "5.3",
+      "manuscript_status": "DERIVED/THEOREM",
+      "statement": "Nondegenerate present pure Spin-1 O ∈ SO(3,C) with split-preserving symmetric unitary bilinear enforces |U_{α1}|^2 = |U_{α3}|^2 on the isolated row (excluded across NuFIT 5.3 NO boxes by >0.616, >0.0888, >0.0537 and IO gap Δm_31^2 - 2Δm_21^2 > 0) and clashes algebraically with the positive-weight strict cyclic ring.",
+      "reproduction": "scripts/04_bounce_spectrum_and_kerr.py"
+    }
+  },
+  "boundaries": {
+    "36.B1": {
+      "title": "Heavy-Portal Yukawa Viability Window",
+      "section": "4.3",
+      "statement": "ΔV_heavy ∝ M_N^4 / y_ν^6 small-y_ν blowup plus componentwise EW nonunitarity y_ν / M_N ≤ 9.61e-5 GeV^-1 restricts 0.1 ≤ y_ν ≤ min(0.9, 0.0961 M_N/TeV) for M_N ∈ [2, 10] TeV."
+    },
+    "36.B2": {
+      "title": "Lightest-Neutrino Coupling and Short-Wave Jeans Scope",
+      "section": "7.2",
+      "statement": "max |β_{ν,1}| = 1.162, with frozen scalar–collisionless threshold k_crit < 0.809 H/c across 2,401 redshift samples and 25 finite comoving CLASS modes; horizon-scale self-gravitation, coherent flavor transport, and nonlinear turnaround clustering remain open."
+    },
+    "36.B3": {
+      "title": "Spacelike Hot-Bounce Marginal Tubes vs Isolated Horizons",
+      "section": "5.2",
+      "statement": "Hot closed-bounce marginal tubes have g(v,v) = X^2 - 1 > 0 (X ~ 9.5e62 - 1.9e64), so deriving γ_B = γ_M from a native bounce boundary Hilbert space remains open."
+    },
+    "36.B4": {
+      "title": "Kerr Between-Horizons Timelike-r Bounce Symmetry",
+      "section": "5.1, 7.3",
+      "statement": "Within a single Kerr Δ < 0 block, r is timelike and t is spacelike, so (t, θ_BL, φ) -> (-t, π - θ_BL, -φ) (det J_4 = -1) neither reverses interior cosmological time nor preserves bare pseudoscalar sign without cross-bounce block gluing and paired internal reflection."
+    },
+    "36.B5": {
+      "title": "Microscopic 5D Chiral Localization and Birth-Spacing Selection",
+      "section": "4.2, 5.3",
+      "statement": "Full 5D chiral completion, finite O(L_5^-4) Casimir matching, nearest-neighbor ring selection, and dynamical birth-spacing mechanism remain open."
+    },
+    "36.B6": {
+      "title": "Finite-Spin Kerr Cosmological Foliation, Planck Cross-Covariance, and Bounce Sterile State",
+      "section": "6.3, 7.1, 7.3",
+      "statement": "Native finite-spin Kerr cosmological perturbations, Planck primary–lensing cross-covariance, global discrete-branch optimization, and Planck-bounce sterile abundance remain open."
+    }
+  },
+  "supporting_coverage": [
+    "local Cartan elimination and canonical normalization",
+    "tree tensor principal speed and leading gapped Pontryagin threshold",
+    "cyclic determinant and trace identity",
+    "fixed-ridge shift and loop scope",
+    "aligned portal and finite/thermal red-team checks",
+    "closed bounce equator and both puncture roots",
+    "isolated-horizon symplectic transfer conditions",
+    "birth spacing and transcendence conditional",
+    "Spin-1 and Kerr region tests",
+    "fixed-input coupled background, collar and bounded turnaround",
+    "frozen scorecard and external CLASS replay"
+  ],
+  "approved_claim_source": "PI-approved Paper 36 v1.0 manuscript crosswalk supplied verbatim on 2026-12-02",
+  "title": "Paper 36 - Dark Energy from Neutrino Masses and Black Hole Horizons",
+  "subtitle": "A Zero-Parameter Model of Dynamic Cosmic Acceleration in a Closed Universe",
+  "sections": [
+    {
+      "heading": "Abstract",
+      "subsections": []
+    },
+    {
+      "heading": "1. Introduction",
+      "subsections": []
+    },
+    {
+      "heading": "2. Premises, Postulates, and Lineage: Credit Where Due",
+      "subsections": [
+        "2.1 The three framework premises (P1-P3)",
+        "2.2 The four explicit postulates (putting the ball on the hill)",
+        "2.3 Prior art, gray-area credit, and what is new in this synthesis"
+      ]
+    },
+    {
+      "heading": "3. The Gravity Brick: Leak-Free Torsion and the Two-Thirds Stiffness",
+      "subsections": [
+        "3.1 Why naive promoted Holst gravity leaks",
+        "3.2 Exact Cartan-Holst-Nieh-Yan shift classification",
+        "3.3 Exact light-speed gravitational waves and spin-pendulum safety"
+      ]
+    },
+    {
+      "heading": "4. The Neutrino Brick: UV-Finite Vacuum Energy Without Cutoff Tuning",
+      "subsections": [
+        "4.1 Why neutrinos, and how the three-spot cyclic ring cancels infinities",
+        "4.2 The hilltop zero D(π) = 0, weighted Grassmann shift, and circle localization",
+        "4.3 Soft singlet portal, (2+1) corner protection, and the heavy-threshold trap"
+      ]
+    },
+    {
+      "heading": "5. The Black-Hole Bounce: Dead-Stop Symmetry, Horizon Pixels, and Birth Rungs",
+      "subsections": [
+        "5.1 Starting from dead stop on Schwarzschild and Kerr branches",
+        "5.2 The closed bounce equator, symplectic level, and the 0.237533 horizon pixel lock",
+        "5.3 Equal-ratio birth rungs, unique real mass root, and algebraic no-go boundaries"
+      ]
+    },
+    {
+      "heading": "6. Facing the Sky: 2,228 Cosmological and Neutrino Measurements",
+      "subsections": [
+        "6.1 Fixed-input predictions and causal turnaround inside Schwarzschild and Kerr horizons",
+        "6.2 Joint Boltzmann and oscillation fits - and the rival 0.274067 knockout",
+        "6.3 Planck PR4 lensing, large-angle CMB, structure growth, and radiation sensitivity"
+      ]
+    },
+    {
+      "heading": "7. Red-Team Stress Tests and Honest Boundaries",
+      "subsections": [
+        "7.1 Equivalence principle, supernova cooling, colliders, and Big Bang nucleosynthesis",
+        "7.2 Coupled neutrino Jeans stability and the order-one light-species coupling",
+        "7.3 Schwarzschild versus Kerr: what works identically and what remains open"
+      ]
+    },
+    {
+      "heading": "8. Falsifiability Map and Conclusion",
+      "subsections": [
+        "8.1 Falsifiability map",
+        "8.2 Conclusion"
+      ]
+    },
+    {
+      "heading": "9. Code and Data Availability",
+      "subsections": [
+        "9.1 Postulate, theorem, and boundary chain maps"
+      ]
+    },
+    {
+      "heading": "Appendix A: Notation and Framework Terms",
+      "subsections": []
+    }
+  ],
+  "postulate_grouping": {
+    "36.P1": {
+      "title": "Matched Twist-and-Neutrino Action",
+      "items": [
+        "36.P1a",
+        "36.P1b"
+      ]
+    },
+    "36.P2": {
+      "title": "Calm-Collar Zero Vacuum Floor",
+      "items": [
+        "36.P2"
+      ]
+    },
+    "36.P3": {
+      "title": "Symmetric Closed Bounce and Horizon Pixel-Lock",
+      "items": [
+        "36.P3"
+      ]
+    },
+    "36.P4": {
+      "title": "Equal-Ratio Neutrino Birth Rungs",
+      "items": [
+        "36.P4"
+      ]
+    }
+  },
+  "reproduction_notes": "reports/manuscript_conventions.md"
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "f_eff_GeV": 1.9881691745590129e+18,
+    "abs_theta_dot_eV": 8.18631424723742e-34,
+    "cosmic_boost_spin_eV": 1.0069166524102027e-36,
+    "min_oscillation_mass_eV": 2.1643870963897015e-33,
+    "cs_reference_GeV_inverse": 6.635684036473229e-23,
+    "cs_reference_wave_parameter_100Hz": 7.533124603265244e-105,
+    "flavors": [
+      {
+        "delta_deg": 14.839237599360363,
+        "ridge_mass_eV_per_log": -6.962613722593569e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.1083057992083037e-47,
+        "contact_current_GeV_inverse_per_log": 3.2137204704857102e-80
+      },
+      {
+        "delta_deg": 56.84848301269975,
+        "ridge_mass_eV_per_log": -1.4104513809616464e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.2479634758485817e-47,
+        "contact_current_GeV_inverse_per_log": 6.510193809707421e-80
+      },
+      {
+        "delta_deg": 116.76802081099648,
+        "ridge_mass_eV_per_log": 1.4067385788928665e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.2621994760069526e-47,
+        "contact_current_GeV_inverse_per_log": -6.493056699296486e-80
+      },
+      {
+        "delta_deg": 170.2942112182097,
+        "ridge_mass_eV_per_log": 7.90467351320536e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.1392571369569769e-47,
+        "contact_current_GeV_inverse_per_log": -3.6485452294245074e-80
+      },
+      {
+        "delta_deg": 189.70578878179032,
+        "ridge_mass_eV_per_log": -7.904673513205377e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.1392571369569766e-47,
+        "contact_current_GeV_inverse_per_log": 3.648545229424505e-80
+      },
+      {
+        "delta_deg": 243.2319791890035,
+        "ridge_mass_eV_per_log": -1.4067385788928692e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.2621994760069529e-47,
+        "contact_current_GeV_inverse_per_log": 6.493056699296483e-80
+      },
+      {
+        "delta_deg": 303.15151698730034,
+        "ridge_mass_eV_per_log": 1.4104513809616507e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.2479634758485834e-47,
+        "contact_current_GeV_inverse_per_log": -6.510193809707481e-80
+      },
+      {
+        "delta_deg": 345.16076240063956,
+        "ridge_mass_eV_per_log": 6.962613722593532e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.108305799208303e-47,
+        "contact_current_GeV_inverse_per_log": -3.2137204704856844e-80
+      }
+    ]
+  }
+]

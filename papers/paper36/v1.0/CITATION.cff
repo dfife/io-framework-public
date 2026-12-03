@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+title: "Paper 36 v1.0 Reproducibility Bundle"
+message: "Cite the associated Paper 36 v1.0 manuscript and this repository release."
+type: software
+authors:
+  - family-names: Fife
+    given-names: David
+repository-code: "https://github.com/dfife/io-framework-public"
+url: "https://github.com/dfife/io-framework-public/tree/paper36-v1.0/papers/paper36/v1.0"
+version: "paper36-v1.0"
+keywords:
+  - cosmology
+  - dark energy
+  - neutrino masses
+  - Holst gravity
+  - reproducibility
+preferred-citation:
+  type: manuscript
+  title: "Paper 36 - Dark Energy from Neutrino Masses and Black Hole Horizons"
+  authors:
+    - family-names: Fife
+      given-names: David
+  year: 2026
+  version: "v1.0"

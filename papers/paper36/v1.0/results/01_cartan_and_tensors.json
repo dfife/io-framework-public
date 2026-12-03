@@ -1,0 +1,72 @@
+{
+  "cartan": {
+    "determinant": "4294967296*(h**2 + 1)**12",
+    "symbolic_zeros": 24,
+    "maximum_absolute_residual": 9.325873406851315e-15
+  },
+  "scalar_gradient": "f_H**2*p**2/(beta**2 + 1)",
+  "c0": "1 - k**2",
+  "normalized_width": "2*f_H/3",
+  "h1_canonical_vertex": "sqrt(beta**2 + 1)/(4*f_H)",
+  "tensor_hessian": "M_Pl**2*a**3/8",
+  "tensor_speed_squared": 1,
+  "gapped_dargdet_dtheta": 0,
+  "spin_and_ridge": {
+    "f_eff_GeV": 1.9881691745590129e+18,
+    "abs_theta_dot_eV": 8.186314244304033e-34,
+    "cosmic_boost_spin_eV": 1.006916652049396e-36,
+    "min_oscillation_mass_eV": 2.1643870963568216e-33,
+    "cs_reference_GeV_inverse": 6.635684036473229e-23,
+    "cs_reference_wave_parameter_100Hz": 7.533124600565913e-105,
+    "flavors": [
+      {
+        "delta_deg": 14.839237598791527,
+        "ridge_mass_eV_per_log": -6.9626137225416545e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.1083057992092478e-47,
+        "contact_current_GeV_inverse_per_log": 3.2137204704973905e-80
+      },
+      {
+        "delta_deg": 56.848483009105934,
+        "ridge_mass_eV_per_log": -1.4104513809439957e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.2479634758477603e-47,
+        "contact_current_GeV_inverse_per_log": 6.5101938096982036e-80
+      },
+      {
+        "delta_deg": 116.768020814446,
+        "ridge_mass_eV_per_log": 1.4067385788755749e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.262199476007787e-47,
+        "contact_current_GeV_inverse_per_log": -6.4930566992887045e-80
+      },
+      {
+        "delta_deg": 170.29421121865292,
+        "ridge_mass_eV_per_log": 7.904673513136924e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.139257136957822e-47,
+        "contact_current_GeV_inverse_per_log": -3.648545229433369e-80
+      },
+      {
+        "delta_deg": 189.7057887813471,
+        "ridge_mass_eV_per_log": -7.904673513136952e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.1392571369578228e-47,
+        "contact_current_GeV_inverse_per_log": 3.648545229433393e-80
+      },
+      {
+        "delta_deg": 243.23197918555408,
+        "ridge_mass_eV_per_log": -1.4067385788755783e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.2621994760077871e-47,
+        "contact_current_GeV_inverse_per_log": 6.4930566992887255e-80
+      },
+      {
+        "delta_deg": 303.15151699089427,
+        "ridge_mass_eV_per_log": 1.4104513809440006e-64,
+        "light_left_current_max_GeV_inverse_per_log": 1.24796347584776e-47,
+        "contact_current_GeV_inverse_per_log": -6.510193809698187e-80
+      },
+      {
+        "delta_deg": 345.1607624012085,
+        "ridge_mass_eV_per_log": 6.962613722541655e-65,
+        "light_left_current_max_GeV_inverse_per_log": 1.1083057992092483e-47,
+        "contact_current_GeV_inverse_per_log": -3.213720470497394e-80
+      }
+    ]
+  }
+}
